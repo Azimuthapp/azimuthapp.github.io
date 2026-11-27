@@ -34,7 +34,7 @@
 
   function theoryVisible() {
     const g = document.querySelector('.group-content[data-group="theory"]');
-    return g && !g.hidden && g.dataset.mode !== "trainer";
+    return g && !g.hidden && (g.dataset.mode || "book") === "book";
   }
   function entries() {
     return theoryVisible() ? Array.from(document.querySelectorAll("#theory-content .book-entry")) : [];

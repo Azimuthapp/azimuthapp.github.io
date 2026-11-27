@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "source_url": "https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/AssemblyDocuments/A.893%2821%29.pdf"
+  },
+  "entries": [
+    {
+      "part": "Purpose",
+      "number": "1",
+      "title": "Plan the full berth-to-berth passage",
+      "commentary": [
+        "The resolution was adopted on 25 November 1999. Its guidance covers the full passage, including pilotage waters. The aims include safety of people and the ship, efficient navigation and protection of the marine environment.",
+        "The four stages are appraisal, planning, execution and continuous monitoring."
+      ]
+    },
+    {
+      "part": "Appraisal",
+      "number": "2",
+      "title": "Gather information and identify risks",
+      "commentary": [
+        "Review the vessel’s condition, limitations, manoeuvring data and permissible draught. Take account of the cargo and its securing, the crew’s readiness and rest, and relevant ship’s documents.",
+        "Consult corrected charts at suitable scales, navigational bulletins and warnings, sailing directions and light lists. Check tides, currents, weather, expected traffic, reporting and traffic services, ports and pilotage.",
+        "Identify safe water, hazards and places where environmental protection measures apply."
+      ]
+    },
+    {
+      "part": "Planning",
+      "number": "3",
+      "title": "Prepare and approve the route",
+      "commentary": [
+        "Plot true track directions at a suitable chart scale. Mark hazards, waterway traffic measures, reporting requirements, vessel traffic services and environmental restrictions.",
+        "Set safe speeds, speed-change and machinery-status points, minimum under-keel clearance in critical areas, and turning points. Account for turning characteristics, current, squat and heel.",
+        "Specify how and how often to fix the position, including independent backup methods. Document alternatives such as deep water, a refuge port or safe anchorage. Record the details and obtain the master’s approval before starting the passage."
+      ]
+    },
+    {
+      "part": "Execution",
+      "number": "4",
+      "title": "Review conditions before departure and at critical points",
+      "commentary": [
+        "Use departure time and ETA to review tide windows, current and weather at critical points. Consider navigational equipment, visibility, day or night passage, and traffic density.",
+        "The master assesses whether a leg is safe under forecast conditions and identifies points where extra deck or engine-room personnel may be needed."
+      ]
+    },
+    {
+      "part": "Monitoring",
+      "number": "5",
+      "title": "Track the vessel and document changes",
+      "commentary": [
+        "Keep the plan available to watch officers on the bridge throughout the passage.",
+        "Continuously compare the vessel’s position and progress with the plan. Mark and record changes clearly in line with the guidance."
+      ]
+    }
+  ]
+}

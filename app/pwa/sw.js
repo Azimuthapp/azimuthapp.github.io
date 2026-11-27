@@ -115,7 +115,9 @@
 // v45: 1.6.0 — убран расчёт якорной цепи, тренажёр МППСС 40 ситуаций, правка текстов.
 // v51: первая редакция пунктов о несовершеннолетних от 20.11.2026.
 // v52: 1.7.1 — согласованный порядок покупки и обработки данных.
-const CACHE_NAME = "shiphelper-v52";
+// v53: курсы и пеленги, судовые огни и офлайн-переводчик.
+// v55: таблица девиации, дальность, перевод румбов и планирование перехода.
+const CACHE_NAME = "shiphelper-v55";
 
 // Стабильное имя — НЕ зависит от CACHE_NAME и не чистится при его
 // бампе (см. activate ниже). Версия в имени — на случай, если сама
@@ -166,6 +168,13 @@ const APP_SHELL = [
   "./js/colregs-scenes.js",
   "./js/theory-scenes.js",
   "./js/colregs-trainer.js",
+  "./css/learning-tools.css",
+  "./js/compass-diagram.js",
+  "./js/navigation-aids.js",
+  "./js/word-translator.js",
+  "./js/light-configurations.js",
+  "./js/ship-light-view.js",
+  "./js/lights-360.js",
   "./js/home.js",
   "./js/scroll-ui.js",
   "./img/colregs/NRHB_23_Intl_dii.webp",
@@ -226,6 +235,8 @@ const APP_SHELL = [
 const CORE_FILES = [
   "../core/__init__.py",
   "../core/compass.py",
+  "../core/compass_diagram.py",
+  "../core/navigation_aids.py",
   "../core/speed_time_distance.py",
   "../core/sailing.py",
   "../core/log_navigation.py",
@@ -271,6 +282,13 @@ const CORE_FILES = [
 ];
 
 const DATA_FILES = [
+  "./dictionary/maritime.json",
+  "./dictionary/SOURCES.txt",
+  ...["en-ru", "ru-en"].flatMap((pair) => [
+    `./dictionary/${pair}-LICENSE.txt`,
+    `./dictionary/${pair}-ATTRIBUTION.txt`,
+    ...Array.from({ length: 32 }, (_, i) => `./dictionary/${pair}-${i}.json`),
+  ]),
   "../data/legal/requisites.json",
   "../data/legal/offer.ru.html",
   "../data/legal/privacy.ru.html",
@@ -296,6 +314,8 @@ const DATA_FILES = [
   "../data/theory/isps.en.json",
   "../data/theory/reference_tables.ru.json",
   "../data/theory/reference_tables.en.json",
+  "../data/theory/voyage_planning.ru.json",
+  "../data/theory/voyage_planning.en.json",
 ];
 
 self.addEventListener("install", (event) => {

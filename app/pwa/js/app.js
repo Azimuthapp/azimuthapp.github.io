@@ -82,22 +82,46 @@ function renderResult(result) {
   box.classList.add("visible");
 }
 
+let compassCalculation = 0;
+
+function invalidateCompassTableResult() {
+  compassCalculation++;
+  const tableMode = document.getElementById("compass-use-table").checked;
+  document.getElementById("input-deviation").readOnly = tableMode;
+  document.getElementById("compass-table-status").hidden = true;
+  document.getElementById("result-box").classList.remove("visible");
+}
+
 async function handleCalculate() {
   const btn = document.getElementById("calc-btn");
   const heading = parseFloat(document.getElementById("input-heading").value);
-  const deviation = parseFloat(document.getElementById("input-deviation").value);
+  const manual = document.getElementById("input-deviation");
+  const useTable = document.getElementById("compass-use-table").checked;
+  manual.readOnly = useTable;
+  let deviation = useTable ? 0 : manual.valueAsNumber;
+  const table = window.AzimuthDeviation;
+  table.status("compass-table-status", "");
   const variation = parseFloat(document.getElementById("input-variation").value);
 
   if ([heading, deviation, variation].some((v) => Number.isNaN(v))) {
     return;
   }
 
+  const sequence = ++compassCalculation;
+  const direction = currentDirection;
   btn.disabled = true;
   const originalLabel = btn.textContent;
   btn.textContent = "…";
 
   try {
-    const funcName = currentDirection === "compass_to_true" ? "true_from_compass" : "compass_from_true";
+    let applied;
+    if (useTable) {
+      const reference = direction === "compass_to_true" ? "compass" : "true";
+      applied = await callCore("core.navigation_aids", "deviation_for_heading",
+        [reference, heading, variation, table.currentTable()]);
+      deviation = applied.deviation;
+    }
+    const funcName = direction === "compass_to_true" ? "true_from_compass" : "compass_from_true";
     // ВАЖНО: имя модуля должно быть с префиксом пакета "core." — файлы
     // лежат в /core/*.py внутри виртуальной ФС Pyodide, и sys.path
     // настроен на импорт как "core.compass", а не голое "compass" (см.
@@ -105,8 +129,11 @@ async function handleCalculate() {
     // префикса — import падал с ModuleNotFoundError, ошибка тихо глоталась
     // в catch ниже, и кнопка "Рассчитать" визуально ничего не делала.
     const result = await callCore("core.compass", funcName, [heading, deviation, variation]);
+    if (sequence !== compassCalculation || direction !== currentDirection) return;
     renderResult(result);
+    if (applied) table.status("compass-table-status", table.detail(applied));
   } catch (err) {
+    if (sequence !== compassCalculation || direction !== currentDirection) return;
     // Раньше ошибка здесь только уходила в console.error, и кнопка
     // молча "ничего не делала" — пользователь не мог понять, сломан ли
     // расчёт или он просто ждёт. Теперь видимое сообщение в блоке
@@ -186,7 +213,7 @@ function setupDirectionSwitch() {
     btn.addEventListener("click", () => {
       currentDirection = btn.dataset.direction;
       buttons.forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("result-box").classList.remove("visible");
+      invalidateCompassTableResult();
     });
   });
 }
@@ -466,8 +493,8 @@ function applyTheme(theme) {
 // версии сборки). Синхронизируется вручную с CACHE_NAME в sw.js при
 // каждом релизе — единой автоматической привязки пока нет, при
 // расхождении ориентироваться на дату последнего релиза ниже.
-const APP_VERSION = "1.7.1";
-const APP_BUILD_DATE = "2026-11-20";
+const APP_VERSION = "1.7.3";
+const APP_BUILD_DATE = "2026-11-27";
 window.ShipHelperAppVersion = APP_VERSION;
 
 /**
@@ -832,7 +859,7 @@ function registerServiceWorker() {
       window.location.reload();
     });
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
-      try { reg.update(); } catch (e) { /* без сети */ }
+      reg.update().catch(() => {}); // Офлайн уже работает через установленный service worker.
     }).catch((err) => {
       // Не критично для работы приложения при первой загрузке — просто
       // не будет офлайн-кеша в этой сессии браузера.
@@ -854,6 +881,13 @@ async function boot() {
   setupLicenseModal();
   setupDefaultDateTimeFields();
   document.getElementById("calc-btn").addEventListener("click", handleCalculate);
+  document.getElementById("compass-use-table").addEventListener("change", invalidateCompassTableResult);
+  document.addEventListener("shiphelper:deviationchange", () => {
+    if (document.getElementById("compass-use-table").checked) invalidateCompassTableResult();
+  });
+  document.addEventListener("shiphelper:ready", () => {
+    document.getElementById("input-deviation").readOnly = document.getElementById("compass-use-table").checked;
+  });
   registerServiceWorker();
 
   await preloadI18n();

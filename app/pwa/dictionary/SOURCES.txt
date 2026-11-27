@@ -1,0 +1,21 @@
+Offline word translations for AZIMUTH
+====================================
+
+The en-ru and ru-en JSON shards adapt the StarDict files published by Daniel
+Gregorini (KOReader Dicts, 2026-09-11), drawn from Wiktionary via Kaikki/wiktextract.
+Original pair-specific attribution and licence texts are included alongside
+the data in this directory.
+
+Data licence: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Source: https://github.com/DanielGregorini/koreader-dicts
+English → Russian: https://danielgregorini.github.io/koreader-dicts/en/en-ru/
+Russian → English: https://danielgregorini.github.io/koreader-dicts/en/ru-en/
+Wiktionary: https://www.wiktionary.org/
+
+Changes by AZIMUTH: the word lookup data is reformatted as plain-text JSON.
+Display markup, typography, audio, usage examples and the full inflection index
+have been omitted. Short glosses and a limited number of word senses are kept.
+The resulting JSON shards are shared under CC BY-SA 4.0. The tool used for this
+conversion is tools/build_word_dictionary.py in the AZIMUTH source tree.

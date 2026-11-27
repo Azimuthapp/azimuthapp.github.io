@@ -1745,7 +1745,7 @@ function setupStability() {
 // правки core/theory.py в любом случае).
 const THEORY_TOPICS = [
   "colregs", "gmdss", "iala", "distress_signals", "light_shapes",
-  "smcp", "meteorology", "isps", "reference_tables",
+  "smcp", "meteorology", "isps", "reference_tables", "voyage_planning",
 ].map((id) => ({ id, status: "ready" }));
 
 const _theoryContentCache = {};
@@ -1875,6 +1875,7 @@ function wrapFlag(body, swallow) {
 }
 
 async function renderTheoryTopic(topicId) {
+  if (!topicId || (topicId === "voyage_planning" && !window.ShipHelperLicense?.isActivated())) return;
   const container = document.getElementById("theory-content");
   const missingNote = document.getElementById("theory-missing-translation");
   const sourcesExpander = document.getElementById("theory-sources-expander");
@@ -1882,6 +1883,8 @@ async function renderTheoryTopic(topicId) {
   const currentLang = lang();
 
   const { content, meta, usedFallback } = await loadTheoryContent(topicId, currentLang);
+  if (topicId === "voyage_planning" && (!window.ShipHelperLicense?.isActivated() ||
+      document.getElementById("theory-topic-select").value !== topicId || lang() !== currentLang)) return;
   missingNote.hidden = !usedFallback;
 
   if (!content.length) {
@@ -1901,6 +1904,16 @@ async function renderTheoryTopic(topicId) {
     discl.textContent = t(key, currentLang);
   }
   const hasOfficial = content.some((e) => e.official && e.official.length);
+
+  if (meta?.source_url && /^https:\/\//.test(meta.source_url)) {
+    const source = document.createElement("a");
+    source.className = "book-source nav-ref";
+    source.href = meta.source_url;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = t("navigation.imo_source", currentLang);
+    container.appendChild(source);
+  }
 
   if (meta && meta.official_source) {
     const src = document.createElement("div");
@@ -2058,6 +2071,7 @@ function setupTheory() {
     const currentValue = select.value;
     select.innerHTML = "";
     THEORY_TOPICS.forEach((topic) => {
+      if (topic.id === "voyage_planning" && !window.ShipHelperLicense?.isActivated()) return;
       const opt = document.createElement("option");
       opt.value = topic.id;
       opt.textContent = t(`topic.${topic.id}.title`, lang());
@@ -2065,7 +2079,7 @@ function setupTheory() {
     });
     let wanted = currentValue;
     if (!wanted) { try { wanted = localStorage.getItem("shiphelper-theory-topic"); } catch (e) { /* нет хранилища */ } }
-    if (wanted && THEORY_TOPICS.some((tp) => tp.id === wanted)) select.value = wanted;
+    if (wanted && Array.from(select.options).some((opt) => opt.value === wanted)) select.value = wanted;
   }
 
   function refresh() {
@@ -2075,6 +2089,7 @@ function setupTheory() {
 
   window.ShipHelperI18n.preloadI18n().then(refresh);
   document.addEventListener("shiphelper:langchange", refresh);
+  document.addEventListener("shiphelper:licensechange", refresh);
   select.addEventListener("change", () => {
     try { localStorage.setItem("shiphelper-theory-topic", select.value); } catch (e) { /* нет хранилища */ }
     renderTheoryTopic(select.value);
@@ -3309,7 +3324,7 @@ window.ShipHelperCalcReset = window.ShipHelperCalcReset || {};
 // кнопка «Сбросить» там означала бы риск стереть накопленную историю одним
 // нажатием, поэтому общий блок ниже их поля не трогает (только повторяет
 // расчёт статусов журнала тревог при следующем входе).
-const CALC_PERSISTENCE_EXCLUDE = new Set(["drill-log", "notices-log"]);
+const CALC_PERSISTENCE_EXCLUDE = new Set(["drill-log", "notices-log", "word-translator"]);
 
 // Кнопки, которые НЕ повторяются автоматически при следующем входе:
 // документы/добавление записей и операция с грузом в остойчивости (она
@@ -3332,6 +3347,7 @@ function setupCalcPersistence() {
   const pageApi = [];
 
   pages.forEach((page) => {
+    if (page.hasAttribute("data-own-persistence")) return;
     const calcId = page.dataset.calc;
     const excluded = CALC_PERSISTENCE_EXCLUDE.has(calcId);
     const storageKey = `shiphelper-calc-${calcId}`;
@@ -3636,7 +3652,7 @@ function setupCalcPersistence() {
 // расширить/сузить правкой этого массива, без изменений остальной
 // логики.
 const PAID_CALCS = new Set([
-  "compass-comparison", "sailing", "log", "cpa", "drift", "true-wind",
+  "rhumb-conversion", "compass-comparison", "sailing", "log", "cpa", "drift", "true-wind",
   "multi-eta", "noon-report", "sextant", "sun-compass",
   "drill-log",
   "squat", "roll-gm", "blind-distance",
@@ -3677,7 +3693,8 @@ function setupPaywall() {
       if (card) targets.push(card);
     });
     PAID_GROUPS.forEach((groupId) => {
-      const group = document.querySelector(`.group-content[data-group="${groupId}"]`);
+      const group = groupId === "theory" ? document.getElementById("theory-standard") :
+        document.querySelector(`.group-content[data-group="${groupId}"]`);
       if (group) targets.push(group);
     });
     return targets;

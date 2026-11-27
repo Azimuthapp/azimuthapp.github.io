@@ -1,0 +1,8 @@
+This dictionary is distributed under Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+It is built from the following sources:
+
+  * wikt-ru-def: Russian Wiktionary via kaikki.org (wiktextract)
+  * wikt-ru-en: English Wiktionary (Russian entries) via kaikki.org (wiktextract)
+  * wikt-ru-to-en: Russian Wiktionary via kaikki.org (wiktextract)

@@ -26,6 +26,8 @@
 const PYTHON_MODULES = [
   "__init__.py",
   "compass.py",
+  "compass_diagram.py",
+  "navigation_aids.py",
   "speed_time_distance.py",
   "sailing.py",
   "log_navigation.py",

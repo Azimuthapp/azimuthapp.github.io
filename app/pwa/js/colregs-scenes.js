@@ -277,7 +277,7 @@
     const { L, B } = sh;
     if (sh.kind === "sail") return [[-B / 2, -L * 0.1, "#ff3b3b", "port"], [B / 2, -L * 0.1, "#33ff88", "stbd"], [0, L / 2, "#ffffff", "stern"]];
     const lights = [[0, -L * 0.28, "#ffffff", "mast"], [-B / 2, L * 0.17, "#ff3b3b", "port"], [B / 2, L * 0.17, "#33ff88", "stbd"], [0, L / 2, "#ffffff", "stern"]];
-    if (L >= 85) lights.push([0, L * 0.12, "#ffffff", "mast2"]);
+    if (L >= 50) lights.push([0, L * 0.12, "#ffffff", "mast2"]);
     return lights;
   }
   // Сектор видимости огня по МППСС Правило 21 (от/до в градусах относительно носа)

@@ -18,7 +18,8 @@
        обычной перезагрузки страницы — см. CLAUDE.md, разделы про
        повторяющийся баг кэширования. При каждом бампе CACHE_NAME нужно
        поднять и это число у всех локальных <script>/<link> ниже. -->
-  <link rel="stylesheet" href="css/theme.css?v=52">
+  <link rel="stylesheet" href="css/theme.css?v=55">
+  <link rel="stylesheet" href="css/learning-tools.css?v=55">
 </head>
 <body>
 
@@ -63,8 +64,8 @@
     <div class="splash-progress" aria-hidden="true"><span></span></div>
     <div class="loading-text" id="loading-text">Загружаю…</div>
   </div>
-  <script src="js/durable-store.js?v=52"></script>
-  <script src="js/splash.js?v=52"></script>
+  <script src="js/durable-store.js?v=55"></script>
+  <script src="js/splash.js?v=55"></script>
 
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
@@ -419,6 +420,10 @@
 
         <nav class="calc-switcher" id="calc-switcher">
           <button class="active" data-calc="compass" data-i18n="app.tabs.compass">Поправка компаса</button>
+          <button data-i18n="app.tabs.compass_diagram" data-calc="compass-diagram"></button>
+          <button data-calc="deviation-table" data-i18n="navigation.table_title"></button>
+          <button data-calc="geographic-range" data-i18n="navigation.range_title"></button>
+          <button data-calc="rhumb-conversion" data-i18n="navigation.rhumb_title"></button>
           <button data-calc="compass-comparison" data-i18n="app.tabs.compass_comparison">Сличение компасов</button>
           <button data-calc="std" data-i18n="app.tabs.std">V/T/S/ETA</button>
           <button data-calc="sailing" data-i18n="app.tabs.sailing">Ортодромия/Локсодромия</button>
@@ -439,6 +444,110 @@
           <button data-calc="astro" data-i18n="app.tabs.astro">Место по Солнцу</button>
           <button data-calc="sun-compass" data-i18n="app.tabs.sun_compass">Поправка компаса по Солнцу</button>
         </nav>
+
+
+        <section class="calc-page" data-calc="deviation-table" data-own-persistence hidden>
+          <div class="card">
+            <h2 class="card-title" data-i18n="navigation.table_title"></h2>
+            <p class="card-subtitle" data-i18n="navigation.table_intro"></p>
+            <p id="dev-scope" class="field-hint"></p>
+            <form id="dev-form">
+              <table class="nav-deviation-table">
+                <thead><tr><th scope="col" id="dev-course-label" data-i18n="navigation.compass_course"></th><th scope="col" id="dev-value-label" data-i18n="navigation.deviation_value"></th><th scope="col" id="dev-side-label" data-i18n="navigation.deviation_side"></th></tr></thead>
+                <tbody id="dev-rows"></tbody>
+              </table>
+              <p class="field-hint" data-i18n="navigation.table_range_note"></p>
+              <button type="submit" class="btn-primary" data-i18n="navigation.table_save"></button>
+              <p id="dev-save-status" class="field-hint" role="status" hidden></p>
+            </form>
+            <div class="disclaimer"><span class="dot"></span><span data-i18n="calc.common.disclaimer"></span></div>
+          </div>
+        </section>
+
+        <section class="calc-page" data-calc="geographic-range" hidden>
+          <div class="card">
+            <h2 class="card-title" data-i18n="navigation.range_title"></h2>
+            <p class="card-subtitle" data-i18n="navigation.range_intro"></p>
+            <form id="geo-form">
+              <div class="field-grid">
+                <div class="field"><label for="geo-eye" data-i18n="navigation.eye_height"></label><input id="geo-eye" type="number" inputmode="decimal" step="any" value="5" required></div>
+                <div class="field"><label for="geo-object" data-i18n="navigation.object_height"></label><input id="geo-object" type="number" inputmode="decimal" step="any" value="25"></div>
+              </div>
+              <button type="submit" id="geo-calc-btn" class="btn-primary" data-i18n="navigation.calculate"></button>
+            </form>
+            <div id="geo-result" class="nav-result" aria-live="polite" hidden></div>
+            <div class="disclaimer"><span class="dot"></span><span data-i18n="calc.common.disclaimer"></span></div>
+          </div>
+        </section>
+
+        <section class="calc-page" data-calc="rhumb-conversion" data-own-persistence hidden>
+          <div class="card">
+            <h2 class="card-title" data-i18n="navigation.rhumb_title"></h2>
+            <p class="card-subtitle" data-i18n="navigation.rhumb_intro"></p>
+            <form id="rhumb-form">
+              <div class="field-grid">
+                <div class="field"><label for="rhumb-kind" data-i18n="navigation.kind"></label>
+                  <select id="rhumb-kind"><option value="heading" data-i18n="navigation.heading"></option><option value="bearing" data-i18n="navigation.bearing"></option></select>
+                </div>
+                <div class="field"><label for="rhumb-reference" data-i18n="diagram.reference"></label>
+                  <select id="rhumb-reference"><option value="compass" data-i18n="diagram.compass"></option><option value="magnetic" data-i18n="diagram.magnetic"></option><option value="true" data-i18n="diagram.true"></option></select>
+                </div>
+                <div class="field"><label for="rhumb-point" data-i18n="navigation.rose"></label><select id="rhumb-point"><option value="" data-i18n="navigation.enter_degrees"></option></select></div>
+                <div class="field"><label for="rhumb-angle" data-i18n="navigation.angle"></label><input id="rhumb-angle" type="number" inputmode="decimal" step="any" value="90"></div>
+                <div class="field"><label for="rhumb-variation" data-i18n="navigation.variation"></label><input id="rhumb-variation" type="number" inputmode="decimal" step="any" value="6" required></div>
+                <div class="field"><label for="rhumb-deviation" data-i18n="navigation.deviation"></label><input id="rhumb-deviation" type="number" inputmode="decimal" step="any" value="-2"></div>
+                <div class="field" id="rhumb-course-field" hidden><label for="rhumb-course" data-i18n="navigation.compass_course"></label><input id="rhumb-course" type="number" inputmode="decimal" step="any"></div>
+              </div>
+              <label class="nav-source"><input id="rhumb-use-table" type="checkbox"> <span data-i18n="navigation.use_table"></span></label>
+              <button type="submit" class="btn-primary" data-i18n="navigation.calculate"></button>
+            </form>
+            <div id="rhumb-result" class="nav-result" aria-live="polite" hidden></div>
+            <div class="disclaimer"><span class="dot"></span><span data-i18n="calc.common.disclaimer"></span></div>
+          </div>
+        </section>
+
+        <section id="compass-diagram" class="calc-page" data-calc="compass-diagram" data-own-persistence hidden>
+          <div class="card"><h2 data-i18n="diagram.title" class="card-title"></h2><p data-i18n="diagram.subtitle" class="card-subtitle"></p>
+            <div class="segmented learning-mode"><button data-i18n="diagram.chart"  data-cd-tab="chart" type="button" class="active"></button><button data-i18n="diagram.formulas"  data-cd-tab="formulas" type="button" class=""></button><button data-i18n="diagram.exercise"  data-cd-tab="exercise" type="button" class=""></button></div>
+            <div data-cd-screen="chart">
+              <div class="calc-controls">
+                <span class="calc-autosave" data-i18n="diagram.autosave"></span>
+                <button type="button" id="cd-reset" class="calc-reset-btn" data-i18n="diagram.reset"></button>
+              </div>
+              <div class="cd-inputs"><div class="field"><label data-i18n="diagram.reference" for="cd-reference"></label><select id="cd-reference"><option data-i18n="diagram.true" value="true"></option><option data-i18n="diagram.magnetic" value="magnetic"></option><option data-i18n="diagram.compass" value="compass" selected></option></select></div><div class="field"><label data-i18n="diagram.heading" for="cd-heading"></label><input id="cd-heading" type="number" inputmode="decimal" min="0" max="360" step="0.1" value="48"></div><div class="field"><label data-i18n="diagram.bearing" for="cd-bearing"></label><input id="cd-bearing" type="number" inputmode="decimal" min="0" max="360" step="0.1" value="103"></div><div class="field"><label data-i18n="diagram.variation" for="cd-variation"></label><input id="cd-variation" type="number" inputmode="decimal" min="-180" max="180" step="0.1" value="12"></div><div class="field"><label data-i18n="diagram.deviation" for="cd-deviation"></label><input id="cd-deviation" type="number" inputmode="decimal" min="-180" max="180" step="0.1" value="8"></div></div>
+              <label class="nav-source"><input id="cd-use-table" type="checkbox"> <span data-i18n="navigation.use_table"></span></label>
+              <p id="cd-table-status" class="field-hint" role="status" hidden></p>
+              <p class="field-hint warning" id="cd-invalid" data-i18n="diagram.invalid" role="status" hidden></p>
+              <p class="field-hint warning" id="cd-error" data-i18n="diagram.engine_error" role="status" hidden></p>
+              <div class="learning-layout">
+                <div class="learning-inset">
+                  <div class="learning-controls"><button data-i18n="diagram.all"  data-cd-layer="all" type="button" class="btn-secondary active"></button><button data-i18n="diagram.heading"  data-cd-layer="heading" type="button" class="btn-secondary"></button><button data-i18n="diagram.bearing"  data-cd-layer="bearing" type="button" class="btn-secondary"></button><button data-i18n="diagram.reciprocal"  data-cd-layer="reciprocal" type="button" class="btn-secondary"></button></div>
+                  <svg id="cd-chart" class="cd-chart" viewBox="0 0 560 430" aria-labelledby="cd-chart-caption"></svg>
+                  <div class="cd-legend"><span data-i18n="diagram.def_north_true" style="--north:#91c6e3"></span><span data-i18n="diagram.def_north_magnetic" style="--north:#d2a359"></span><span data-i18n="diagram.def_north_compass" style="--north:#a998ef"></span></div>
+                  <p id="cd-chart-caption" class="field-hint" data-i18n="diagram.drag_hint"></p>
+                </div>
+                <div class="learning-inset">
+                  <table class="cd-grid"><thead><tr><th></th><th data-i18n="diagram.true" scope="col"></th><th data-i18n="diagram.magnetic" scope="col"></th><th data-i18n="diagram.compass" scope="col"></th></tr></thead><tbody><tr><th data-i18n="diagram.heading" scope="row"></th><td><button data-cd-value="heading:true" type="button" aria-pressed="false">—</button></td><td><button data-cd-value="heading:magnetic" type="button" aria-pressed="false">—</button></td><td><button data-cd-value="heading:compass" type="button" aria-pressed="false">—</button></td></tr><tr><th data-i18n="diagram.bearing" scope="row"></th><td><button data-cd-value="bearing:true" type="button" aria-pressed="false">—</button></td><td><button data-cd-value="bearing:magnetic" type="button" aria-pressed="false">—</button></td><td><button data-cd-value="bearing:compass" type="button" aria-pressed="false">—</button></td></tr><tr><th data-i18n="diagram.reciprocal" scope="row"></th><td><button data-cd-value="reciprocal:true" type="button" aria-pressed="false">—</button></td><td><button data-cd-value="reciprocal:magnetic" type="button" aria-pressed="false">—</button></td><td><button data-cd-value="reciprocal:compass" type="button" aria-pressed="false">—</button></td></tr></tbody></table>
+                  <div id="cd-correction" class="cd-math">—</div>
+                  <h3 id="cd-explain-title" class="cd-subheading"></h3>
+                  <p id="cd-definition" class="field-hint"></p>
+                  <output id="cd-step" class="cd-math" aria-live="polite">—</output>
+                  <p id="cd-relative-result" class="field-hint">—</p>
+                </div>
+              </div>
+            </div>
+            <div data-cd-screen="formulas" hidden><p data-i18n="diagram.normalization" class="card-subtitle"></p>
+              <div class="cd-formulas"><section class="learning-inset"><h3 data-i18n="diagram.heading" class="cd-subheading"></h3><code data-i18n="diagram.math_heading_1" class="cd-math"></code><code data-i18n="diagram.math_heading_2" class="cd-math"></code><code data-i18n="diagram.math_heading_3" class="cd-math"></code></section><section class="learning-inset"><h3 data-i18n="diagram.bearing" class="cd-subheading"></h3><code data-i18n="diagram.math_bearing_1" class="cd-math"></code><code data-i18n="diagram.math_bearing_2" class="cd-math"></code><code data-i18n="diagram.math_bearing_3" class="cd-math"></code></section><section class="learning-inset"><h3 data-i18n="diagram.reciprocal" class="cd-subheading"></h3><code data-i18n="diagram.math_reciprocal_1" class="cd-math"></code><code data-i18n="diagram.math_reciprocal_2" class="cd-math"></code><code data-i18n="diagram.math_reciprocal_3" class="cd-math"></code><p data-i18n="diagram.reciprocal_note" class="card-subtitle"></p></section><section class="learning-inset"><h3 data-i18n="diagram.corrections" class="cd-subheading"></h3><code data-i18n="diagram.math_corrections_1" class="cd-math"></code><code data-i18n="diagram.math_corrections_2" class="cd-math"></code><code data-i18n="diagram.math_corrections_3" class="cd-math"></code><p data-i18n="diagram.correction_note" class="card-subtitle"></p></section><section class="learning-inset"><h3 data-i18n="diagram.relative_title" class="cd-subheading"></h3><code data-i18n="diagram.math_relative_title_1" class="cd-math"></code><code data-i18n="diagram.math_relative_title_2" class="cd-math"></code><code data-i18n="diagram.math_relative_title_3" class="cd-math"></code><p data-i18n="diagram.relative_note" class="card-subtitle"></p></section></div>
+            </div>
+            <div class="cd-task" data-cd-screen="exercise" hidden>
+              <p data-i18n="diagram.challenge" class="card-subtitle"></p>
+              <div class="field"><label for="cd-answer" data-i18n="diagram.answer"></label><input id="cd-answer" type="number" inputmode="decimal" min="0" max="360" step="0.1"></div>
+              <button data-i18n="diagram.check" id="cd-check"  type="button" class="btn-primary"></button>
+              <p id="cd-feedback" class="field-hint" aria-live="polite"></p>
+            </div>
+            <div class="disclaimer learning-spacer"><span class="dot"></span><span data-i18n="calc.common.disclaimer" ></span></div>
+          </div>
+        </section>
 
         <!-- ===================== Компас ===================== -->
         <section class="calc-page" data-calc="compass">
@@ -493,6 +602,8 @@
             </div>
           </div>
 
+          <label class="nav-source"><input id="compass-use-table" type="checkbox"> <span data-i18n="navigation.use_table"></span></label>
+            <p id="compass-table-status" class="field-hint role="status" hidden></p>
           <button class="btn-primary" id="calc-btn" data-i18n="calc.compass.calc_btn">Рассчитать поправку</button>
 
           <div class="result" id="result-box">
@@ -1400,6 +1511,7 @@
         <div class="group-content" data-group="tools" hidden>
 
         <nav class="calc-switcher">
+          <button data-i18n="app.tabs.word_translator" data-calc="word-translator"></button>
           <button class="active" data-calc="unit-converter" data-i18n="app.tabs.unit_converter">Конвертер единиц</button>
           <button data-calc="coords-converter" data-i18n="app.tabs.coords_converter">Конвертер координат</button>
           <button data-calc="drill-log" data-i18n="app.tabs.drill_log">Журнал судовых тревог</button>
@@ -1407,6 +1519,39 @@
         </nav>
 
         <!-- ===================== Конвертер единиц ===================== -->
+
+        <section class="calc-page" data-calc="word-translator" hidden>
+          <div class="card"><h2 data-i18n="translate.title" class="card-title"></h2><p data-i18n="translate.intro" class="card-subtitle"></p>
+            <form id="translate-form" autocomplete="off">
+              <div class="learning-controls">
+                <div class="field" style="margin:0;min-width:210px">
+                  <label for="translate-direction" data-i18n="translate.direction"></label>
+                  <select id="translate-direction"><option data-i18n="translate.ruen" value="ru-en"></option><option data-i18n="translate.enru" value="en-ru"></option></select>
+                </div>
+                <button data-i18n="translate.swap" id="translate-swap"  type="button" class="btn-secondary"></button>
+              </div>
+              <div class="learning-layout translate-layout">
+                <div class="learning-inset translate-editor">
+                  <div class="field">
+                    <label for="translate-word" data-i18n="translate.input"></label>
+                    <input type="text" id="translate-word" maxlength="55" lang="ru" spellcheck="false" autocapitalize="off">
+                  </div>
+                  <button type="submit" class="btn-primary" data-i18n="translate.submit"></button>
+                </div>
+                <div class="learning-inset" aria-live="polite">
+                  <h3 class="cd-subheading" data-i18n="translate.result"></h3>
+                  <div id="translate-results"></div><p class="field-hint" role="status" id="translate-status"></p>
+                </div>
+              </div>
+            </form>
+            <details class="expander learning-spacer"><summary data-i18n="translate.credits"></summary>
+              <div class="expander-body"><p data-i18n="translate.licence" class="card-subtitle"></p>
+                <a href="dictionary/SOURCES.txt" target="_blank" rel="noopener" data-i18n="translate.source_link"></a>
+              </div>
+            </details>
+          </div>
+        </section>
+
         <section class="calc-page" data-calc="unit-converter">
         <div class="card">
           <h2 class="card-title" data-i18n="calc.unit_converter.title">Конвертер единиц измерения</h2>
@@ -2913,7 +3058,11 @@
           <div class="segmented" id="theory-mode-switch">
             <button class="active" data-mode="book" data-i18n="trainer.mode_book">Справочник</button>
             <button data-mode="trainer" data-i18n="trainer.mode_trainer">Тренажёр МППСС</button>
+<button data-i18n="lights.title" data-mode="lights"></button>
           </div>
+        </div>
+        <div id="theory-standard">
+        <div class="card theory-only">
 
           <div class="field theory-only">
             <label data-i18n="theory.topic_label">Тема</label>
@@ -2978,6 +3127,60 @@
             <span data-i18n="trainer.disclaimer">Учебные ситуации упрощены: в реальном расхождении решение принимают по всей обстановке (Правила 2, 7, 8). Тренажёр не заменяет знание полного текста МППСС-72.</span>
           </div>
         </div>
+
+        </div><!-- /theory-standard -->
+        <section class="card lights-card" id="lights-360">
+          <h2 data-i18n="lights.title" class="card-title"></h2><p data-i18n="lights.intro" class="card-subtitle"></p>
+          <div class="segmented learning-mode">
+            <button data-i18n="lights.browse"  data-light-tab="browse" type="button" class="active"></button><button data-i18n="lights.quiz"  data-light-tab="quiz" type="button" class="btn-secondary"></button>
+          </div>
+          <div id="lights-browse" class="field">
+            <label for="lights-preset" data-i18n="lights.ship"></label><select id="lights-preset"></select>
+          </div>
+          <p id="lights-render-error" class="field-hint warning" data-i18n="lights.unavailable" hidden></p>
+          <div class="learning-controls lights-view-modes">
+            <button class="btn-secondary active" type="button" data-light-view="3d" aria-pressed="true" data-i18n="lights.view_3d"></button>
+            <button class="btn-secondary" type="button" data-light-view="diagram" aria-pressed="false" data-i18n="lights.view_diagram"></button>
+            <label id="lights-only-toggle" hidden>
+              <input id="lights-only" type="checkbox"> <span data-i18n="lights.only"></span>
+            </label>
+          </div>
+          <div class="learning-layout" id="lights-layout">
+            <div>
+              <div class="lights-stage">
+                <canvas id="lights-viewport" aria-describedby="lights-rotation-help"></canvas>
+                <span class="lights-bearing" id="lights-orientation"></span>
+              </div>
+              <p class="field-hint" id="lights-rotation-help" data-i18n="lights.drag"></p>
+              <div class="lights-views learning-controls" id="lights-views"><button data-i18n="lights.bow"  data-azimuth="0" type="button" class="btn-secondary"></button><button data-i18n="lights.left_view"  data-azimuth="270" type="button" class="btn-secondary"></button><button data-i18n="lights.right_view"  data-azimuth="90" type="button" class="btn-secondary"></button><button data-i18n="lights.stern_view"  data-azimuth="180" type="button" class="btn-secondary"></button></div>
+              <div class="lights-angles">
+                <div class="field"><label for="lights-angle" data-i18n="lights.azimuth"></label>
+                  <input type="range" id="lights-angle" min="0" max="359" value="68" step="1"></div>
+                <div class="field"><label for="lights-tilt" data-i18n="lights.tilt"></label>
+                  <input type="range" id="lights-tilt" min="3" max="35" value="15" step="1"></div>
+              </div>
+              <div class="preview-row learning-spacer"><output id="lights-angle-value" for="lights-angle">068°</output>
+                <button data-i18n="lights.pause" id="lights-pause"  type="button" class="btn-secondary"></button></div>
+            </div>
+            <div id="lights-details" class="learning-inset">
+              <div class="preview-row"><h3 data-i18n="lights.visibility" class="cd-subheading"></h3>
+                <label><input id="lights-show-sectors" type="checkbox" checked> <span data-i18n="lights.sectors" ></span></label>
+              </div>
+              <canvas id="lights-sectors" class="lights-dial" aria-describedby="lights-legend"></canvas>
+              <ul id="lights-legend" class="lights-legend"></ul>
+              <p id="lights-pattern" class="field-hint"></p>
+              <button data-i18n="lights.view_rule" id="lights-rule"  type="button" class="btn-secondary"></button>
+              <p id="lights-demo-note" class="field-hint" data-i18n="lights.demo_note"></p>
+            </div>
+          </div>
+          <div id="lights-quiz" class="learning-inset learning-spacer" hidden>
+            <h3 data-i18n="lights.quiz_question" class="cd-subheading"></h3>
+            <div id="lights-answers" class="lights-quiz-answers"></div>
+            <p id="lights-quiz-feedback" role="status"></p>
+            <button data-i18n="lights.next" id="lights-next"  type="button" class="btn-primary"></button>
+          </div>
+          <div class="disclaimer learning-spacer"><span class="dot"></span><span data-i18n="lights.disclaimer" ></span></div>
+        </section>
         </div>
         <!-- ===================== /Группа "Теория и справочник" =================== -->
 
@@ -2994,21 +3197,27 @@
        грузит остальные свои файлы (.wasm/.zip) через fetch(), и sw.js
        кэширует их все одинаково (см. PYODIDE_URL_PREFIX в sw.js). -->
   <script src="vendor/pyodide/pyodide.js"></script>
-  <script src="js/i18n.js?v=52"></script>
-  <script src="js/pyodide-bridge.js?v=52"></script>
-  <script src="js/docx-writer.js?v=52"></script>
-  <script src="js/colregs-scenes.js?v=52"></script>
-  <script src="js/theory-scenes.js?v=52"></script>
-  <script src="js/colregs-trainer.js?v=52"></script>
-  <script src="js/home.js?v=52"></script>
-  <script src="js/scroll-ui.js?v=52"></script>
-  <script src="vendor/tweetnacl/nacl-fast.min.js?v=52"></script>
-  <script src="js/license.js?v=52"></script>
-  <script src="js/ios.js?v=52"></script>
-  <script src="js/legal.js?v=52"></script>
-  <script src="js/app.js?v=52"></script>
-  <script src="js/steps-en.js?v=52"></script>
-  <script src="js/calculators.js?v=52"></script>
-  <script src="js/ship-profile.js?v=52"></script>
+  <script src="js/i18n.js?v=55"></script>
+  <script src="js/pyodide-bridge.js?v=55"></script>
+  <script src="js/docx-writer.js?v=55"></script>
+  <script src="js/colregs-scenes.js?v=55"></script>
+  <script src="js/theory-scenes.js?v=55"></script>
+  <script src="js/colregs-trainer.js?v=55"></script>
+  <script src="js/home.js?v=55"></script>
+  <script src="js/scroll-ui.js?v=55"></script>
+  <script src="vendor/tweetnacl/nacl-fast.min.js?v=55"></script>
+  <script src="js/license.js?v=55"></script>
+  <script src="js/ios.js?v=55"></script>
+  <script src="js/legal.js?v=55"></script>
+  <script src="js/app.js?v=55"></script>
+  <script src="js/steps-en.js?v=55"></script>
+  <script src="js/calculators.js?v=55"></script>
+  <script src="js/ship-profile.js?v=55"></script>
+  <script src="js/navigation-aids.js?v=55"></script>
+  <script src="js/compass-diagram.js?v=55"></script>
+  <script src="js/word-translator.js?v=55"></script>
+  <script src="js/light-configurations.js?v=55"></script>
+  <script src="js/ship-light-view.js?v=55"></script>
+  <script src="js/lights-360.js?v=55"></script>
 </body>
 </html>

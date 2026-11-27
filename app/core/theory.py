@@ -59,6 +59,7 @@ TOPICS: list[TopicMeta] = [
     TopicMeta("smcp", "SMCP", "Стандартный морской разговорный словарь", "ready"),
     TopicMeta("meteorology", "Метеорология", "Шкала Бофорта и погодные символы", "ready"),
     TopicMeta("isps", "ISPS", "Основы охраны судна по Кодексу ОСПС", "ready"),
+    TopicMeta("voyage_planning", "Планирование перехода", "ИМО A.893(21) — планирование перехода", "ready"),
     TopicMeta("reference_tables", "Справочные таблицы", "Бофорт, единицы измерения, дальность видимости, румбы", "ready"),
 ]
 
@@ -289,6 +290,7 @@ TOPIC_SOURCES: dict[str, list[str]] = {
         "стабильные, общеизвестные положения части A Кодекса, не менялись "
         "с момента принятия.",
     ],
+    "voyage_planning": ["IMO Assembly Resolution A.893(21), adopted on 25 November 1999, annex §§1–5."],
     "reference_tables": [
         "Шкала Бофорта — та же WMO-таблица (NOAA weather.gov/mfl/beaufort), "
         "что и в теме \"Метеорология\"; здесь она дана в сжатом виде одной "

@@ -204,6 +204,7 @@
     currentTank = 0;
     renderTank();
     filling = false;
+    document.dispatchEvent(new Event("shiphelper:shipchange"));
     renderSelect();
     refreshDerived();
   }
@@ -536,5 +537,20 @@
   // Подписи строятся через t() — ждём загрузки строк (как драфт-сюрвей в calculators.js)
   const pre = window.ShipHelperI18n.preloadI18n ? window.ShipHelperI18n.preloadI18n() : Promise.resolve();
   pre.then(() => { setupPage(); setupBars(); });
-  window.ShipHelperShip = { active, open: openShipPage, refresh: refreshDerived };
+  function saveCompassDeviation(values) {
+    const ship = active();
+    if (!ship) return false;
+    const previous = ship.compass_deviation;
+    ship.compass_deviation = values;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(store));
+      return true;
+    } catch (e) {
+      if (previous === undefined) delete ship.compass_deviation;
+      else ship.compass_deviation = previous;
+      return false;
+    }
+  }
+
+  window.ShipHelperShip = { active, open: openShipPage, refresh: refreshDerived, saveCompassDeviation };
 })();

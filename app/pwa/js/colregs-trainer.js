@@ -576,7 +576,7 @@
     window.ShipHelperI18n.preloadI18n().then(renderBest);
   }
 
-  window.ShipHelperTrainer = { SCENARIOS, _simulate: simulate, _start: start, open: () => setMode("trainer"), setMode };
+  window.ShipHelperTrainer = { SCENARIOS, _simulate: simulate, _start: start, openRule, open: () => setMode("trainer"), setMode };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup);
   else setup();
 })();
