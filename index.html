@@ -130,6 +130,81 @@ footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
   section{padding-top:44px}
   .stat .n{font-size:34px}
 }
+/* Seasonal price preview */
+.hero{position:relative;padding-top:22px;isolation:isolate}
+.ny-banner{position:relative;min-height:67px;display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 31px;padding:23px 18px 8px;overflow:hidden;border-radius:15px;border:1px solid #8e744f65;background:radial-gradient(ellipse at 50% -60%,#214348 0,transparent 78%),linear-gradient(110deg,#101616,#151812 59%,#17140f);font-size:13px;letter-spacing:.035em;color:#f0e7d1}
+.ny-banner b,.ny-star{color:#efd298}.ny-star{font-size:16px}
+.ny-snow{position:absolute;left:0;right:0;top:85px;height:390px;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 74%,transparent)}
+.ny-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#e3eef5;opacity:.28;animation:ny-fall var(--d) linear var(--delay) infinite}
+@keyframes ny-fall{from{transform:translate(-14px,-12px)}to{transform:translate(25px,413px)}}
+.ny-open{display:inline-flex;gap:25px;align-items:center;margin:21px 0 -14px;padding:12px 21px;border:1px solid #e3c07f7d;border-radius:11px;color:#f8dfa7;background:linear-gradient(115deg,#302819,#18160e);font:700 15px var(--font);cursor:pointer}
+.ny-open:hover{background:#41341e}.ny-open span{color:#e5bf75}
+body:has(#ny-prices[open]){overflow:hidden}
+#ny-prices{color:var(--text);font:inherit;padding:0;position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;max-width:100%;width:min(100%,475px);border:0;border-left:1px solid #c9a35a55;background:#101416;box-shadow:-24px 0 85px #0009;overflow:auto}
+#ny-prices[open]{animation:ny-enter .25s ease-out}
+#ny-prices::backdrop{background:#040607ad;backdrop-filter:blur(3px)}
+@keyframes ny-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.ny-sheet{position:relative;padding:48px 32px 32px;min-height:100%;background:radial-gradient(ellipse at 82% -10%,#28444788,transparent 48%),linear-gradient(175deg,#101618,#11100e 81%)}
+.ny-close{position:absolute;right:23px;top:20px;border:1px solid #b3a4845d;border-radius:50%;background:#11191a;color:#f3e4c7;width:42px;height:42px;font:26px/1 var(--font);cursor:pointer}
+.ny-kicker{margin:0 0 9px;color:#eac682;font-size:11px;font-weight:700;letter-spacing:.19em}
+#ny-title{margin:0;color:#f8f4e9;font:700 31px/1.15 var(--font);letter-spacing:-.035em;text-transform:none}
+.ny-sub,.ny-foot{margin:12px 0 0;color:#c2bcb0;font-size:14px}
+.ny-tariffs{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ny-tariff{padding:14px 16px;border:1px solid #a68a5859;border-radius:13px;background:#171a19;box-shadow:inset 0 1px #fbe5b30b}
+.ny-term,.ny-values{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ny-term strong{font-size:16px}.ny-term span{color:#b6e9d9;background:#234236;border:1px solid #58847466;border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px}
+.ny-values{justify-content:flex-start;margin-top:7px;gap:15px;flex-wrap:wrap}
+.ny-values del{color:#aaa297;font-size:14px}.ny-values strong{font-size:26px;color:#f2d393;font-variant-numeric:tabular-nums;line-height:1.15}
+.ny-foot{font-size:13px;margin-top:19px}
+@media(max-width:560px){.hero{padding-top:12px}.ny-banner{margin-bottom:27px;min-height:58px;gap:8px;padding-inline:8px}.ny-banner b{white-space:nowrap}.ny-sheet{padding:58px 23px 24px}#ny-title{font-size:29px}}
+@media(prefers-reduced-motion:reduce){#ny-prices[open]{animation:none}.ny-snow{display:none}}
+
+
+.ny-banner{background:radial-gradient(ellipse at 50% -65%,#225d57,transparent 80%),linear-gradient(110deg,#191824,#172417 59%,#241610);border-color:#c4aa6b7b}
+.ny-snow{top:77px;height:555px;mask-image:linear-gradient(transparent,#000 7%,#000 72%,transparent)}
+.ny-snow i{width:var(--size);height:var(--size);font:var(--size)/1 system-ui;color:#f3faff;opacity:var(--alpha);background:#e7f7ff;box-shadow:0 0 4px #d3efff6b;animation-name:ny-deep-snow}
+.ny-snow i:not(:empty){background:none;box-shadow:none;text-shadow:0 0 6px #a9dfff5a}
+@keyframes ny-deep-snow{from{transform:translate(0,-16px) rotate(0)}to{transform:translate(var(--sway),585px) rotate(140deg)}}
+@media(max-width:560px){.ny-snow{top:70px}}
+@media(prefers-reduced-motion:reduce){.ny-snow{display:none}}
+
+
+.hero{padding-top:98px}
+.ny-photo{position:absolute;z-index:-3;pointer-events:none;top:0;left:50%;width:min(1460px,100vw);aspect-ratio:2/1;transform:translateX(-50%);overflow:hidden}
+.ny-photo::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(to bottom,transparent 0 58%,#0505056a 80%,#050505 100%),
+  url("img/azimuth-winter.png") center top/100% auto no-repeat;
+  mask-image:linear-gradient(90deg,#0000,#000 7% 93%,#0000)}
+.ny-photo i{position:absolute;left:var(--x);top:var(--y);width:68px;height:68px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--light),transparent 69%);opacity:.12;mix-blend-mode:screen;
+  animation:ny-photo-glow 4s ease-in-out var(--delay) infinite}
+@keyframes ny-photo-glow{0%,100%{opacity:.08}50%{opacity:.32}}
+.ny-banner{margin:0 auto 25px;width:max-content;max-width:100%;min-height:0;padding:7px 17px;gap:9px;
+  color:#f3ddbb;background:#151513a6;backdrop-filter:blur(7px);border:1px solid #c9a36472;
+  border-radius:100px;font-size:12px;letter-spacing:.045em}
+.ny-star{font-size:12px}
+.ny-snow{top:73px;height:570px;z-index:-1;mask-image:linear-gradient(transparent,#000 8%,#000 62%,transparent)}
+.ny-snow i{opacity:calc(var(--alpha)*.72)}
+.ny-snow i:nth-child(4n){filter:blur(1px)}
+.ny-snow i:not(:empty){color:#e1edfb;text-shadow:0 0 7px #adc5d880}
+.hero .mark{background:#080b0e}
+.hero .lead{color:#e0d9ca;text-shadow:0 1px 10px #000}
+@media(max-width:1040px){.hero{padding-top:74px}}
+@media(max-width:660px){
+ .hero{padding-top:65px}
+ .ny-banner{margin-bottom:24px;font-size:11px}
+ .ny-photo{width:100vw;height:490px;aspect-ratio:auto}
+ .ny-photo::before{background:linear-gradient(to bottom,transparent,#070b14 44%,#050505 82%),
+   url("img/azimuth-winter.png") center top/720px auto no-repeat;mask-image:none}
+ .ny-photo::after{content:"";position:absolute;top:105px;right:0;width:145px;height:245px;
+   background:url("img/azimuth-winter.png") right -59px/600px auto no-repeat;
+   mask-image:radial-gradient(ellipse 105% 69% at 96% 41%,#000 30%,#0009 55%,transparent 90%);opacity:.86}
+ .ny-photo i{display:none}
+ .ny-snow{top:62px;height:573px}
+ .hero .mark{margin-bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){.ny-photo i{animation:none}.ny-snow{display:none}}
+
 </style>
 </head>
 <body>
@@ -148,12 +223,22 @@ footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
 
 <main class="wrap">
   <header class="hero">
+    <div class="ny-photo" aria-hidden="true"><i style="--x:6.4%;--y:3%;--light:#f6bd7d;--delay:-0.00s"></i><i style="--x:17.6%;--y:7.9%;--light:#de403b;--delay:-0.43s"></i><i style="--x:25.7%;--y:10.4%;--light:#f8ba78;--delay:-0.86s"></i><i style="--x:32.2%;--y:9.2%;--light:#89b67b;--delay:-1.29s"></i><i style="--x:39.3%;--y:5.6%;--light:#ffce8b;--delay:-1.72s"></i><i style="--x:46.5%;--y:7.7%;--light:#ec5146;--delay:-2.15s"></i><i style="--x:53.3%;--y:8.9%;--light:#ffce8b;--delay:-2.58s"></i><i style="--x:59.8%;--y:8.7%;--light:#7ea67f;--delay:-3.01s"></i><i style="--x:66.7%;--y:5.5%;--light:#edc187;--delay:-3.44s"></i><i style="--x:73.2%;--y:7.6%;--light:#ee5147;--delay:-3.87s"></i><i style="--x:81.7%;--y:8.9%;--light:#ffcf8d;--delay:-4.30s"></i><i style="--x:89.1%;--y:7%;--light:#88b77f;--delay:-4.73s"></i><i style="--x:98%;--y:4.7%;--light:#df493c;--delay:-5.16s"></i></div>
+    <div class="ny-banner">
+      <span class="ny-star" aria-hidden="true">✦</span><span>Новогодняя акция <b>· скидки до 20%</b></span>
+      <span class="ny-star" aria-hidden="true">✦</span></div>
+    <div class="ny-snow" aria-hidden="true"><i style="--x:56.41%;--d:18.0s;--delay:-8.3s;--size:7.6px;--alpha:0.48;--sway:52px">❄</i><i style="--x:45.09%;--d:18.0s;--delay:-0.4s;--size:3.2px;--alpha:0.41;--sway:-66px"></i><i style="--x:49.82%;--d:18.8s;--delay:-18.6s;--size:3.2px;--alpha:0.31;--sway:-58px"></i><i style="--x:20.25%;--d:19.0s;--delay:-16.6s;--size:16.2px;--alpha:0.60;--sway:46px">❄</i><i style="--x:29.57%;--d:15.9s;--delay:-2.1s;--size:4.2px;--alpha:0.24;--sway:-3px"></i><i style="--x:92.78%;--d:20.9s;--delay:-17.9s;--size:4.8px;--alpha:0.45;--sway:38px"></i><i style="--x:8.19%;--d:22.0s;--delay:-21.4s;--size:5.1px;--alpha:0.29;--sway:-36px">❄</i><i style="--x:89.49%;--d:21.8s;--delay:-17.7s;--size:3.3px;--alpha:0.47;--sway:17px">❅</i><i style="--x:41.01%;--d:13.8s;--delay:-11.1s;--size:4.6px;--alpha:0.40;--sway:-57px"></i><i style="--x:36.17%;--d:24.6s;--delay:-4.1s;--size:12.6px;--alpha:0.57;--sway:-49px">❄</i><i style="--x:81.26%;--d:23.9s;--delay:-13.1s;--size:2.4px;--alpha:0.36;--sway:26px"></i><i style="--x:8.10%;--d:21.0s;--delay:-0.7s;--size:3.2px;--alpha:0.56;--sway:-46px"></i><i style="--x:53.50%;--d:23.6s;--delay:-12.9s;--size:16.1px;--alpha:0.27;--sway:-17px">❄</i><i style="--x:4.75%;--d:14.2s;--delay:-4.1s;--size:3.0px;--alpha:0.60;--sway:-38px"></i><i style="--x:59.03%;--d:20.5s;--delay:-12.7s;--size:3.2px;--alpha:0.48;--sway:-33px">✦</i><i style="--x:75.75%;--d:23.4s;--delay:-12.4s;--size:4.2px;--alpha:0.65;--sway:26px">❄</i><i style="--x:75.34%;--d:16.4s;--delay:-1.8s;--size:2.4px;--alpha:0.41;--sway:24px"></i><i style="--x:47.46%;--d:15.2s;--delay:-2.0s;--size:2.8px;--alpha:0.61;--sway:48px"></i><i style="--x:30.04%;--d:23.5s;--delay:-12.4s;--size:9.1px;--alpha:0.54;--sway:-3px">❄</i><i style="--x:59.57%;--d:12.0s;--delay:-5.9s;--size:3.1px;--alpha:0.57;--sway:23px"></i><i style="--x:31.95%;--d:19.8s;--delay:-10.4s;--size:3.6px;--alpha:0.40;--sway:44px"></i><i style="--x:4.59%;--d:21.8s;--delay:-15.9s;--size:10.0px;--alpha:0.50;--sway:-60px">❄</i><i style="--x:48.38%;--d:22.3s;--delay:-17.3s;--size:3.1px;--alpha:0.37;--sway:-72px"></i><i style="--x:80.31%;--d:16.1s;--delay:-10.2s;--size:3.5px;--alpha:0.23;--sway:-72px"></i><i style="--x:72.55%;--d:24.1s;--delay:-4.5s;--size:8.8px;--alpha:0.50;--sway:42px">❄</i><i style="--x:39.40%;--d:20.6s;--delay:-15.3s;--size:3.8px;--alpha:0.49;--sway:-71px"></i><i style="--x:53.14%;--d:19.4s;--delay:-4.4s;--size:4.3px;--alpha:0.27;--sway:53px"></i><i style="--x:98.68%;--d:20.0s;--delay:-16.9s;--size:5.2px;--alpha:0.32;--sway:-38px">❄</i><i style="--x:25.41%;--d:19.3s;--delay:-4.0s;--size:3.0px;--alpha:0.35;--sway:-64px">❅</i><i style="--x:84.17%;--d:14.2s;--delay:-10.2s;--size:3.5px;--alpha:0.60;--sway:-34px"></i><i style="--x:19.55%;--d:24.1s;--delay:-13.1s;--size:10.5px;--alpha:0.24;--sway:-10px">❄</i><i style="--x:95.82%;--d:11.9s;--delay:-2.9s;--size:2.5px;--alpha:0.31;--sway:3px"></i><i style="--x:21.63%;--d:22.2s;--delay:-13.5s;--size:4.5px;--alpha:0.55;--sway:-46px"></i><i style="--x:70.28%;--d:18.7s;--delay:-6.0s;--size:16.5px;--alpha:0.41;--sway:-30px">❄</i><i style="--x:57.86%;--d:14.3s;--delay:-2.8s;--size:4.9px;--alpha:0.42;--sway:38px"></i><i style="--x:53.15%;--d:11.4s;--delay:-11.4s;--size:3.4px;--alpha:0.59;--sway:-48px">✦</i><i style="--x:30.71%;--d:13.4s;--delay:-10.2s;--size:4.7px;--alpha:0.47;--sway:7px">❄</i><i style="--x:90.58%;--d:17.5s;--delay:-5.7s;--size:3.1px;--alpha:0.52;--sway:3px"></i><i style="--x:0.14%;--d:20.8s;--delay:-6.5s;--size:3.8px;--alpha:0.28;--sway:1px"></i><i style="--x:15.32%;--d:23.7s;--delay:-0.8s;--size:15.0px;--alpha:0.31;--sway:33px">❄</i><i style="--x:25.04%;--d:19.6s;--delay:-9.9s;--size:4.7px;--alpha:0.45;--sway:-7px"></i><i style="--x:15.00%;--d:22.5s;--delay:-12.0s;--size:4.4px;--alpha:0.66;--sway:23px"></i><i style="--x:77.72%;--d:16.9s;--delay:-2.4s;--size:7.2px;--alpha:0.25;--sway:-4px">❄</i><i style="--x:59.32%;--d:19.6s;--delay:-7.8s;--size:3.8px;--alpha:0.46;--sway:59px"></i><i style="--x:23.25%;--d:19.5s;--delay:-8.5s;--size:4.3px;--alpha:0.27;--sway:-46px"></i><i style="--x:87.47%;--d:24.6s;--delay:-23.6s;--size:12.6px;--alpha:0.31;--sway:42px">❄</i><i style="--x:11.29%;--d:23.9s;--delay:-9.1s;--size:4.9px;--alpha:0.33;--sway:7px"></i><i style="--x:51.64%;--d:14.1s;--delay:-4.6s;--size:2.1px;--alpha:0.61;--sway:-40px"></i><i style="--x:31.95%;--d:20.3s;--delay:-4.7s;--size:10.4px;--alpha:0.62;--sway:9px">❄</i><i style="--x:72.62%;--d:18.1s;--delay:-10.8s;--size:4.7px;--alpha:0.38;--sway:19px">❅</i><i style="--x:48.28%;--d:21.0s;--delay:-20.6s;--size:2.9px;--alpha:0.48;--sway:19px"></i><i style="--x:2.17%;--d:24.6s;--delay:-16.0s;--size:8.2px;--alpha:0.30;--sway:60px">❄</i><i style="--x:33.65%;--d:14.2s;--delay:-2.6s;--size:2.6px;--alpha:0.49;--sway:38px"></i><i style="--x:13.71%;--d:11.9s;--delay:-5.7s;--size:3.6px;--alpha:0.57;--sway:21px"></i><i style="--x:8.00%;--d:24.2s;--delay:-12.5s;--size:9.1px;--alpha:0.34;--sway:-30px">❄</i><i style="--x:96.42%;--d:18.0s;--delay:-11.1s;--size:4.5px;--alpha:0.55;--sway:32px"></i><i style="--x:28.72%;--d:19.3s;--delay:-6.8s;--size:3.5px;--alpha:0.27;--sway:68px">✦</i><i style="--x:37.59%;--d:16.5s;--delay:-2.8s;--size:5.6px;--alpha:0.49;--sway:15px">❄</i></div>
+
     <div class="mark"><img src="img/icon.svg" alt=""></div>
     <div class="kicker">Штурманский помощник</div>
     <h1 class="word">AZIMUTH</h1>
     <div class="ru-name">Азимут</div>
     <p class="lead">Судовые расчёты с пошаговым решением, морская теория «как в учебнике» и тренажёр МППСС. Работает без интернета — на мостике, в рейсе, в море.</p>
     <div class="badges"><span class="badge">Android 7+</span><span class="badge">iPhone и iPad</span><span class="badge">Windows 10 / 11</span><span class="badge">Без интернета</span><span class="badge">Версия 1.7.3</span></div>
+
+    <button type="button" id="ny-open" class="ny-open" aria-haspopup="dialog" aria-controls="ny-prices">
+      Узнать стоимость <span aria-hidden="true">↗</span>
+    </button>
 
     <div class="dl">
       <a class="card primary" href="files/AZIMUTH-1.7.3.apk" download>
@@ -366,6 +451,28 @@ footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
     }).catch(function(){err.textContent="Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.";btn.disabled=false;btn.textContent="Отправить отзыв"});
   });
 })();
+</script>
+<dialog id="ny-prices" aria-labelledby="ny-title">
+  <div class="ny-sheet">
+    <button class="ny-close" type="button" aria-label="Закрыть панель" autofocus>×</button>
+    <p class="ny-kicker">НОВОГОДНЯЯ АКЦИЯ</p>
+    <h2 id="ny-title">Стоимость лицензии</h2>
+    <p class="ny-sub">Цены на полную версию AZIMUTH.</p>
+    <ul class="ny-tariffs"><li class="ny-tariff"><div class="ny-term"><strong>1 месяц</strong><span>−10%</span></div>
+      <div class="ny-values"><del aria-label="Обычная цена 599 ₽">599 ₽</del>
+      <strong aria-label="Цена по акции 540 ₽">540 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>6 месяцев</strong><span>−15%</span></div>
+      <div class="ny-values"><del aria-label="Обычная цена 1 999 ₽">1 999 ₽</del>
+      <strong aria-label="Цена по акции 1 700 ₽">1 700 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>12 месяцев</strong><span>−20%</span></div>
+      <div class="ny-values"><del aria-label="Обычная цена 3 490 ₽">3 490 ₽</del>
+      <strong aria-label="Цена по акции 2 790 ₽">2 790 ₽</strong></div></li></ul>
+    <p class="ny-foot">Один ключ на компьютер и телефон. Акционные цены округлены.</p>
+  </div>
+</dialog>
+<script>
+const prices = document.getElementById('ny-prices');
+document.getElementById('ny-open').addEventListener('click', () => prices.showModal());
+prices.querySelector('.ny-close').addEventListener('click', () => prices.close());
+prices.addEventListener('click', event => { if (event.target === prices) prices.close(); });
 </script>
 </body>
 </html>
