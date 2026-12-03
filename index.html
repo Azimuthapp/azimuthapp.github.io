@@ -2,108 +2,495 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AZIMUTH Inspect — проверки судового оборудования с телефона</title>
-<meta name="description" content="Реестр, проверки и сроки радиооборудования, спасательных и противопожарных средств судна. QR-метки, сертификаты PDF, отчёт для PSC. Работает без интернета.">
-<meta name="theme-color" content="#0A1324">
-<meta property="og:title" content="AZIMUTH Inspect">
-<meta property="og:description" content="Проверки радиооборудования, LSA и FFE с телефона: сроки, QR-метки, сертификаты, отчёт для PSC. Без интернета.">
-<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AZIMUTH (Азимут) — штурманский помощник</title>
+<meta name="description" content="Судовые расчёты с пошаговым решением, морская теория и тренажёр МППСС. Работает без интернета. Android, iPhone и Windows.">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AZIMUTH — штурманский помощник">
+<meta property="og:description" content="Судовые расчёты с пошаговым решением, морская теория и тренажёр МППСС. Android, iPhone и Windows, без интернета.">
+<meta property="og:image" content="https://azimuthapp.github.io/img/og.jpg">
+<meta property="og:url" content="https://azimuthapp.github.io/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <style>
-:root{--navy:#0A1324;--navy2:#0F1B31;--mint:#5CFFD1;--ivory:#F2EBDC;--mute:#A9A79E;--mute2:#D9D2C3;--hair:rgba(242,235,220,.13)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1100px 600px at 75% -10%,#15233F,transparent),var(--navy);color:var(--ivory);font:16px/1.6 Inter,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--mint)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header{display:flex;align-items:center;gap:14px;padding:22px 0}
-header img{width:40px;height:40px;border-radius:12px}
-.brand{font:600 13px/1 Inter,sans-serif;letter-spacing:.34em;color:var(--mute2)}
-header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 60px}
-h1{font:600 clamp(36px,6vw,60px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 18px}
-h2{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}
-.lead{font-size:18px;color:var(--mute2);margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:16px;font-weight:600;text-decoration:none;border:1px solid var(--hair);color:var(--ivory)}
-.btn.p{background:var(--mint);color:#062019;border-color:var(--mint);box-shadow:0 0 34px rgba(92,255,209,.28)}
-.note{font-size:13px;color:var(--mute);margin-top:12px}
-.phone{justify-self:center;width:290px;aspect-ratio:9/19;border-radius:42px;border:1px solid var(--hair);background:linear-gradient(160deg,#13213B,#0A1324);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 8px #070d19;overflow:hidden;display:flex}
-.phone img{width:100%;height:100%;object-fit:cover}
-section{padding:56px 0;border-top:1px solid var(--hair)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{border:1px solid var(--hair);background:rgba(242,235,220,.03);border-radius:20px;padding:20px}
-.card b{display:block;font-size:16px;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:14px}
-.k{display:inline-block;font:600 11px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--mint);margin-bottom:14px}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-ol.steps li{border:1px solid var(--hair);border-radius:20px;padding:20px;color:var(--mute2);font-size:15px}
-ol.steps li::before{counter-increment:s;content:counter(s);display:block;font:300 38px/1 Inter,sans-serif;color:var(--mint);margin-bottom:10px}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cats ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
-footer{padding:36px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--hair)}
-footer a{color:var(--mute2)}
-@media(max-width:820px){.hero{grid-template-columns:1fr}.phone{width:240px}.grid,.cats,ol.steps{grid-template-columns:1fr}header nav{display:none}}
+@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#050505;--panel:#0d0d0f;--panel2:#121214;--line:rgba(227,192,127,.18);--line2:rgba(255,255,255,.08);
+  --gold:#e3c07f;--gold2:#c9a35a;--gold3:#8f6f33;--text:#f2ede4;--muted:#a59f94;--dim:#76716a;
+  --grad:linear-gradient(100deg,#8f6f33 0%,#e3c07f 30%,#fff1cf 50%,#e3c07f 70%,#a37f3d 100%);
+  --r:18px;--font:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* ---------- фон ---------- */
+.bgrose{position:fixed;right:-260px;top:-180px;width:860px;height:860px;opacity:.07;pointer-events:none;z-index:0;animation:spin 240s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bgrose{animation:none}}
+main,footer{position:relative;z-index:1}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 28px;text-align:center}
+.mark{width:84px;height:84px;margin:0 auto 22px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(227,192,127,.12)}
+.mark img{width:100%;height:100%;display:block}
+.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+.kicker:before,.kicker:after{content:"";width:28px;height:1px;background:var(--gold2)}
+h1.word{margin:14px 0 6px;font:600 clamp(46px,11vw,92px)/1 "Cinzel",serif;letter-spacing:.14em;padding-left:.14em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ru-name{margin-top:2px;color:var(--gold2);font:600 15px/1.2 var(--font);letter-spacing:.45em;padding-left:.45em;text-transform:uppercase}
+.lead{max-width:640px;margin:18px auto 0;color:#d9d3c8;font-size:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+/* ---------- загрузки ---------- */
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);text-decoration:none!important;color:var(--text);transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(227,192,127,.5);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(227,192,127,.15)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(227,192,127,.08);border:1px solid var(--line);color:var(--gold);margin-bottom:8px}
+.card .t{font-size:19px;font-weight:700}
+.card .s{font-size:13.5px;color:var(--muted)}
+.card .btn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.card.primary .btn{background:var(--grad);background-size:200% 100%;color:#1a1306;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.card:not(.primary) .btn{border:1px solid rgba(227,192,127,.45);color:var(--gold)}
+.tip{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(227,192,127,.06);border:1px dashed rgba(227,192,127,.3);color:#d9d3c8;font-size:14.5px}
+.tip b{color:var(--gold)}
+/* ---------- секции ---------- */
+section{padding:56px 0 8px}
+h2{margin:0 0 6px;font:600 13px/1.4 var(--font);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h3.big{margin:0 0 26px;font-size:clamp(26px,4.6vw,38px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--gold3) transparent}
+.shot{flex:0 0 auto;width:236px;scroll-snap-align:start;margin:0}
+.shot img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.6);display:block;background:#0a0f1c}
+.shot figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
+.pcshot{margin:26px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.pcshot img{width:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{padding:22px 18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line2)}
+.stat .n{font:600 42px/1 "Cinzel",serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{margin-top:8px;font-weight:600}
+.stat .d{margin-top:4px;color:var(--muted);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:26px;padding:0;list-style:none}
+.feat li{position:relative;padding-left:22px;color:#d9d3c8}
+.feat li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border:1px solid var(--gold);transform:rotate(45deg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{padding:24px 22px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line2)}
+.box h4{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:10px}
+.box ol{margin:0;padding-left:20px;color:#d9d3c8}
+.box ol li{margin-bottom:8px}
+.box .note{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.lic{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 18px;border-radius:12px;border:1px solid rgba(227,192,127,.45);font-weight:600}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.docs a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);color:var(--text);font-size:14.5px}
+.docs a:hover{border-color:var(--line);text-decoration:none}
+.disc{margin-top:18px;color:var(--dim);font-size:13px;max-width:760px}
+footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--line2);color:var(--dim);font-size:13px}
+footer .fw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
+
+.rv-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.rv-list{display:flex;flex-direction:column;gap:12px}
+.rv-item{padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line2)}
+.rv-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rv-name{font-weight:700}.rv-date{color:var(--dim);font-size:13px}
+.rv-stars{color:var(--gold);letter-spacing:.12em;font-size:17px}
+.rv-stars i{color:#3a3a3e;font-style:normal}
+.rv-text{margin:8px 0 0;color:#d9d3c8}
+.rv-empty{padding:26px 22px;border-radius:var(--r);border:1px dashed var(--line);color:var(--muted)}
+.rv-sum{display:flex;align-items:center;gap:12px;margin:-10px 0 18px;color:var(--muted)}
+.rv-sum b{font:600 30px/1 "Cinzel",serif;color:var(--gold)}
+.rv-form label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.rv-form input,.rv-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0a0a0c;color:var(--text);font:16px var(--font);outline:none}
+.rv-form input:focus,.rv-form textarea:focus{border-color:rgba(227,192,127,.55)}
+.rv-form textarea{min-height:110px;resize:vertical}
+.rv-pick{display:flex;gap:6px}
+.rv-pick button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:#0a0a0c;color:#4a4a50;font-size:22px;cursor:pointer;transition:color .15s,border-color .15s}
+.rv-pick button.on{color:var(--gold);border-color:rgba(227,192,127,.5)}
+.rv-send:disabled{opacity:.6;cursor:wait}
+.rv-send{margin-top:16px;width:100%;height:48px;border:0;border-radius:12px;background:var(--grad);color:#1a1306;font:700 13px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.rv-note{margin-top:10px;font-size:12.5px;color:var(--dim)}
+.rv-form label.rv-ok{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:400;color:var(--muted);margin:14px 0 0;cursor:pointer}
+.rv-form label.rv-ok input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;padding:0;accent-color:var(--gold)}
+.rv-err{margin-top:8px;font-size:13.5px;color:#ff9a8a;min-height:1.2em}
+@media (max-width:1040px){.dl{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .rv-grid{grid-template-columns:1fr}
+  .dl{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .steps,.lic{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr}
+  .hero{padding-top:44px}
+  .lead{font-size:16.5px}
+  section{padding-top:44px}
+  .stat .n{font-size:34px}
+}
+/* Seasonal price preview */
+.hero{position:relative;padding-top:22px;isolation:isolate}
+.ny-banner{position:relative;min-height:67px;display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 31px;padding:23px 18px 8px;overflow:hidden;border-radius:15px;border:1px solid #8e744f65;background:radial-gradient(ellipse at 50% -60%,#214348 0,transparent 78%),linear-gradient(110deg,#101616,#151812 59%,#17140f);font-size:13px;letter-spacing:.035em;color:#f0e7d1}
+.ny-banner b,.ny-star{color:#efd298}.ny-star{font-size:16px}
+.ny-snow{position:absolute;left:0;right:0;top:85px;height:390px;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 74%,transparent)}
+.ny-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#e3eef5;opacity:.28;animation:ny-fall var(--d) linear var(--delay) infinite}
+@keyframes ny-fall{from{transform:translate(-14px,-12px)}to{transform:translate(25px,413px)}}
+.ny-open{display:inline-flex;gap:25px;align-items:center;margin:21px 0 -14px;padding:12px 21px;border:1px solid #e3c07f7d;border-radius:11px;color:#f8dfa7;background:linear-gradient(115deg,#302819,#18160e);font:700 15px var(--font);cursor:pointer}
+.ny-open:hover{background:#41341e}.ny-open span{color:#e5bf75}
+body:has(#ny-prices[open]){overflow:hidden}
+#ny-prices{color:var(--text);font:inherit;padding:0;position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;max-width:100%;width:min(100%,475px);border:0;border-left:1px solid #c9a35a55;background:#101416;box-shadow:-24px 0 85px #0009;overflow:auto}
+#ny-prices[open]{animation:ny-enter .25s ease-out}
+#ny-prices::backdrop{background:#040607ad;backdrop-filter:blur(3px)}
+@keyframes ny-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.ny-sheet{position:relative;padding:48px 32px 32px;min-height:100%;background:radial-gradient(ellipse at 82% -10%,#28444788,transparent 48%),linear-gradient(175deg,#101618,#11100e 81%)}
+.ny-close{position:absolute;right:23px;top:20px;border:1px solid #b3a4845d;border-radius:50%;background:#11191a;color:#f3e4c7;width:42px;height:42px;font:26px/1 var(--font);cursor:pointer}
+.ny-kicker{margin:0 0 9px;color:#eac682;font-size:11px;font-weight:700;letter-spacing:.19em}
+#ny-title{margin:0;color:#f8f4e9;font:700 31px/1.15 var(--font);letter-spacing:-.035em;text-transform:none}
+.ny-sub,.ny-foot{margin:12px 0 0;color:#c2bcb0;font-size:14px}
+.ny-tariffs{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ny-tariff{padding:14px 16px;border:1px solid #a68a5859;border-radius:13px;background:#171a19;box-shadow:inset 0 1px #fbe5b30b}
+.ny-term,.ny-values{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ny-term strong{font-size:16px}.ny-term span{color:#b6e9d9;background:#234236;border:1px solid #58847466;border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px}
+.ny-values{justify-content:flex-start;margin-top:7px;gap:15px;flex-wrap:wrap}
+.ny-values del{color:#aaa297;font-size:14px}.ny-values strong{font-size:26px;color:#f2d393;font-variant-numeric:tabular-nums;line-height:1.15}
+.ny-foot{font-size:13px;margin-top:19px}
+@media(max-width:560px){.hero{padding-top:12px}.ny-banner{margin-bottom:27px;min-height:58px;gap:8px;padding-inline:8px}.ny-banner b{white-space:nowrap}.ny-sheet{padding:58px 23px 24px}#ny-title{font-size:29px}}
+@media(prefers-reduced-motion:reduce){#ny-prices[open]{animation:none}.ny-snow{display:none}}
+
+
+.ny-banner{background:radial-gradient(ellipse at 50% -65%,#225d57,transparent 80%),linear-gradient(110deg,#191824,#172417 59%,#241610);border-color:#c4aa6b7b}
+.ny-snow{top:77px;height:555px;mask-image:linear-gradient(transparent,#000 7%,#000 72%,transparent)}
+.ny-snow i{width:var(--size);height:var(--size);font:var(--size)/1 system-ui;color:#f3faff;opacity:var(--alpha);background:#e7f7ff;box-shadow:0 0 4px #d3efff6b;animation-name:ny-deep-snow}
+.ny-snow i:not(:empty){background:none;box-shadow:none;text-shadow:0 0 6px #a9dfff5a}
+@keyframes ny-deep-snow{from{transform:translate(0,-16px) rotate(0)}to{transform:translate(var(--sway),585px) rotate(140deg)}}
+@media(max-width:560px){.ny-snow{top:70px}}
+@media(prefers-reduced-motion:reduce){.ny-snow{display:none}}
+
+
+.hero{padding-top:98px}
+.ny-photo{position:absolute;z-index:-3;pointer-events:none;top:0;left:50%;width:min(1460px,100vw);aspect-ratio:2/1;transform:translateX(-50%);overflow:hidden}
+.ny-photo::before{content:"";position:absolute;inset:0;background:
+  linear-gradient(to bottom,transparent 0 58%,#0505056a 80%,#050505 100%),
+  url("img/azimuth-winter.png") center top/100% auto no-repeat;
+  mask-image:linear-gradient(90deg,#0000,#000 7% 93%,#0000)}
+.ny-photo i{position:absolute;left:var(--x);top:var(--y);width:68px;height:68px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--light),transparent 69%);opacity:.12;mix-blend-mode:screen;
+  animation:ny-photo-glow 4s ease-in-out var(--delay) infinite}
+@keyframes ny-photo-glow{0%,100%{opacity:.08}50%{opacity:.32}}
+.ny-banner{margin:0 auto 25px;width:max-content;max-width:100%;min-height:0;padding:7px 17px;gap:9px;
+  color:#f3ddbb;background:#151513a6;backdrop-filter:blur(7px);border:1px solid #c9a36472;
+  border-radius:100px;font-size:12px;letter-spacing:.045em}
+.ny-star{font-size:12px}
+.ny-snow{top:73px;height:570px;z-index:-1;mask-image:linear-gradient(transparent,#000 8%,#000 62%,transparent)}
+.ny-snow i{opacity:calc(var(--alpha)*.72)}
+.ny-snow i:nth-child(4n){filter:blur(1px)}
+.ny-snow i:not(:empty){color:#e1edfb;text-shadow:0 0 7px #adc5d880}
+.hero .mark{background:#080b0e}
+.hero .lead{color:#e0d9ca;text-shadow:0 1px 10px #000}
+@media(max-width:1040px){.hero{padding-top:74px}}
+@media(max-width:660px){
+ .hero{padding-top:65px}
+ .ny-banner{margin-bottom:24px;font-size:11px}
+ .ny-photo{width:100vw;height:490px;aspect-ratio:auto}
+ .ny-photo::before{background:linear-gradient(to bottom,transparent,#070b14 44%,#050505 82%),
+   url("img/azimuth-winter.png") center top/720px auto no-repeat;mask-image:none}
+ .ny-photo::after{content:"";position:absolute;top:105px;right:0;width:145px;height:245px;
+   background:url("img/azimuth-winter.png") right -59px/600px auto no-repeat;
+   mask-image:radial-gradient(ellipse 105% 69% at 96% 41%,#000 30%,#0009 55%,transparent 90%);opacity:.86}
+ .ny-photo i{display:none}
+ .ny-snow{top:62px;height:573px}
+ .hero .mark{margin-bottom:26px}
+}
+@media(prefers-reduced-motion:reduce){.ny-photo i{animation:none}.ny-snow{display:none}}
+
+.insp{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.insp:hover{border-color:rgba(227,192,127,.55);transform:translateY(-2px)}
+.insp img{width:76px;height:76px;border-radius:20px;display:block}
+.insp .t{font-size:20px;font-weight:700;margin:0 0 6px}
+.insp .d{margin:0;color:#d9d3c8;font-size:15px;line-height:1.55}
+.insp .go{display:flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:12px;border:1px solid rgba(227,192,127,.45);color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:720px){.insp{grid-template-columns:52px 1fr;gap:14px 16px;align-items:start}.insp img{width:52px;height:52px;border-radius:14px}.insp .d{grid-column:1/-1}.insp>div{display:contents}.insp .t{align-self:center;font-size:17px;margin:0}.insp .go{grid-column:1/-1}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><img src="app/icon-192.png" alt=""><span class="brand">AZIMUTH INSPECT</span>
-<nav><a href="#what">Возможности</a><a href="#download">Скачать</a><a href="#buy">Покупка</a><a href="#docs">Документы</a></nav></header>
+<svg class="bgrose" viewBox="-100 -100 200 200" aria-hidden="true">
+  <g fill="none" stroke="#e3c07f" stroke-width=".35">
+    <circle r="96"/><circle r="88"/><circle r="60"/>
+    <g id="tk"><line y1="-96" y2="-90"/></g>
+  </g>
+  <g fill="#e3c07f">
+    <path d="M0-86 6-6 0 0-6-6Z"/><path d="M0 86 6 6 0 0-6 6Z" opacity=".55"/>
+    <path d="M86 0 6 6 0 0 6-6Z" opacity=".55"/><path d="M-86 0-6 6 0 0-6-6Z" opacity=".55"/>
+    <path d="M52-52 4 0 0 0 0-4Z" opacity=".35"/><path d="M-52-52-4 0 0 0 0-4Z" opacity=".35"/>
+    <path d="M52 52 4 0 0 0 0 4Z" opacity=".35"/><path d="M-52 52-4 0 0 0 0 4Z" opacity=".35"/>
+  </g>
+</svg>
 
-<div class="hero">
-  <div>
-    <h1>Проверки судового оборудования — в телефоне</h1>
-    <p class="lead">Реестр радиооборудования, спасательных и противопожарных средств с разделами по Кодексу ЛСА, Кодексу СПБ и главе IV СОЛАС. Сроки осмотров и обслуживания, QR-метки на оборудовании, сертификаты PDF, фото дефектов и отчёт для PSC. Работает в море без интернета.</p>
-    <div class="btns"><a class="btn p" href="#download">Скачать бесплатно</a><a class="btn" href="#buy">Как купить</a></div>
-    <p class="note">Пробная версия — все функции, до 5 единиц оборудования. Полная — разовая покупка, без подписки.</p>
+<main class="wrap">
+  <header class="hero">
+    <div class="ny-photo" aria-hidden="true"><i style="--x:6.4%;--y:3%;--light:#f6bd7d;--delay:-0.00s"></i><i style="--x:17.6%;--y:7.9%;--light:#de403b;--delay:-0.43s"></i><i style="--x:25.7%;--y:10.4%;--light:#f8ba78;--delay:-0.86s"></i><i style="--x:32.2%;--y:9.2%;--light:#89b67b;--delay:-1.29s"></i><i style="--x:39.3%;--y:5.6%;--light:#ffce8b;--delay:-1.72s"></i><i style="--x:46.5%;--y:7.7%;--light:#ec5146;--delay:-2.15s"></i><i style="--x:53.3%;--y:8.9%;--light:#ffce8b;--delay:-2.58s"></i><i style="--x:59.8%;--y:8.7%;--light:#7ea67f;--delay:-3.01s"></i><i style="--x:66.7%;--y:5.5%;--light:#edc187;--delay:-3.44s"></i><i style="--x:73.2%;--y:7.6%;--light:#ee5147;--delay:-3.87s"></i><i style="--x:81.7%;--y:8.9%;--light:#ffcf8d;--delay:-4.30s"></i><i style="--x:89.1%;--y:7%;--light:#88b77f;--delay:-4.73s"></i><i style="--x:98%;--y:4.7%;--light:#df493c;--delay:-5.16s"></i></div>
+    <div class="ny-banner">
+      <span class="ny-star" aria-hidden="true">✦</span><span>Новогодняя акция <b>· скидки до 20%</b></span>
+      <span class="ny-star" aria-hidden="true">✦</span></div>
+    <div class="ny-snow" aria-hidden="true"><i style="--x:56.41%;--d:18.0s;--delay:-8.3s;--size:7.6px;--alpha:0.48;--sway:52px">❄</i><i style="--x:45.09%;--d:18.0s;--delay:-0.4s;--size:3.2px;--alpha:0.41;--sway:-66px"></i><i style="--x:49.82%;--d:18.8s;--delay:-18.6s;--size:3.2px;--alpha:0.31;--sway:-58px"></i><i style="--x:20.25%;--d:19.0s;--delay:-16.6s;--size:16.2px;--alpha:0.60;--sway:46px">❄</i><i style="--x:29.57%;--d:15.9s;--delay:-2.1s;--size:4.2px;--alpha:0.24;--sway:-3px"></i><i style="--x:92.78%;--d:20.9s;--delay:-17.9s;--size:4.8px;--alpha:0.45;--sway:38px"></i><i style="--x:8.19%;--d:22.0s;--delay:-21.4s;--size:5.1px;--alpha:0.29;--sway:-36px">❄</i><i style="--x:89.49%;--d:21.8s;--delay:-17.7s;--size:3.3px;--alpha:0.47;--sway:17px">❅</i><i style="--x:41.01%;--d:13.8s;--delay:-11.1s;--size:4.6px;--alpha:0.40;--sway:-57px"></i><i style="--x:36.17%;--d:24.6s;--delay:-4.1s;--size:12.6px;--alpha:0.57;--sway:-49px">❄</i><i style="--x:81.26%;--d:23.9s;--delay:-13.1s;--size:2.4px;--alpha:0.36;--sway:26px"></i><i style="--x:8.10%;--d:21.0s;--delay:-0.7s;--size:3.2px;--alpha:0.56;--sway:-46px"></i><i style="--x:53.50%;--d:23.6s;--delay:-12.9s;--size:16.1px;--alpha:0.27;--sway:-17px">❄</i><i style="--x:4.75%;--d:14.2s;--delay:-4.1s;--size:3.0px;--alpha:0.60;--sway:-38px"></i><i style="--x:59.03%;--d:20.5s;--delay:-12.7s;--size:3.2px;--alpha:0.48;--sway:-33px">✦</i><i style="--x:75.75%;--d:23.4s;--delay:-12.4s;--size:4.2px;--alpha:0.65;--sway:26px">❄</i><i style="--x:75.34%;--d:16.4s;--delay:-1.8s;--size:2.4px;--alpha:0.41;--sway:24px"></i><i style="--x:47.46%;--d:15.2s;--delay:-2.0s;--size:2.8px;--alpha:0.61;--sway:48px"></i><i style="--x:30.04%;--d:23.5s;--delay:-12.4s;--size:9.1px;--alpha:0.54;--sway:-3px">❄</i><i style="--x:59.57%;--d:12.0s;--delay:-5.9s;--size:3.1px;--alpha:0.57;--sway:23px"></i><i style="--x:31.95%;--d:19.8s;--delay:-10.4s;--size:3.6px;--alpha:0.40;--sway:44px"></i><i style="--x:4.59%;--d:21.8s;--delay:-15.9s;--size:10.0px;--alpha:0.50;--sway:-60px">❄</i><i style="--x:48.38%;--d:22.3s;--delay:-17.3s;--size:3.1px;--alpha:0.37;--sway:-72px"></i><i style="--x:80.31%;--d:16.1s;--delay:-10.2s;--size:3.5px;--alpha:0.23;--sway:-72px"></i><i style="--x:72.55%;--d:24.1s;--delay:-4.5s;--size:8.8px;--alpha:0.50;--sway:42px">❄</i><i style="--x:39.40%;--d:20.6s;--delay:-15.3s;--size:3.8px;--alpha:0.49;--sway:-71px"></i><i style="--x:53.14%;--d:19.4s;--delay:-4.4s;--size:4.3px;--alpha:0.27;--sway:53px"></i><i style="--x:98.68%;--d:20.0s;--delay:-16.9s;--size:5.2px;--alpha:0.32;--sway:-38px">❄</i><i style="--x:25.41%;--d:19.3s;--delay:-4.0s;--size:3.0px;--alpha:0.35;--sway:-64px">❅</i><i style="--x:84.17%;--d:14.2s;--delay:-10.2s;--size:3.5px;--alpha:0.60;--sway:-34px"></i><i style="--x:19.55%;--d:24.1s;--delay:-13.1s;--size:10.5px;--alpha:0.24;--sway:-10px">❄</i><i style="--x:95.82%;--d:11.9s;--delay:-2.9s;--size:2.5px;--alpha:0.31;--sway:3px"></i><i style="--x:21.63%;--d:22.2s;--delay:-13.5s;--size:4.5px;--alpha:0.55;--sway:-46px"></i><i style="--x:70.28%;--d:18.7s;--delay:-6.0s;--size:16.5px;--alpha:0.41;--sway:-30px">❄</i><i style="--x:57.86%;--d:14.3s;--delay:-2.8s;--size:4.9px;--alpha:0.42;--sway:38px"></i><i style="--x:53.15%;--d:11.4s;--delay:-11.4s;--size:3.4px;--alpha:0.59;--sway:-48px">✦</i><i style="--x:30.71%;--d:13.4s;--delay:-10.2s;--size:4.7px;--alpha:0.47;--sway:7px">❄</i><i style="--x:90.58%;--d:17.5s;--delay:-5.7s;--size:3.1px;--alpha:0.52;--sway:3px"></i><i style="--x:0.14%;--d:20.8s;--delay:-6.5s;--size:3.8px;--alpha:0.28;--sway:1px"></i><i style="--x:15.32%;--d:23.7s;--delay:-0.8s;--size:15.0px;--alpha:0.31;--sway:33px">❄</i><i style="--x:25.04%;--d:19.6s;--delay:-9.9s;--size:4.7px;--alpha:0.45;--sway:-7px"></i><i style="--x:15.00%;--d:22.5s;--delay:-12.0s;--size:4.4px;--alpha:0.66;--sway:23px"></i><i style="--x:77.72%;--d:16.9s;--delay:-2.4s;--size:7.2px;--alpha:0.25;--sway:-4px">❄</i><i style="--x:59.32%;--d:19.6s;--delay:-7.8s;--size:3.8px;--alpha:0.46;--sway:59px"></i><i style="--x:23.25%;--d:19.5s;--delay:-8.5s;--size:4.3px;--alpha:0.27;--sway:-46px"></i><i style="--x:87.47%;--d:24.6s;--delay:-23.6s;--size:12.6px;--alpha:0.31;--sway:42px">❄</i><i style="--x:11.29%;--d:23.9s;--delay:-9.1s;--size:4.9px;--alpha:0.33;--sway:7px"></i><i style="--x:51.64%;--d:14.1s;--delay:-4.6s;--size:2.1px;--alpha:0.61;--sway:-40px"></i><i style="--x:31.95%;--d:20.3s;--delay:-4.7s;--size:10.4px;--alpha:0.62;--sway:9px">❄</i><i style="--x:72.62%;--d:18.1s;--delay:-10.8s;--size:4.7px;--alpha:0.38;--sway:19px">❅</i><i style="--x:48.28%;--d:21.0s;--delay:-20.6s;--size:2.9px;--alpha:0.48;--sway:19px"></i><i style="--x:2.17%;--d:24.6s;--delay:-16.0s;--size:8.2px;--alpha:0.30;--sway:60px">❄</i><i style="--x:33.65%;--d:14.2s;--delay:-2.6s;--size:2.6px;--alpha:0.49;--sway:38px"></i><i style="--x:13.71%;--d:11.9s;--delay:-5.7s;--size:3.6px;--alpha:0.57;--sway:21px"></i><i style="--x:8.00%;--d:24.2s;--delay:-12.5s;--size:9.1px;--alpha:0.34;--sway:-30px">❄</i><i style="--x:96.42%;--d:18.0s;--delay:-11.1s;--size:4.5px;--alpha:0.55;--sway:32px"></i><i style="--x:28.72%;--d:19.3s;--delay:-6.8s;--size:3.5px;--alpha:0.27;--sway:68px">✦</i><i style="--x:37.59%;--d:16.5s;--delay:-2.8s;--size:5.6px;--alpha:0.49;--sway:15px">❄</i></div>
+
+    <div class="mark"><img src="img/icon.svg" alt=""></div>
+    <div class="kicker">Штурманский помощник</div>
+    <h1 class="word">AZIMUTH</h1>
+    <div class="ru-name">Азимут</div>
+    <p class="lead">Судовые расчёты с пошаговым решением, морская теория «как в учебнике» и тренажёр МППСС. Работает без интернета — на мостике, в рейсе, в море.</p>
+    <div class="badges"><span class="badge">Android 7+</span><span class="badge">iPhone и iPad</span><span class="badge">Windows 10 / 11</span><span class="badge">Без интернета</span><span class="badge">Версия 1.7.3</span></div>
+
+    <button type="button" id="ny-open" class="ny-open" aria-haspopup="dialog" aria-controls="ny-prices">
+      Узнать стоимость <span aria-hidden="true">↗</span>
+    </button>
+
+    <div class="dl">
+      <a class="card primary" href="files/AZIMUTH-1.7.3.apk" download>
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+        <span class="t">Android</span>
+        <span class="s">Файл APK · 20 МБ</span>
+        <span class="btn">Скачать</span>
+      </a>
+      <a class="card primary" href="app/">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5h3"/></svg></span>
+        <span class="t">iPhone и iPad</span>
+        <span class="s">Через Safari · без App Store</span>
+        <span class="btn">Открыть на iPhone</span>
+      </a>
+      <a class="card primary" href="files/AZIMUTH-1.7.3-Windows.zip" download>
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20h7M12 16.5V20"/></svg></span>
+        <span class="t">Windows</span>
+        <span class="s">Установщик · 15 МБ</span>
+        <span class="btn">Скачать</span>
+      </a>
+      <a class="card" href="files/AZIMUTH-instrukciya.pdf" target="_blank" rel="noopener">
+        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 15.5h6"/></svg></span>
+        <span class="t">Инструкция</span>
+        <span class="s">Установка и активация · PDF</span>
+        <span class="btn">Открыть</span>
+      </a>
+    </div>
+    <div class="tip"><span style="color:var(--gold);font-weight:700">i</span><span>Если открыли ссылку из приложения соцсети и файл не скачивается — нажмите <b>⋯</b> в правом верхнем углу → <b>«Открыть в браузере»</b> и скачайте ещё раз. На iPhone страница должна быть открыта именно в <b>Safari</b>.</span></div>
+  </header>
+
+  <section id="inspect">
+    <h2>Экосистема AZIMUTH</h2>
+    <h3 class="big">Новое приложение — AZIMUTH Inspect</h3>
+    <a class="box insp" href="inspect/">
+      <img src="inspect/app/icon-192.png" alt="">
+      <div><p class="t">Проверки судового оборудования с телефона</p>
+      <p class="d">Радиооборудование, спасательные и противопожарные средства: сроки, чек-листы, QR-метки на оборудовании, сертификаты PDF и отчёт для PSC. Android и iPhone, без интернета, бесплатная пробная версия.</p></div>
+      <span class="go">Подробнее →</span>
+    </a>
+  </section>
+
+  <section id="release-notes">
+    <h2>Новое в AZIMUTH 1.7.3</h2>
+    <ul class="feat">
+      <li>Навигационный жучок с курсами, пеленгами, поправками и учебной задачей</li>
+      <li>Судовые огни 360° с секторами видимости и режимом «Узнай судно»</li>
+      <li>Офлайн-словарь с переводом между русским и английским</li>
+      <li>Таблица девиации через 15° и калькулятор дальности видимости</li>
+      <li>В полной версии доступны перевод курсов и пеленгов и глава о планировании перехода по резолюции ИМО A.893(21)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Как это выглядит</h2>
+    <h3 class="big">Вахтенный инструмент, а не просто калькулятор</h3>
+    <div class="shots">
+      <figure class="shot"><img src="img/home.webp" alt="Главный экран" loading="lazy"><figcaption>Главный экран</figcaption></figure>
+      <figure class="shot"><img src="img/ship.webp" alt="Моё судно" loading="lazy"><figcaption>Моё судно — данные один раз</figcaption></figure>
+      <figure class="shot"><img src="img/draft.webp" alt="Драфт-сюрвей" loading="lazy"><figcaption>Драфт-сюрвей и отчёт в Word</figcaption></figure>
+      <figure class="shot"><img src="img/trainer.webp" alt="Тренажёр МППСС" loading="lazy"><figcaption>Тренажёр МППСС — 40 ситуаций</figcaption></figure>
+      <figure class="shot"><img src="img/theory.webp" alt="Теория МППСС" loading="lazy"><figcaption>Официальный текст МППСС-72</figcaption></figure>
+    </div>
+    <div class="pcshot"><img src="img/pc.webp" alt="AZIMUTH на компьютере" loading="lazy"></div>
+  </section>
+
+  <section>
+    <h2>Что внутри</h2>
+    <h3 class="big">Всё, что нужно на вахте и при грузовых операциях</h3>
+    <div class="stats">
+      <div class="stat"><div class="n">40</div><div class="l">расчётов и инструментов</div><div class="d">с пошаговым решением и формулами</div></div>
+      <div class="stat"><div class="n">40</div><div class="l">ситуаций МППСС</div><div class="d">анимированный тренажёр с разбором</div></div>
+      <div class="stat"><div class="n">10</div><div class="l">тем теории</div><div class="d">МППСС, МАМС, ГМССБ, ОСПС и др.</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">интернета</div><div class="d">работает полностью офлайн</div></div>
+    </div>
+    <ul class="feat">
+      <li>«Моё судно»: данные судна вводятся один раз — расчёты заполняются сами</li>
+      <li>Драфт-сюрвей по 6 маркам с поправками на дифферент и отчётом в Word</li>
+      <li>Остойчивость, FWA/DWA, груз на стреле, грузовая шкала, бункер</li>
+      <li>Груз по замеру танка (VCF, таблица 54B), остаток балласта</li>
+      <li>Ортодромия, счисление по лагу, CPA/TCPA, снос, истинный ветер</li>
+      <li>Место по Солнцу, поправка компаса по Солнцу, секстан</li>
+      <li>UKC, squat, прилив, точка начала поворота, проход под мостом</li>
+      <li>Журналы тревог и корректуры карт — данные остаются на устройстве</li>
+      <li>Русский и английский языки, тёмная тема для ночной вахты</li>
+      <li>Один ключ — компьютер и телефон</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Установка</h2>
+    <h3 class="big">Две минуты — и готово</h3>
+    <p>Для обновления на Windows или Android запустите новый установщик поверх текущей версии. На iPhone и iPad откройте AZIMUTH с уже установленной иконки при подключении к интернету.</p>
+    <div class="steps">
+      <div class="box">
+        <h4>Android</h4>
+        <ol>
+          <li>Скачайте <b>AZIMUTH-1.7.3.apk</b> и откройте файл.</li>
+          <li>Телефон попросит разрешить установку из этого источника — включите «Разрешить» и вернитесь назад.</li>
+          <li>Нажмите «Установить». Если Google Play Защита предупредит — «Подробнее» → «Всё равно установить».</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h4>iPhone и iPad</h4>
+        <ol>
+          <li>Откройте эту страницу в <b>Safari</b> и нажмите <b>«Открыть на iPhone»</b>.</li>
+          <li>Нажмите <b>«Поделиться»</b> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:var(--gold)"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> → <b>«На экран „Домой“»</b> → «Добавить». В новых версиях iOS кнопка спрятана под «•••».</li>
+          <li>Откройте AZIMUTH <b>с новой иконки</b> и дождитесь загрузки. Интернет нужен только в этот первый раз.</li>
+        </ol>
+        <div class="note">App Store не нужен. Ключ вводится в приложении с иконки. Не удаляйте иконку — вместе с ней удалятся активация и журналы.</div>
+      </div>
+      <div class="box">
+        <h4>Windows</h4>
+        <ol>
+          <li>Скачайте архив, распакуйте и запустите <b>AZIMUTH-Setup-1.7.3.exe</b>.</li>
+          <li>Если Windows покажет «Система Windows защитила ваш компьютер» — «Подробнее» → «Выполнить в любом случае».</li>
+          <li>Примите договор, нажмите «Установить». Ярлык появится на рабочем столе.</li>
+        </ol>
+        <div class="note">Предупреждения появляются потому, что программа распространяется не через магазин приложений. Программа ничего не отправляет в интернет.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Демоверсия и полная версия</h2>
+    <h3 class="big">Попробуйте бесплатно</h3>
+    <div class="lic">
+      <div class="box">
+        <h4>Без ключа — демоверсия</h4>
+        <p style="margin:0;color:#d9d3c8">Работает бессрочно. В демоверсии доступны, среди прочего, поправка компаса, навигационный жучок, таблица девиации, дальность видимости, офлайн-словарь и часть ситуаций с судовыми огнями.</p>
+      </div>
+      <div class="box">
+        <h4>С ключом — полная версия</h4>
+        <p style="margin:0;color:#d9d3c8">Все расчёты, теория и тренажёр. Ключ на 1, 6 или 12 месяцев, один ключ — один компьютер и один телефон: Android или iPhone. Условия — в договоре-оферте.</p>
+        <a class="mail" href="mailto:azimuthseahelp@yandex.ru">✉ azimuthseahelp@yandex.ru</a>
+        <p style="margin:12px 0 0;color:#a39b8d;font-size:14px">Оплата принимается только с карт российских банков. На каждую оплату выдаётся чек из приложения «Мой налог».</p>
+        <p style="margin:12px 0 0;color:#a39b8d;font-size:14px">Если вам меньше 18 лет, сообщите об этом продавцу до оплаты. Если требуется письменное согласие законного представителя на покупку, продавец запросит его до отправки реквизитов. Когда нужно согласие на обработку персональных данных, подтвердите его отдельным письмом.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>Отзывы</h2>
+    <h3 class="big">Что говорят штурманы</h3>
+    <div class="rv-sum" id="rv-sum" hidden></div>
+    <div class="rv-grid">
+      <div class="rv-list" id="rv-list"><div class="rv-empty">Отзывов пока нет — станьте первым. Расскажите, какие расчёты пригодились на вахте и чего не хватает.</div></div>
+      <form class="box rv-form" id="rv-form" novalidate style="position:relative">
+        <h4>Оставить отзыв</h4>
+        <label for="rv-name">Ник или имя — будет виден всем</label>
+        <input id="rv-name" maxlength="40" placeholder="Например: Старпом с балкера" autocomplete="off">
+        <label>Оценка</label>
+        <div class="rv-pick" id="rv-pick" role="radiogroup" aria-label="Оценка от 1 до 5">
+          <button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button>
+        </div>
+        <label for="rv-text">Отзыв</label>
+        <textarea id="rv-text" maxlength="1200" placeholder="Что понравилось, что улучшить"></textarea>
+        <label class="rv-ok"><input type="checkbox" id="rv-consent"> <span>Согласен(на) на публикацию ника, оценки и текста на этой странице — <a href="docs/soglasie-otzyv.html" target="_blank">условия согласия</a></span></label>
+        <div class="rv-err" id="rv-err"></div>
+        <input id="rv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <button class="rv-send" type="submit">Отправить отзыв</button>
+        <p class="rv-note">Почту указывать не нужно. Отзыв появится на странице после проверки — обычно в течение суток. Публикуются только ник или имя, оценка и текст. Настоящее имя указывать не обязательно.</p>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <h2>Документы</h2>
+    <div class="docs">
+      <a href="docs/oferta.pdf" target="_blank" rel="noopener">Лицензионный договор-оферта</a>
+      <a href="docs/privacy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+      <a href="docs/consent.pdf" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
+      <a href="files/AZIMUTH-instrukciya.pdf" target="_blank" rel="noopener">Инструкция покупателя</a>
+    </div>
+    <p class="disc">AZIMUTH — вспомогательный и учебный инструмент. Результаты расчётов не заменяют официальные расчёты, судовую документацию, действующие редакции нормативных документов и решения капитана и вахтенного помощника.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap fw">
+    <span class="fm">AZIMUTH · Азимут</span>
+    <span>© 2026 Полывянный Владимир Михайлович, плательщик НПД (самозанятый) · ИНН 616117679959 · <a href="mailto:azimuthseahelp@yandex.ru">azimuthseahelp@yandex.ru</a></span>
   </div>
-  <div class="phone"><img src="img/screen-home.png" alt="Главный экран AZIMUTH Inspect" onerror="this.remove()"></div>
-</div>
-
-<section id="what">
-  <span class="k">ВОЗМОЖНОСТИ</span><h2>Всё, что нужно ответственному помощнику</h2>
-  <div class="grid">
-    <div class="card"><b>Сроки под контролем</b><p>Осмотр экипажем, береговое обслуживание, сертификат, срок годности, гидроиспытание, батарея — с напоминанием «просрочено / скоро».</p></div>
-    <div class="card"><b>QR-метки</b><p>Печатаете метки, клеите на оборудование, на обходе сканируете — сразу видно последнюю проверку, сертификат и дефекты.</p></div>
-    <div class="card"><b>Проверка по чек-листу</b><p>Пункты осмотра по типу оборудования, PASS / FAIL / N/A, фото. Замечание сразу становится дефектом.</p></div>
-    <div class="card"><b>План обхода</b><p>Что осмотреть сегодня и на неделе — сгруппировано по местам на судне.</p></div>
-    <div class="card"><b>Отчёт для PSC</b><p>Журнал проверок PDF по разделам с подписями старпома и капитана, таблица CSV для Excel.</p></div>
-    <div class="card"><b>Импорт и передача дел</b><p>Загрузите свой список из Excel. Сменщику — один архив с реестром, сертификатами и фото.</p></div>
+</footer>
+<script>
+(function(){
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var stars=function(n){n=Math.max(1,Math.min(5,Math.round(n)));return "★".repeat(n)+"<i>"+"★".repeat(5-n)+"</i>"};
+  var API="https://functions.yandexcloud.net/d4ebj4caadv8pom0ia8l";
+  var fmtDate=function(ms){try{return new Date(ms).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}};
+  function render(list){
+    if(!Array.isArray(list)||!list.length)return;
+    var avg=list.reduce(function(a,x){return a+Number(x.stars||0)},0)/list.length;
+    var sum=document.getElementById("rv-sum");sum.hidden=false;
+    sum.innerHTML="<b>"+avg.toFixed(1).replace(".",",")+"</b><span class='rv-stars'>"+stars(avg)+"</span><span>отзывов: "+list.length+"</span>";
+    document.getElementById("rv-list").innerHTML=list.map(function(x){
+      return "<div class='rv-item'><div class='rv-head'><span class='rv-name'>"+esc(x.name||"Аноним")+"</span><span class='rv-stars'>"+stars(x.stars)+"</span></div>"+
+        "<p class='rv-text'>"+esc(x.text||"")+"</p><div class='rv-date'>"+esc(x.created?fmtDate(x.created):(x.date||""))+"</div></div>"}).join("");
+  }
+  fetch(API+"?action=list",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){render(d.reviews)})
+    .catch(function(){fetch("reviews.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(render).catch(function(){})});
+  var val=0,pick=document.getElementById("rv-pick");
+  pick.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;val=+b.dataset.v;
+    [].forEach.call(pick.children,function(c){c.classList.toggle("on",+c.dataset.v<=val)})});
+  var MSG={stars:"Поставьте оценку от 1 до 5 звёзд.",name:"Укажите ник или имя — от 2 до 40 знаков.",text:"Напишите отзыв — хотя бы пару предложений (от 10 знаков).",
+    consent:"Отметьте согласие на публикацию — без него отзыв нельзя разместить.",links:"Ссылки и контакты в отзыве не публикуются — уберите их, пожалуйста.",
+    words:"Отзыв содержит недопустимые слова.",limit:"С этого устройства уже отправлено 2 отзыва за сутки. Попробуйте завтра.",spam:"Не удалось отправить отзыв."};
+  var form=document.getElementById("rv-form"),err=document.getElementById("rv-err"),btn=form.querySelector(".rv-send");
+  form.addEventListener("submit",function(e){e.preventDefault();
+    var name=document.getElementById("rv-name").value.trim(),text=document.getElementById("rv-text").value.trim(),consent=document.getElementById("rv-consent").checked;
+    if(!val){err.textContent=MSG.stars;return}
+    if(name.length<2){err.textContent=MSG.name;return}
+    if(text.length<10){err.textContent=MSG.text;return}
+    if(!consent){err.textContent=MSG.consent;return}
+    err.textContent="";btn.disabled=true;btn.textContent="Отправляем…";
+    fetch(API+"?action=submit",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:name,stars:val,text:text,consent:true,website:document.getElementById("rv-hp").value})})
+    .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+    .then(function(x){
+      if(x.ok){form.innerHTML="<h4>Спасибо за отзыв!</h4><p class='rv-note' style='font-size:15px;color:var(--muted)'>Он появится на странице после проверки — обычно в течение суток.</p>";return}
+      err.textContent=MSG[x.d&&x.d.error]||"Не удалось отправить отзыв. Попробуйте ещё раз позже.";btn.disabled=false;btn.textContent="Отправить отзыв";
+    }).catch(function(){err.textContent="Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.";btn.disabled=false;btn.textContent="Отправить отзыв"});
+  });
+})();
+</script>
+<dialog id="ny-prices" aria-labelledby="ny-title">
+  <div class="ny-sheet">
+    <button class="ny-close" type="button" aria-label="Закрыть панель" autofocus>×</button>
+    <p class="ny-kicker">НОВОГОДНЯЯ АКЦИЯ</p>
+    <h2 id="ny-title">Стоимость лицензии</h2>
+    <p class="ny-sub">Акция действует до <strong><time datetime="2027-01-01">1 января 2027 года</time></strong>.</p>
+    <ul class="ny-tariffs"><li class="ny-tariff"><div class="ny-term"><strong>1 месяц</strong><span>−10%</span></div>
+      <div class="ny-values"><del aria-label="Обычная цена 599 ₽">599 ₽</del>
+      <strong aria-label="Цена по акции 540 ₽">540 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>6 месяцев</strong><span>−15%</span></div>
+      <div class="ny-values"><del aria-label="Обычная цена 1 999 ₽">1 999 ₽</del>
+      <strong aria-label="Цена по акции 1 700 ₽">1 700 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>12 месяцев</strong><span>−20%</span></div>
+      <div class="ny-values"><del aria-label="Обычная цена 3 490 ₽">3 490 ₽</del>
+      <strong aria-label="Цена по акции 2 790 ₽">2 790 ₽</strong></div></li></ul>
+    <p class="ny-foot">Один ключ на компьютер и телефон. Акционные цены округлены.</p>
   </div>
-</section>
-
-<section>
-  <span class="k">БАЗА ОБОРУДОВАНИЯ</span><h2>Около 65 типов с нормами и чек-листами</h2>
-  <div class="cats">
-    <div class="card"><b>Радиооборудование</b><ul><li>УКВ с ЦИВ, носимые УКВ, ПВ/КВ</li><li>Inmarsat / Iridium, NAVTEX, EGC</li><li>АРБ, SART, AIS-SART</li><li>Аккумуляторы ГМССБ, АИС, РДР, SSAS</li></ul></div>
-    <div class="card"><b>LSA</b><ul><li>Шлюпки свободного падения и спускаемые, дежурные</li><li>Плоты на 6–25 человек, гидростаты, шлюпбалки, MES</li><li>Круги с огнём и дымом, жилеты, гидрокостюмы</li><li>Пиротехника, линемёт, вода, рацион, аптечка</li></ul></div>
-    <div class="card"><b>FFE</b><ul><li>Огнетушители ОП, ОУ, ОВП, ОВ, для камбуза</li><li>Передвижные: ОП-50, ОП-100, ППК-200, ОУ-80, пенные 45/135 л</li><li>Насосы, рукава, береговое соединение</li><li>CO₂, пена, спринклер, сигнализация, двери, EEBD</li></ul></div>
-  </div>
-</section>
-
-<section id="download">
-  <span class="k">СКАЧАТЬ</span><h2>Установка</h2>
-  <div class="grid">
-    <div class="card"><b>Android</b><p>Скачайте файл и откройте его. Если телефон спросит — разрешите установку из этого источника.</p><p style="margin-top:14px"><a class="btn p" href="files/AZIMUTH-Inspect-0.4.1.apk" id="apk">Скачать APK</a></p></div>
-    <div class="card"><b>iPhone и iPad</b><p>Откройте веб-версию в Safari → «Поделиться» → «На экран „Домой“». Пользуйтесь приложением с этой иконки.</p><p style="margin-top:14px"><a class="btn" href="app/">Открыть веб-версию</a></p></div>
-    <div class="card"><b>Руководство</b><p>Подробно о разделах, проверках, QR-метках, отчётах и резервных копиях.</p><p style="margin-top:14px"><a class="btn" href="legal/guide.html">Открыть руководство</a></p></div>
-  </div>
-</section>
-
-<section id="buy">
-  <span class="k">ПОКУПКА</span><h2>Полная версия — разовая покупка</h2>
-  <ol class="steps">
-    <li>В приложении: «Настройки» → «Полная версия» → «Купить». Откроется готовое письмо с кодом вашего телефона.</li>
-    <li>В ответ придут реквизиты. После оплаты — чек из «Мой налог» и письмо со ссылкой активации.</li>
-    <li>Откройте ссылку на телефоне — приложение разблокируется. Интернет не нужен. Новый телефон — новый код бесплатно.</li>
-  </ol>
-</section>
-
-<section id="docs">
-  <span class="k">ДОКУМЕНТЫ</span><h2>Документы</h2>
-  <p><a href="legal/offer.html">Лицензионный договор-оферта</a> · <a href="legal/privacy.html">Политика обработки персональных данных</a> · <a href="legal/consent.html">Согласие на обработку персональных данных</a> · <a href="legal/guide.html">Руководство пользователя</a></p>
-  <p style="color:var(--mute);font-size:14px">AZIMUTH Inspect — вспомогательный инструмент для учёта и самоконтроля. Не заменяет СУБ компании, PMS, инструкции изготовителей и освидетельствования.</p>
-</section>
-</div>
-<footer><div class="wrap">AZIMUTH Inspect входит в линейку <a href="../">AZIMUTH</a> — приложения для моряков. Продавец: Полывянный В. М., самозанятый, ИНН 616117679959. Вопросы: <a href="mailto:azimuthseahelp@yandex.ru">azimuthseahelp@yandex.ru</a></div></footer>
+</dialog>
+<script>
+const prices = document.getElementById('ny-prices');
+document.getElementById('ny-open').addEventListener('click', () => prices.showModal());
+prices.querySelector('.ny-close').addEventListener('click', () => prices.close());
+prices.addEventListener('click', event => { if (event.target === prices) prices.close(); });
+</script>
 </body>
 </html>
