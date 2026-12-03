@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Активация AZIMUTH Inspect</title>
+<style>
+:root{--navy:#0A1324;--mint:#5CFFD1;--ivory:#F2EBDC;--mute:#A9A79E}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 70% -10%,#15233F,transparent),var(--navy);color:var(--ivory);font:16px/1.55 Inter,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;justify-content:center;padding:28px 18px 48px}
+main{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px}
+.k{font:600 11px/1 Inter,sans-serif;letter-spacing:.34em;color:#D9D2C3}
+h1{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:0}
+p{margin:0;color:var(--mute);font-size:14px}
+.card{border:1px solid rgba(242,235,220,.13);background:rgba(242,235,220,.035);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid rgba(242,235,220,.18);color:var(--ivory);background:transparent;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--mint);color:#062019;border-color:var(--mint);box-shadow:0 0 30px rgba(92,255,209,.3)}
+code{display:block;font:12px/1.6 "JetBrains Mono",Consolas,monospace;word-break:break-all;background:rgba(0,0,0,.25);border-radius:12px;padding:12px;color:var(--ivory);user-select:all}
+ol{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
+.err{color:#ffb4a8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <span class="k">AZIMUTH INSPECT</span>
+  <h1>Активация полной версии</h1>
+  <p id="bad" class="err" hidden>В ссылке нет кода активации. Откройте ссылку из письма целиком или скопируйте код из письма и вставьте его в приложении («Полная версия» → «Вставить»).</p>
+  <div id="ok" class="card">
+    <a class="btn p" id="open" href="#">Открыть AZIMUTH Inspect</a>
+    <p id="hint-an">Нажмите кнопку на телефоне Android, где установлено приложение, — оно откроется и разблокируется. Интернет для этого не нужен.</p>
+    <p id="hint-ip" hidden>На iPhone и iPad скопируйте код ниже, откройте AZIMUTH Inspect с иконки на экране «Домой» → «Полная версия» → «Вставить» → «Активировать».</p>
+  </div>
+  <div class="card" id="codebox">
+    <p>Если приложение не открылось — скопируйте код и вставьте его вручную:</p>
+    <code id="code"></code>
+    <button class="btn" id="copy">Скопировать код</button>
+    <ol><li>Откройте AZIMUTH Inspect.</li><li>«Полная версия» (Настройки → Лицензия) → «Вставить».</li><li>Отметьте согласие с договором-офертой и нажмите «Активировать».</li></ol>
+  </div>
+  <p>Нет приложения? <a href="./" style="color:var(--mint)">Скачать AZIMUTH Inspect</a>. Вопросы: <a href="mailto:azimuthseahelp@yandex.ru" style="color:var(--mint)">azimuthseahelp@yandex.ru</a></p>
+</main>
+<script>
+(function () {
+  var raw = decodeURIComponent(location.hash.slice(1) || location.search.replace(/^\?k=/, ''));
+  var code = raw.toUpperCase().replace(/[^0-9A-Z]/g, '');
+  if (!/^AZI[0-9A-Z]{110,}$/.test(code)) { document.getElementById('bad').hidden = false; document.getElementById('ok').hidden = true; document.getElementById('codebox').hidden = true; return; }
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  document.getElementById('code').textContent = code.match(/.{1,5}/g).join('-');
+  var open = document.getElementById('open');
+  if (ios) { open.hidden = true; document.getElementById('hint-an').hidden = true; document.getElementById('hint-ip').hidden = false; }
+  else open.href = 'intent://activate?k=' + code + '#Intent;scheme=azinspect;package=app.azimuth.inspect;end';
+  document.getElementById('copy').onclick = function () {
+    var t = code.match(/.{1,5}/g).join('-'), b = this;
+    var done = function () { b.textContent = 'Скопировано ✓'; setTimeout(function () { b.textContent = 'Скопировать код'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); }); else { fallback(t); done(); }
+  };
+  function fallback(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+})();
+</script>
+</body>
+</html>

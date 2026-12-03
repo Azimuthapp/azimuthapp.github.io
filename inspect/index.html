@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AZIMUTH Inspect — проверки судового оборудования с телефона</title>
+<meta name="description" content="Реестр, проверки и сроки радиооборудования, спасательных и противопожарных средств судна. QR-метки, сертификаты PDF, отчёт для PSC. Работает без интернета.">
+<meta name="theme-color" content="#0A1324">
+<meta property="og:title" content="AZIMUTH Inspect">
+<meta property="og:description" content="Проверки радиооборудования, LSA и FFE с телефона: сроки, QR-метки, сертификаты, отчёт для PSC. Без интернета.">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0A1324;--navy2:#0F1B31;--mint:#5CFFD1;--ivory:#F2EBDC;--mute:#A9A79E;--mute2:#D9D2C3;--hair:rgba(242,235,220,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 75% -10%,#15233F,transparent),var(--navy);color:var(--ivory);font:16px/1.6 Inter,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--mint)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:14px;padding:22px 0}
+header img{width:40px;height:40px;border-radius:12px}
+.brand{font:600 13px/1 Inter,sans-serif;letter-spacing:.34em;color:var(--mute2)}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 60px}
+h1{font:600 clamp(36px,6vw,60px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 18px}
+h2{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}
+.lead{font-size:18px;color:var(--mute2);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:16px;font-weight:600;text-decoration:none;border:1px solid var(--hair);color:var(--ivory)}
+.btn.p{background:var(--mint);color:#062019;border-color:var(--mint);box-shadow:0 0 34px rgba(92,255,209,.28)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.phone{justify-self:center;width:290px;aspect-ratio:9/19;border-radius:42px;border:1px solid var(--hair);background:linear-gradient(160deg,#13213B,#0A1324);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 8px #070d19;overflow:hidden;display:flex}
+.phone img{width:100%;height:100%;object-fit:cover}
+section{padding:56px 0;border-top:1px solid var(--hair)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--hair);background:rgba(242,235,220,.03);border-radius:20px;padding:20px}
+.card b{display:block;font-size:16px;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:14px}
+.k{display:inline-block;font:600 11px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--mint);margin-bottom:14px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ol.steps li{border:1px solid var(--hair);border-radius:20px;padding:20px;color:var(--mute2);font-size:15px}
+ol.steps li::before{counter-increment:s;content:counter(s);display:block;font:300 38px/1 Inter,sans-serif;color:var(--mint);margin-bottom:10px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cats ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+footer{padding:36px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--hair)}
+footer a{color:var(--mute2)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.phone{width:240px}.grid,.cats,ol.steps{grid-template-columns:1fr}header nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="app/icon-192.png" alt=""><span class="brand">AZIMUTH INSPECT</span>
+<nav><a href="#what">Возможности</a><a href="#download">Скачать</a><a href="#buy">Покупка</a><a href="#docs">Документы</a></nav></header>
+
+<div class="hero">
+  <div>
+    <h1>Проверки судового оборудования — в телефоне</h1>
+    <p class="lead">Реестр радиооборудования, спасательных и противопожарных средств с разделами по Кодексу ЛСА, Кодексу СПБ и главе IV СОЛАС. Сроки осмотров и обслуживания, QR-метки на оборудовании, сертификаты PDF, фото дефектов и отчёт для PSC. Работает в море без интернета.</p>
+    <div class="btns"><a class="btn p" href="#download">Скачать бесплатно</a><a class="btn" href="#buy">Как купить</a></div>
+    <p class="note">Пробная версия — все функции, до 5 единиц оборудования. Полная — разовая покупка, без подписки.</p>
+  </div>
+  <div class="phone"><img src="img/screen-home.png" alt="Главный экран AZIMUTH Inspect" onerror="this.remove()"></div>
+</div>
+
+<section id="what">
+  <span class="k">ВОЗМОЖНОСТИ</span><h2>Всё, что нужно ответственному помощнику</h2>
+  <div class="grid">
+    <div class="card"><b>Сроки под контролем</b><p>Осмотр экипажем, береговое обслуживание, сертификат, срок годности, гидроиспытание, батарея — с напоминанием «просрочено / скоро».</p></div>
+    <div class="card"><b>QR-метки</b><p>Печатаете метки, клеите на оборудование, на обходе сканируете — сразу видно последнюю проверку, сертификат и дефекты.</p></div>
+    <div class="card"><b>Проверка по чек-листу</b><p>Пункты осмотра по типу оборудования, PASS / FAIL / N/A, фото. Замечание сразу становится дефектом.</p></div>
+    <div class="card"><b>План обхода</b><p>Что осмотреть сегодня и на неделе — сгруппировано по местам на судне.</p></div>
+    <div class="card"><b>Отчёт для PSC</b><p>Журнал проверок PDF по разделам с подписями старпома и капитана, таблица CSV для Excel.</p></div>
+    <div class="card"><b>Импорт и передача дел</b><p>Загрузите свой список из Excel. Сменщику — один архив с реестром, сертификатами и фото.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">БАЗА ОБОРУДОВАНИЯ</span><h2>Около 65 типов с нормами и чек-листами</h2>
+  <div class="cats">
+    <div class="card"><b>Радиооборудование</b><ul><li>УКВ с ЦИВ, носимые УКВ, ПВ/КВ</li><li>Inmarsat / Iridium, NAVTEX, EGC</li><li>АРБ, SART, AIS-SART</li><li>Аккумуляторы ГМССБ, АИС, РДР, SSAS</li></ul></div>
+    <div class="card"><b>LSA</b><ul><li>Шлюпки свободного падения и спускаемые, дежурные</li><li>Плоты на 6–25 человек, гидростаты, шлюпбалки, MES</li><li>Круги с огнём и дымом, жилеты, гидрокостюмы</li><li>Пиротехника, линемёт, вода, рацион, аптечка</li></ul></div>
+    <div class="card"><b>FFE</b><ul><li>Огнетушители ОП, ОУ, ОВП, ОВ, для камбуза</li><li>Передвижные: ОП-50, ОП-100, ППК-200, ОУ-80, пенные 45/135 л</li><li>Насосы, рукава, береговое соединение</li><li>CO₂, пена, спринклер, сигнализация, двери, EEBD</li></ul></div>
+  </div>
+</section>
+
+<section id="download">
+  <span class="k">СКАЧАТЬ</span><h2>Установка</h2>
+  <div class="grid">
+    <div class="card"><b>Android</b><p>Скачайте файл и откройте его. Если телефон спросит — разрешите установку из этого источника.</p><p style="margin-top:14px"><a class="btn p" href="files/AZIMUTH-Inspect-0.4.1.apk" id="apk">Скачать APK</a></p></div>
+    <div class="card"><b>iPhone и iPad</b><p>Откройте веб-версию в Safari → «Поделиться» → «На экран „Домой“». Пользуйтесь приложением с этой иконки.</p><p style="margin-top:14px"><a class="btn" href="app/">Открыть веб-версию</a></p></div>
+    <div class="card"><b>Руководство</b><p>Подробно о разделах, проверках, QR-метках, отчётах и резервных копиях.</p><p style="margin-top:14px"><a class="btn" href="legal/guide.html">Открыть руководство</a></p></div>
+  </div>
+</section>
+
+<section id="buy">
+  <span class="k">ПОКУПКА</span><h2>Полная версия — разовая покупка</h2>
+  <ol class="steps">
+    <li>В приложении: «Настройки» → «Полная версия» → «Купить». Откроется готовое письмо с кодом вашего телефона.</li>
+    <li>В ответ придут реквизиты. После оплаты — чек из «Мой налог» и письмо со ссылкой активации.</li>
+    <li>Откройте ссылку на телефоне — приложение разблокируется. Интернет не нужен. Новый телефон — новый код бесплатно.</li>
+  </ol>
+</section>
+
+<section id="docs">
+  <span class="k">ДОКУМЕНТЫ</span><h2>Документы</h2>
+  <p><a href="legal/offer.html">Лицензионный договор-оферта</a> · <a href="legal/privacy.html">Политика обработки персональных данных</a> · <a href="legal/consent.html">Согласие на обработку персональных данных</a> · <a href="legal/guide.html">Руководство пользователя</a></p>
+  <p style="color:var(--mute);font-size:14px">AZIMUTH Inspect — вспомогательный инструмент для учёта и самоконтроля. Не заменяет СУБ компании, PMS, инструкции изготовителей и освидетельствования.</p>
+</section>
+</div>
+<footer><div class="wrap">AZIMUTH Inspect входит в линейку <a href="../">AZIMUTH</a> — приложения для моряков. Продавец: Полывянный В. М., самозанятый, ИНН 616117679959. Вопросы: <a href="mailto:azimuthseahelp@yandex.ru">azimuthseahelp@yandex.ru</a></div></footer>
+</body>
+</html>
