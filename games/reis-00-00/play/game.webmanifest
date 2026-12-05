@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Рейс 00:00 — Огни фьорда",
+  "short_name": "Рейс 00:00",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#091a2b",
+  "theme_color": "#061b35",
+  "icons": [
+    {
+      "src": "touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/azimuth.png",
+      "sizes": "320x320",
+      "type": "image/png"
+    }
+  ]
+}
