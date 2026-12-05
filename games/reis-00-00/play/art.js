@@ -14,11 +14,13 @@ const art=(()=>{
   const stationPainting=image('assets/stations.webp');
   const ready=Promise.all([determined,...enemyArt,stationPainting,...coasts,santa,spark,dizzy,breaker,steamer,...rewards].map(im=>im.decode()));
   function resize(){
-    const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));
+    canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));
     ratio=canvas.width/W;H=canvas.height/ratio;
   }
   resize();window.addEventListener('resize',resize);
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);
   const rand=i=>(Math.sin(i*127.1+1.37)*43462.53)%1;
   const noise=i=>Math.abs(rand(i));
   const circle=(x,y,r,color)=>{g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()};
@@ -220,9 +222,15 @@ const art=(()=>{
     const a=pose.naturalWidth/1536,b=pose.naturalHeight/1024;
     g.drawImage(pose,815*a,(28+3*Math.sin(t*3))*b,360*a,360*b,x-r,y-r,r*2,r*2);g.restore();
   }
+  function localPoint(element,clientX,clientY){
+    const rect=element.getBoundingClientRect();
+    const x=(clientX-rect.left)/rect.width, y=(clientY-rect.top)/rect.height;
+    return getComputedStyle(canvas).getPropertyValue('--quarter-turn').trim()==='1'
+      ? {x:y,y:1-x} : {x,y};
+  }
   function aim(clientX,clientY){
-    const rect=canvas.getBoundingClientRect();
-    return {x:(clientX-rect.left)*W/rect.width,y:(H*.79-(clientY-rect.top)*H/rect.height)/Math.min(1,H/650)};
+    const point=localPoint(canvas,clientX,clientY);
+    return {x:point.x*W,y:(.79-point.y)*H/Math.min(1,H/650)};
   }
   function paintedRocket(x,y,angle,hostile,t){
     g.save();g.translate(x,y);g.rotate(angle);
@@ -405,5 +413,5 @@ const art=(()=>{
     }
     if(s.mode==='result'&&s.arrived&&s.lights>0)fireworks(t);
   }
-  return {ready,render,aim};
+  return {ready,render,aim,localPoint};
 })();

@@ -85,3 +85,76 @@ dialog{color:#f3eee1;background:#102941;border:1px solid #b9a575;border-radius:1
 #studioIntro.still .stillMark{display:block}
 #studioIntro.departing,#launchScreen.departing{opacity:0}
 @media(prefers-reduced-motion:reduce){#studioIntro,#studioIntro b,#launchScreen{transition:none}}
+
+/* Use the short edge to size phone controls in either device orientation. */
+@media (pointer:coarse) and (max-height:550px), (pointer:coarse) and (max-width:550px) {
+  :root {
+    --field-height:100vh;
+    --field-height:100dvh;
+    --field-width:100vw;
+    --inset-top:env(safe-area-inset-top,0px);
+    --inset-bottom:env(safe-area-inset-bottom,0px);
+    --inset-left:env(safe-area-inset-left,0px);
+    --inset-right:env(safe-area-inset-right,0px);
+    --pad-size:clamp(76px,22vmin,94px);
+  }
+  html,body {overflow:hidden;overscroll-behavior:none}
+  #screen header,#screen[data-mode=play] header {
+    top:max(4px,var(--inset-top));left:max(10px,var(--inset-left));right:max(10px,var(--inset-right));
+  }
+  #screen .brand img {width:25px;height:25px}
+  #screen .tools .round {width:44px;height:44px}
+  #screen #panel {
+    top:calc(48px + var(--inset-top));bottom:max(5px,var(--inset-bottom));transform:none;
+    left:max(5%,var(--inset-left));width:86%;max-height:none;overflow:auto;overscroll-behavior:contain;
+  }
+  #screen h1 {font-size:clamp(34px,11vmin,55px);margin:4px 0}
+  #screen #subtitle {font-size:22px;margin:3px 0}
+  #screen #story {font-size:13px;max-width:38em;margin:4px 0 8px}
+  #screen #record {margin-top:4px}
+  #panel .primary,#panel .secondary {min-height:44px;padding:6px 14px}
+  #screen[data-mode=play] #touchDeck {
+    left:max(8px,var(--inset-left));right:max(8px,var(--inset-right));bottom:max(5px,var(--inset-bottom));
+  }
+  #touchDeck #helmPad,#touchDeck #gunPad {width:var(--pad-size);height:var(--pad-size)}
+  #touchDeck .weapons {gap:5px}
+  .weapons button {width:48px;height:48px;font-size:11px}
+  #touchDeck #ammoPad {width:84px;height:44px;bottom:calc(100% + 4px);font-size:12px}
+  #screen #delivery {left:44%;bottom:max(5px,var(--inset-bottom));width:128px;min-height:44px;font-size:13px}
+  #screen #objective {left:44%;bottom:calc(48px + max(5px,var(--inset-bottom)));max-width:36%;line-height:1.2}
+  #screen #hud {left:max(8px,var(--inset-left));top:max(4px,var(--inset-top))}
+  #screen #duel {top:calc(48px + var(--inset-top));right:max(8px,var(--inset-right))}
+  #screen #prompt {top:30%;max-width:58%;font-size:11px}
+  #atlas {width:calc(var(--field-width) - var(--inset-left) - var(--inset-right) - 16px)}
+  #guide,#atlas,#yard {max-height:calc(var(--field-height) - var(--inset-top) - var(--inset-bottom) - 12px);overflow:auto}
+  #chart {height:clamp(145px,45vmin,205px)}
+  .atlasHead,.briefing {padding:8px 3%}
+  .atlasHead {flex-wrap:nowrap;gap:6px}
+  .atlasNav {order:0;flex-basis:auto}
+  .briefing {display:flex}
+}
+
+/* Safari can keep its viewport in portrait even when the game requests landscape. */
+@media (pointer:coarse) and (orientation:portrait) and (max-width:550px) {
+  :root {
+    --quarter-turn:1;
+    --field-width:100vh;
+    --field-width:100dvh;
+    --field-height:100vw;
+    --inset-top:env(safe-area-inset-right,0px);
+    --inset-right:env(safe-area-inset-bottom,0px);
+    --inset-bottom:env(safe-area-inset-left,0px);
+    --inset-left:env(safe-area-inset-top,0px);
+  }
+  main#screen {
+    position:fixed;top:0;left:100%;width:var(--field-width);height:var(--field-height);
+    transform-origin:0 0;transform:rotate(90deg);
+  }
+  /* Modal dialogs live in the browser's top layer, outside the transformed stage. */
+  #guide,#atlas,#yard {
+    position:fixed;inset:50% auto auto 50%;margin:0;
+    transform:translate(-50%,-50%) rotate(90deg);max-width:none;
+  }
+  #guide {width:min(480px,calc(var(--field-width) - var(--inset-left) - var(--inset-right) - 16px))}
+  #yard {width:min(420px,calc(var(--field-width) - var(--inset-left) - var(--inset-right) - 16px));height:var(--field-height)}
+}

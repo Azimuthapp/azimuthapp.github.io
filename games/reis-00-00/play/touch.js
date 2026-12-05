@@ -7,7 +7,8 @@
   let rocketStart = null;
   function rotateGun(e) {
     const r=firePad.getBoundingClientRect(), radius=r.width/2;
-    const dx=e.clientX-r.left-radius, dy=e.clientY-r.top-radius;
+    const point=art.localPoint(firePad,e.clientX,e.clientY);
+    const dx=(point.x*2-1)*radius, dy=(point.y*2-1)*radius;
     const distance=Math.hypot(dx,dy);
     if(distance>radius*.16){
       const origin=art.aim(r.left+radius,r.top+radius), tip=art.aim(e.clientX,e.clientY);
@@ -18,8 +19,9 @@
     firePad.style.setProperty('--stick-y',dy*scale+'px');
   }
   function moveStick(e) {
-    const r = stick.getBoundingClientRect(), radius = r.width / 2;
-    const dx = (e.clientX-r.left-radius)/radius, dy = (e.clientY-r.top-radius)/radius;
+    const radius = stick.offsetWidth / 2;
+    const point = art.localPoint(stick,e.clientX,e.clientY);
+    const dx = point.x*2-1, dy = point.y*2-1;
     const scale = radius*.46/Math.max(1,Math.hypot(dx,dy));
     stick.style.setProperty('--stick-x',dx*scale+'px');
     stick.style.setProperty('--stick-y',dy*scale+'px');
