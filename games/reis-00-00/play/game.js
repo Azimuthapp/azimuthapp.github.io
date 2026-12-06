@@ -67,11 +67,16 @@ function mode(value){
 }
 function say(text,seconds=2.6){noticeText=text;noticeEnd=game.time+seconds;$('prompt').textContent=text}
 function pop(text,color='#ffe6a0',height=game.lift+62){game.popups.push({text,color,height,life:1})}
+// Camera shake plus a phone buzz where the browser allows it (Android; iOS Safari ignores vibrate).
+function juice(shake,buzz){
+  game.shake=Math.max(game.shake||0,shake);
+  if(buzz&&navigator.vibrate&&touchLayout.matches)try{navigator.vibrate(buzz)}catch{}
+}
 function start(endless=false,port=0,date=null){
   if(!loaded||(!endless&&!date&&!voyages.unlocked(port)))return;
   const plan=endless?null:voyages.plan(port,date);
   lengthOfRoute=plan?.size??16800;limit=plan?.seconds??90;
-  Object.assign(game,{endless,plan,time:0,distance:0,health:3,score:0,coins:0,energy:82,lift:0,vy:0,boost:0,invul:0,slow:0,shield:false,stage:0,lights:0,streak:0,combo:1,chain:0,arrived:false,objects:plan?.objects??[],popups:[],legsBuilt:0,power:0,wobble:0,sway:0,jumpDelay:0,brake:0,rockJumps:0,cleared:0,escorts:2,raceWon:false,raceGap:null,sailingScore:null,track:[[0,0]],ghost:date?voyages.dailyBest(date)?.track:null});
+  Object.assign(game,{endless,plan,shake:0,slowmo:0,whiteout:0,time:0,distance:0,health:3,score:0,coins:0,energy:82,lift:0,vy:0,boost:0,invul:0,slow:0,shield:false,stage:0,lights:0,streak:0,combo:1,chain:0,arrived:false,objects:plan?.objects??[],popups:[],legsBuilt:0,power:0,wobble:0,sway:0,jumpDelay:0,brake:0,rockJumps:0,cleared:0,escorts:2,raceWon:false,raceGap:null,sailingScore:null,track:[[0,0]],ghost:date?voyages.dailyBest(date)?.track:null});
   game.landmark=Boolean(plan&&!date&&(voyages.progress()[plan.port]&1));
   game.career=Boolean(plan&&!date);
   game.ranks={...(game.career?shipyard.read():shipyard.initial()).ranks};
@@ -173,10 +178,11 @@ function deliver(){
 }
 function impact(){
   game.streak=0;game.chain=0;game.combo=1;game.invul=1.15;
-  if(game.shield){game.shield=false;pop('Щит выдержал','#b4fff6');soundtrack.fx('break');return}
-  if(game.mods.armor){game.mods.armor--;pop('Бронепояс принял удар','#a9d6ff');soundtrack.fx('break');return}
+  if(game.shield){game.shield=false;pop('Щит выдержал','#b4fff6');soundtrack.fx('break');juice(6,25);return}
+  if(game.mods.armor){game.mods.armor--;pop('Бронепояс принял удар','#a9d6ff');soundtrack.fx('break');juice(6,25);return}
   if(game.plan?.course===4)game.escorts=Math.max(0,game.escorts-1);
-  santaTalk('hit');game.health--;game.slow=1.3;game.boost=0;pop('−1 ♥','#ffa98b',90);soundtrack.fx('hit');
+  juice(16,[70,30,70]);game.hurt=.45;
+  if(game.health===2)santaTalk('danger',true);else santaTalk('hit');game.health--;game.slow=1.3;game.boost=0;pop('−1 ♥','#ffa98b',90);soundtrack.fx('hit');
   if(!game.health)finish('damage');
 }
 function fitModule(part){
@@ -297,8 +303,8 @@ function update(dt){
   }
   battle.update(game,dt);
   if(game.mode!=='play')return;
-  if(game.fight.defeated){finish('port');return}
-  if(game.fight.boss&&game.fight.boss.age>=bossSeconds()){finish('time');return}
+  if(game.fight.defeated){if(game.fight.finale<=0){finish('port');return}}
+  else if(game.fight.boss&&game.fight.boss.age>=bossSeconds()){finish('time');return}
   if(game.mode==='play')refresh();
 }
 function bossSeconds(){return 165+game.plan.port*.85}
@@ -405,9 +411,14 @@ window.addEventListener('blur',pause);document.addEventListener('visibilitychang
 function frame(now){
   const dt=previous===undefined?0:Math.max(0,Math.min(.1,(now-previous)/1000));previous=now;
   if(game.mode==='play'){
-    const steps=Math.max(1,Math.ceil(dt/(1/60)));
-    for(let i=0;i<steps&&game.mode==='play';i++)update(dt/steps);
+    // Effects run on real time; slow motion only stretches the game clock.
+    let gameDt=dt;
+    if(game.slowmo>0){game.slowmo=Math.max(0,game.slowmo-dt);gameDt*=.3}
+    const steps=Math.max(1,Math.ceil(gameDt/(1/60)));
+    for(let i=0;i<steps&&game.mode==='play';i++)update(gameDt/steps);
   }
+  game.shake=(game.shake||0)*Math.exp(-dt*9);if(game.shake<.3)game.shake=0;
+  game.whiteout=Math.max(0,(game.whiteout||0)-dt*1.4);game.hurt=Math.max(0,(game.hurt||0)-dt);
   art.render(game,game.mode==='menu'||game.mode==='result'?now/1000:game.time);
   requestAnimationFrame(frame);
 }

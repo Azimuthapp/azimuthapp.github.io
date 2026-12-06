@@ -24,7 +24,8 @@ const battle=(()=>{
   function init(s){
     s.fight={foes:[],shots:[],ice:[],sparks:[],rockets:[],reload:0,nextRaid:880,nextGift:3200,nextWave:4700,wave:null,raid:0,raidersSent:0,mini:null,miniCount:0,
       ammo:0,stickFire:false,aimed:null,angle:.13,mouse:false,keyboard:false,delay:0,flash:0,deployPose:0,open:false,
-      boss:null,defeated:false,kills:0,rescued:0,swells:0,parries:0,horn:0,pulse:0,patrol:0,nextTheft:2550,sack:null};
+      boss:null,defeated:false,kills:0,rescued:0,swells:0,parries:0,horn:0,pulse:0,patrol:0,nextTheft:2550,sack:null,
+      aimAngle:null,rings:[],texts:[],banner:null,chain:0,chainTime:0,finale:0,booms:[]};
   }
   function gun(s){return {x:321+s.sway,y:s.lift+51}}
   function clearInput(s){if(s.fight){s.fight.mouse=false;s.fight.keyboard=false;s.fight.stickFire=false}}
@@ -33,6 +34,25 @@ const battle=(()=>{
       const a=i*2.39996, speed=30+(i%5)*23;
       f.sparks.push({x,y,dx:Math.cos(a)*speed,dy:Math.sin(a)*speed,life:.32+(i%4)*.08,color});
     }
+  }
+  function ring(f,x,y,max,color,life=.45){f.rings.push({x,y,max,color,life,total:life})}
+  function label(f,x,y,text,color='#fff1c4',size=22){f.texts.push({x,y,text,color,size,life:.9})}
+  // Bigger blast for kills: debris, a shockwave ring and a short camera shake.
+  function blast(s,e,scale=1){
+    const f=s.fight;
+    burst(f,e.x,e.y,'#ffda81',Math.round(14*scale));burst(f,e.x,e.y,'#ff9a5c',Math.round(8*scale));
+    ring(f,e.x,e.y,(e.r||30)*2.2*scale,'#ffe7b0');
+    juice(4+5*scale,scale>1.5?45:18);
+  }
+  function chainKill(s,e){
+    const f=s.fight;
+    f.chain=f.chainTime>0?f.chain+1:1;f.chainTime=2.4;
+    if(f.chain<2){if(Math.random()<.22)santaTalk('kill');return}
+    const names=['','','Двойной!','Тройной!','Шторм!','Полярный шторм!'];
+    const bonus=40*f.chain;s.score+=bonus;
+    f.banner={text:(names[f.chain]||'Легенда фьорда!')+'  +'+bonus,life:1.3,level:f.chain};
+    soundtrack.fx('combo',f.chain);juice(3+f.chain,20);
+    if(f.chain===3||f.chain>=5)santaTalk('combo',true);
   }
   function horn(s){
     const f=s.fight;if(s.mode!=='play'||!f.open||f.horn>0)return;
@@ -46,7 +66,10 @@ const battle=(()=>{
     f.foes=[];f.ice=[];f.shots=[];f.rockets=[];f.reload=0;f.wave=null;f.sack=null;f.open=true;f.angle=.16;
     f.boss={x:1050,y:145,hp,max:hp,phase:0,barrier:0,age:0,wait:3.5,n:0,kind:'boss',sprite:config[1],r:68};
     f.foes.push(f.boss);f.deployPose=1.5;s.energy=Math.max(s.energy,55);
-    say(config[0]+' перекрывает вход! Держи стража под огнём.',3.5);soundtrack.fx('horn');
+    say(config[0]+': '+(bossTaunts[config[1]]||'«Дальше хода нет!»'),3.8);
+    soundtrack.fx('alarm');juice(10,[60,40,60]);
+    f.banner={text:'БОСС · '+config[0],life:2.2,level:0,boss:true};
+    setTimeout(()=>santaTalk('boss',true),1800);
   }
   function addBird(f,x,y,port,slot=0){
     const variety=Math.min(6,2+Math.floor(port/18));
@@ -69,6 +92,7 @@ const battle=(()=>{
     f.mini={kind:'mini',name:index?'Ракетный почтмейстер':'Броненосец «Шишка»',sprite:index?7:8,
       weapon:index?'rocket':'turret',x:1160,y:180,hp,max:hp,r:58,age:0,n:0,wait:1.6};
     f.foes.push(f.mini);say(f.mini.name+' перекрывает путь. Целься ракетой!',3);
+    soundtrack.fx('alarm');f.banner={text:'МИНИ-БОСС · '+f.mini.name,life:1.8,level:0,boss:true};
   }
   function ramPass(s,e,dt){
     const phase=e.age%8.8;
@@ -114,7 +138,7 @@ const battle=(()=>{
     if(!target){say('Выбери противника в зоне прицела.',1.2);return}
     const m=gun(s);
     f.rockets.push({x:m.x-28,y:m.y+4,angle:1.15,life:3.4,target});
-    f.reload=5;soundtrack.fx('rocket');santaTalk('rocket');
+    f.reload=5;soundtrack.fx('rocket');soundtrack.fx('whoosh');santaTalk('rocket');
   }
   function moveRockets(s,dt){
     const f=s.fight;
@@ -122,7 +146,10 @@ const battle=(()=>{
       const e=m.target;
       if(e.dead||!f.foes.includes(e)){m.life=0;continue}
       const dx=e.x-m.x,dy=e.y-m.y,d=Math.hypot(dx,dy);
-      if(d<=e.r+670*dt){hit(s,e,34);burst(f,m.x,m.y,'#ffcb82');m.life=0;continue}
+      if(d<=e.r+670*dt){
+        hit(s,e,34);burst(f,m.x,m.y,'#ffcb82',18);ring(f,m.x,m.y,95,'#ffcf86');
+        if(!e.dead)soundtrack.fx('boom');juice(8,30);m.life=0;continue;
+      }
       const a=Math.atan2(dy,dx);
       m.angle+=Math.atan2(Math.sin(a-m.angle),Math.cos(a-m.angle))*(1-Math.exp(-8*dt));
       m.x+=670*Math.cos(m.angle)*dt;m.y+=670*Math.sin(m.angle)*dt;m.life-=dt;
@@ -217,29 +244,46 @@ const battle=(()=>{
   }
   function hit(s,e,damage=1){
     if(e.kind==='mini'&&e.maneuver==='cool')damage*=2;
-    const f=s.fight;if(e.kind==='boss'&&e.barrier>0)return;e.hp=Math.max(0,e.hp-damage);e.hit=.13;
-    if(e.hp>0)return;
-    e.dead=true;burst(f,e.x,e.y,e.kind==='gift'?'#a8ffb5':'#ffda81',e.kind==='boss'?34:15);
-    if(e.kind==='ward'){e.owner.barrier=0;s.score+=40;return}
-    if(e.kind==='mini'){f.mini=null;santaTalk('win');f.kills++;s.score+=380;soundtrack.fx('deliver');say('Фарватер свободен! +380',2);return}
+    const f=s.fight;
+    if(e.kind==='boss'&&e.barrier>0){if(Math.random()<.3)burst(f,e.x-60,e.y,'#bdf7ff',2);return}
+    e.hp=Math.max(0,e.hp-damage);e.hit=.13;
+    if(damage>=8)label(f,e.x+(Math.random()-.5)*30,e.y+e.r*.6,'−'+Math.round(damage),damage>=30?'#ffcf7a':'#ffb6e6',damage>=30?30:22);
+    if(e.hp>0){if(e.kind!=='gift')soundtrack.fx('tick');return}
+    e.dead=true;
+    if(e.kind==='gift')burst(f,e.x,e.y,'#a8ffb5',15);
+    if(e.kind==='ward'){
+      e.owner.barrier=0;s.score+=40;blast(s,e,1.2);soundtrack.fx('ice');soundtrack.fx('pop');
+      f.banner={text:'Щит сбит!  +40',life:1.1,level:2};return;
+    }
+    if(e.kind==='mini'){
+      f.mini=null;santaTalk('win',true);f.kills++;s.score+=380;blast(s,e,2.4);soundtrack.fx('boom');s.slowmo=.35;
+      f.banner={text:'Фарватер свободен!  +380',life:1.6,level:4};chainKill(s,e);return;
+    }
     if(e.kind==='thief'){
       const height=e.y-25,catchHeight=height*.55;
       const seconds=(32+Math.sqrt(32**2+104*(height-catchHeight)))/52;
       f.sack={x:e.x,y:height,vy:32,dx:(272-e.x)/seconds,lastDistance:s.distance};
-      f.kills++;say('Мешок падает! Подставь палубу под золотую ленту.',2);return;
+      f.kills++;blast(s,e);soundtrack.fx('pop');chainKill(s,e);say('Мешок падает! Подставь палубу под золотую ленту.',2);return;
     }
     if(e.kind==='boss'){
-      f.defeated=true;s.score+=600+80*s.plan.port;soundtrack.fx('deliver');return;
+      f.defeated=true;s.score+=600+80*s.plan.port;
+      // Finale: slow motion, a chain of explosions, every remaining raider goes down with the guard.
+      f.finale=1.9;s.slowmo=.9;s.whiteout=.75;juice(24,[90,40,200]);
+      blast(s,e,3.2);soundtrack.fx('bigboom');setTimeout(()=>soundtrack.fx('fanfare'),650);
+      for(let i=0;i<6;i++)f.booms.push({x:e.x+Math.cos(i*2.1)*70,y:e.y+Math.sin(i*1.7)*55,at:.12+i*.2});
+      for(const o of f.foes)if(o!==e&&!o.dead&&o.kind!=='gift'){o.dead=true;burst(f,o.x,o.y,'#ffda81',12)}
+      for(const o of f.ice){o.dead=true;burst(f,o.x,o.y,'#acf5ff',5)}
+      f.banner={text:'СТРАЖ ПОВЕРЖЕН!',life:2.2,level:6,boss:true};say('Путь в порт свободен!',2.5);santaTalk('bossDown',true);return;
     }
     if(e.kind==='treasurer'){
       s.score+=180;
       if(s.career){s.bounty+=12;shipyard.earn(12)}
-      pop(s.career?'Премия +12 монет':'Перехват +180','#ffdb88');soundtrack.fx('bonus');return;
+      pop(s.career?'Премия +12 монет':'Перехват +180','#ffdb88');soundtrack.fx('bonus');blast(s,e,1.4);soundtrack.fx('pop');chainKill(s,e);return;
     }
     if(e.kind==='gift'){
       f.rescued++;s.health=Math.min(s.maxHealth,s.health+1);s.energy=Math.min(100,s.energy+30);s.score+=100;
       pop('Снабжение +100','#c4ffbd',90);soundtrack.fx('bonus');
-    }else{f.kills++;s.score+=70;soundtrack.fx('break')}
+    }else{f.kills++;s.score+=70;blast(s,e);soundtrack.fx('pop');chainKill(s,e)}
   }
   function fallingSack(s,dt){
     const f=s.fight,bag=f.sack;
@@ -257,7 +301,7 @@ const battle=(()=>{
   }
   function update(s,dt){
     const f=s.fight,p=s.plan?.port??Math.min(9,s.stage);
-    if(s.distance>=480&&!f.open){f.open=true;f.deployPose=1.5;say(touchLayout.matches?'Турель готова! Веди правый джойстик в сторону цели.':'Турель готова! ЛКМ или F — очередь. ПКМ по цели — ракета.',3.2)}
+    if(s.distance>=480&&!f.open){f.open=true;f.deployPose=1.5;say(touchLayout.matches?'Турель готова! Жми «Огонь» и сдвигай палец к цели.':'Турель готова! ЛКМ или F — очередь. ПКМ по цели — ракета.',3.2)}
     if(!f.open)return;
     if(!f.boss){
       if(s.plan&&!f.mini&&f.miniCount<2&&s.distance>=s.plan.size*(f.miniCount===0?.19:.66))startMini(s,p);
@@ -279,7 +323,21 @@ const battle=(()=>{
     }
     f.deployPose=Math.max(0,f.deployPose-dt);
     f.delay=Math.max(0,f.delay-dt);f.flash=Math.max(0,f.flash-dt);f.horn=Math.max(0,f.horn-dt);f.pulse=Math.max(0,f.pulse-dt);
-    f.reload=Math.max(0,f.reload-dt);shoot(s);
+    f.reload=Math.max(0,f.reload-dt);
+    if(f.stickFire&&f.aimAngle!=null){
+      // The deck gun swings fast but not instantly, so a stray touch never snaps it around.
+      const d=Math.atan2(Math.sin(f.aimAngle-f.angle),Math.cos(f.aimAngle-f.angle));
+      f.angle+=d*(1-Math.exp(-16*dt));
+    }
+    f.chainTime=Math.max(0,f.chainTime-dt);if(!f.chainTime)f.chain=0;
+    if(f.banner&&(f.banner.life-=dt)<=0)f.banner=null;
+    for(const r of f.rings)r.life-=dt;f.rings=f.rings.filter(r=>r.life>0);
+    for(const x of f.texts){x.life-=dt;x.y+=40*dt}f.texts=f.texts.filter(x=>x.life>0);
+    if(f.defeated){
+      f.finale-=dt;
+      for(const b of f.booms){b.at-=dt;if(b.at<=0&&!b.done){b.done=true;burst(f,b.x,b.y,'#ffcf7a',16);ring(f,b.x,b.y,120,'#fff0c0');juice(10,30);soundtrack.fx('boom')}}
+    }
+    shoot(s);
     for(const e of f.foes){
       if(e.dead)continue;
       e.max??=e.hp;
@@ -297,6 +355,7 @@ const battle=(()=>{
           e.phase=phase;e.barrier=8;
           f.foes.push({kind:'ward',owner:e,x:e.x-135,y:e.y,r:26,hp:6+Math.floor(p/18),age:0});
           say('Ледяной щит! Сбей светящийся генератор перед стражем.',3);
+          soundtrack.fx('shield');ring(f,e.x,e.y,150,'#9eeefb',.6);juice(6,40);santaTalk('shield',true);
         }
         e.barrier=Math.max(0,e.barrier-dt);
         const variant=(p+Math.floor(p/10))%5;
@@ -335,12 +394,12 @@ const battle=(()=>{
       b.x+=b.dx*dt;b.y+=b.dy*dt;b.life-=dt;
       for(const e of f.foes){
         if(e.dead||b.passed?.has(e)||Math.hypot(b.x-e.x,b.y-e.y)>=e.r+7)continue;
-        hit(s,e,ammoTypes[b.ammo].damage);
+        hit(s,e,ammoTypes[b.ammo].damage);burst(f,b.x,b.y,ammoTypes[b.ammo].color,3);
         if(!b.passed||b.passed.size||e.kind==='boss'||e.kind==='mini'){b.life=0;break}
         b.passed.add(e);
       }
       if(b.life>0)for(const o of f.ice)if(!o.dead&&Math.hypot(b.x-o.x,b.y-o.y)<20){
-        o.dead=true;b.life=0;s.score+=10;f.parries++;burst(f,o.x,o.y,'#acf5ff');break;
+        o.dead=true;b.life=0;s.score+=10;f.parries++;burst(f,o.x,o.y,'#acf5ff');ring(f,o.x,o.y,34,'#c9fbff',.25);soundtrack.fx('ice');break;
       }
     }
     moveRockets(s,dt);

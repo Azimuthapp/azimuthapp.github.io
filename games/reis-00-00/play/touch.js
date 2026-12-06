@@ -5,14 +5,17 @@
   const stick = $('helmPad');
   const firePad = $('gunPad');
   let rocketStart = null;
+  // The fire stick is relative: it measures the drag from where the finger landed,
+  // not from the button's centre, so an off-centre touch fires where the gun already points.
+  let fireOrigin = null, lastFireRelease = -Infinity;
   function rotateGun(e) {
     const r=firePad.getBoundingClientRect(), radius=r.width/2;
     const point=art.localPoint(firePad,e.clientX,e.clientY);
-    const dx=(point.x*2-1)*radius, dy=(point.y*2-1)*radius;
+    const dx=(point.x-fireOrigin.local.x)*2*radius, dy=(point.y-fireOrigin.local.y)*2*radius;
     const distance=Math.hypot(dx,dy);
-    if(distance>radius*.16){
-      const origin=art.aim(r.left+radius,r.top+radius), tip=art.aim(e.clientX,e.clientY);
-      game.fight.angle=Math.atan2(tip.y-origin.y,tip.x-origin.x);
+    if(distance>radius*.2){
+      const origin=art.aim(fireOrigin.x,fireOrigin.y), tip=art.aim(e.clientX,e.clientY);
+      game.fight.aimAngle=Math.atan2(tip.y-origin.y,tip.x-origin.x);
     }
     const scale=Math.min(1,radius*.47/Math.max(1,distance));
     firePad.style.setProperty('--stick-x',dx*scale+'px');
@@ -51,7 +54,7 @@
       stick.style.removeProperty('--stick-x'); stick.style.removeProperty('--stick-y');
     }
     if(action==='gunPad'){
-      game.fight.stickFire=false;
+      game.fight.stickFire=false;fireOrigin=null;lastFireRelease=performance.now();
       firePad.style.removeProperty('--stick-x');firePad.style.removeProperty('--stick-y');
     }
     if(action==='rocketPad'){rocketStart=null;game.fight.rocketAim=null}
@@ -77,8 +80,14 @@
     switch (button.id) {
       case 'helmPad':
         stickFinger=e.pointerId; moved=false; moveStick(e); break;
-      case 'gunPad':
-        game.fight.aimed=null; game.fight.stickFire=true; rotateGun(e); break;
+      case 'gunPad': {
+        const f=game.fight;
+        fireOrigin={x:e.clientX,y:e.clientY,local:art.localPoint(firePad,e.clientX,e.clientY)};
+        // After a pause the gun swings back to the bow, where most raiders come from.
+        if(performance.now()-lastFireRelease>2200)f.aimAngle=.13;
+        else f.aimAngle??=f.angle;
+        f.aimed=null; f.stickFire=true; rotateGun(e); break;
+      }
       case 'ammoPad': battle.cycleAmmo(game); break;
       case 'hornPad': battle.horn(game); break;
       case 'rocketPad':
