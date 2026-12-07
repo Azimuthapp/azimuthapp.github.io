@@ -212,6 +212,56 @@ body:has(#ny-prices[open]){overflow:hidden}
 .insp .d{margin:0;color:#d9d3c8;font-size:15px;line-height:1.55}
 .insp .go{display:flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:12px;border:1px solid rgba(227,192,127,.45);color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 @media (max-width:720px){.insp{grid-template-columns:52px 1fr;gap:14px 16px;align-items:start}.insp img{width:52px;height:52px;border-radius:14px}.insp .d{grid-column:1/-1}.insp>div{display:contents}.insp .t{align-self:center;font-size:17px;margin:0}.insp .go{grid-column:1/-1}}
+
+/* ---------- витрина приложений ---------- */
+.apps-head{position:relative;z-index:2;margin-bottom:22px}
+.apps-title{margin:8px 0 0;font:700 40px/1.15 var(--font);letter-spacing:.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.apps{position:relative;z-index:2;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px;scrollbar-width:none;text-align:left}
+.apps::-webkit-scrollbar{display:none}
+.app{flex:0 0 calc((100% - 36px)/3);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#14130fdd,#0b0b0cf2);border:1px solid #e3c07f40;box-shadow:0 24px 60px #000a,inset 0 1px 0 #ffffff12;backdrop-filter:blur(6px)}
+.cover{position:relative;height:190px;overflow:hidden;border-bottom:1px solid #e3c07f2e}
+.cover img{display:block}
+.cover.nav{background:radial-gradient(ellipse at 30% 0,#2a3b45,#0e1317 70%)}
+.cover.nav .pc{position:absolute;left:16px;top:22px;width:78%;border-radius:8px;box-shadow:0 10px 30px #000c}
+.cover.nav .ph{position:absolute;right:14px;top:44px;width:28%;border-radius:12px;border:3px solid #1b1b1d;box-shadow:0 10px 30px #000c}
+.cover.ins{background:radial-gradient(ellipse at 70% 0,#1f4a4a,#0c1515 70%)}
+.cover.ins .ph{position:absolute;left:50%;top:20px;width:42%;transform:translateX(-50%) rotate(-4deg);border-radius:14px;border:3px solid #1b1b1d;box-shadow:0 14px 34px #000c}
+.cover.game img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.sale,.new{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:99px;font:700 11px var(--font);letter-spacing:.04em;color:#1a1408;background:var(--grad)}
+.new{background:#e3c07f}
+.sale{background:linear-gradient(100deg,#c33a32,#ec6a4c);color:#fff}
+.app-body{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px;flex:1}
+.app-id{display:flex;gap:12px;align-items:center}
+.app-id img{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.app-id b{display:block;font-size:18px;line-height:1.2;color:#fff3da}
+.app-id small{color:var(--muted);font-size:13px}
+.app-body p{margin:0;color:#cfc8bb;font-size:14px;line-height:1.5;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:3px 9px;border:1px solid var(--line2);border-radius:99px;font-size:12px;color:var(--muted)}
+.acts{display:flex;gap:8px}
+.b{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 10px;border-radius:11px;font:700 14px var(--font);white-space:nowrap;cursor:pointer;
+  color:#f8dfa7;border:1px solid #e3c07f70;background:linear-gradient(115deg,#302819,#18160e)}
+.b:hover{text-decoration:none;background:#41341e}
+.acts .b{flex:1}
+.b.g{color:#1a1408;border:0;background:linear-gradient(100deg,#a37f3d,#e3c07f 45%,#fff1cf)}
+.b.ny{color:#fff;border-color:#ec6a4c90;background:linear-gradient(115deg,#4a1d18,#1d1410)}
+.dots{position:relative;z-index:2;display:none;justify-content:center;gap:7px;margin-top:4px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#e3c07f40}.dots i.on{width:22px;background:var(--gold)}
+@media(max-width:900px){
+  .apps{margin:0 -20px;padding:4px 20px 14px;scroll-padding:0 20px}
+  .app{flex-basis:84%}
+  .dots{display:flex}
+  .apps-head{margin-bottom:14px}
+  .apps-title{font-size:26px}
+  .cover{height:150px}
+  .app-body{gap:10px;padding:14px 16px 16px}
+  .app-body p{font-size:13.5px}
+  .chips span:nth-child(n+4){display:none}
+  .b{min-height:40px;font-size:13.5px}
+}
+.cover.ins .ph{height:auto;max-width:none}
+#navigator{padding-top:40px}
 </style>
 </head>
 <body>
@@ -236,6 +286,55 @@ body:has(#ny-prices[open]){overflow:hidden}
       <span class="ny-star" aria-hidden="true">✦</span></div>
     <div class="ny-snow" aria-hidden="true"><i style="--x:56.41%;--d:18.0s;--delay:-8.3s;--size:7.6px;--alpha:0.48;--sway:52px">❄</i><i style="--x:45.09%;--d:18.0s;--delay:-0.4s;--size:3.2px;--alpha:0.41;--sway:-66px"></i><i style="--x:49.82%;--d:18.8s;--delay:-18.6s;--size:3.2px;--alpha:0.31;--sway:-58px"></i><i style="--x:20.25%;--d:19.0s;--delay:-16.6s;--size:16.2px;--alpha:0.60;--sway:46px">❄</i><i style="--x:29.57%;--d:15.9s;--delay:-2.1s;--size:4.2px;--alpha:0.24;--sway:-3px"></i><i style="--x:92.78%;--d:20.9s;--delay:-17.9s;--size:4.8px;--alpha:0.45;--sway:38px"></i><i style="--x:8.19%;--d:22.0s;--delay:-21.4s;--size:5.1px;--alpha:0.29;--sway:-36px">❄</i><i style="--x:89.49%;--d:21.8s;--delay:-17.7s;--size:3.3px;--alpha:0.47;--sway:17px">❅</i><i style="--x:41.01%;--d:13.8s;--delay:-11.1s;--size:4.6px;--alpha:0.40;--sway:-57px"></i><i style="--x:36.17%;--d:24.6s;--delay:-4.1s;--size:12.6px;--alpha:0.57;--sway:-49px">❄</i><i style="--x:81.26%;--d:23.9s;--delay:-13.1s;--size:2.4px;--alpha:0.36;--sway:26px"></i><i style="--x:8.10%;--d:21.0s;--delay:-0.7s;--size:3.2px;--alpha:0.56;--sway:-46px"></i><i style="--x:53.50%;--d:23.6s;--delay:-12.9s;--size:16.1px;--alpha:0.27;--sway:-17px">❄</i><i style="--x:4.75%;--d:14.2s;--delay:-4.1s;--size:3.0px;--alpha:0.60;--sway:-38px"></i><i style="--x:59.03%;--d:20.5s;--delay:-12.7s;--size:3.2px;--alpha:0.48;--sway:-33px">✦</i><i style="--x:75.75%;--d:23.4s;--delay:-12.4s;--size:4.2px;--alpha:0.65;--sway:26px">❄</i><i style="--x:75.34%;--d:16.4s;--delay:-1.8s;--size:2.4px;--alpha:0.41;--sway:24px"></i><i style="--x:47.46%;--d:15.2s;--delay:-2.0s;--size:2.8px;--alpha:0.61;--sway:48px"></i><i style="--x:30.04%;--d:23.5s;--delay:-12.4s;--size:9.1px;--alpha:0.54;--sway:-3px">❄</i><i style="--x:59.57%;--d:12.0s;--delay:-5.9s;--size:3.1px;--alpha:0.57;--sway:23px"></i><i style="--x:31.95%;--d:19.8s;--delay:-10.4s;--size:3.6px;--alpha:0.40;--sway:44px"></i><i style="--x:4.59%;--d:21.8s;--delay:-15.9s;--size:10.0px;--alpha:0.50;--sway:-60px">❄</i><i style="--x:48.38%;--d:22.3s;--delay:-17.3s;--size:3.1px;--alpha:0.37;--sway:-72px"></i><i style="--x:80.31%;--d:16.1s;--delay:-10.2s;--size:3.5px;--alpha:0.23;--sway:-72px"></i><i style="--x:72.55%;--d:24.1s;--delay:-4.5s;--size:8.8px;--alpha:0.50;--sway:42px">❄</i><i style="--x:39.40%;--d:20.6s;--delay:-15.3s;--size:3.8px;--alpha:0.49;--sway:-71px"></i><i style="--x:53.14%;--d:19.4s;--delay:-4.4s;--size:4.3px;--alpha:0.27;--sway:53px"></i><i style="--x:98.68%;--d:20.0s;--delay:-16.9s;--size:5.2px;--alpha:0.32;--sway:-38px">❄</i><i style="--x:25.41%;--d:19.3s;--delay:-4.0s;--size:3.0px;--alpha:0.35;--sway:-64px">❅</i><i style="--x:84.17%;--d:14.2s;--delay:-10.2s;--size:3.5px;--alpha:0.60;--sway:-34px"></i><i style="--x:19.55%;--d:24.1s;--delay:-13.1s;--size:10.5px;--alpha:0.24;--sway:-10px">❄</i><i style="--x:95.82%;--d:11.9s;--delay:-2.9s;--size:2.5px;--alpha:0.31;--sway:3px"></i><i style="--x:21.63%;--d:22.2s;--delay:-13.5s;--size:4.5px;--alpha:0.55;--sway:-46px"></i><i style="--x:70.28%;--d:18.7s;--delay:-6.0s;--size:16.5px;--alpha:0.41;--sway:-30px">❄</i><i style="--x:57.86%;--d:14.3s;--delay:-2.8s;--size:4.9px;--alpha:0.42;--sway:38px"></i><i style="--x:53.15%;--d:11.4s;--delay:-11.4s;--size:3.4px;--alpha:0.59;--sway:-48px">✦</i><i style="--x:30.71%;--d:13.4s;--delay:-10.2s;--size:4.7px;--alpha:0.47;--sway:7px">❄</i><i style="--x:90.58%;--d:17.5s;--delay:-5.7s;--size:3.1px;--alpha:0.52;--sway:3px"></i><i style="--x:0.14%;--d:20.8s;--delay:-6.5s;--size:3.8px;--alpha:0.28;--sway:1px"></i><i style="--x:15.32%;--d:23.7s;--delay:-0.8s;--size:15.0px;--alpha:0.31;--sway:33px">❄</i><i style="--x:25.04%;--d:19.6s;--delay:-9.9s;--size:4.7px;--alpha:0.45;--sway:-7px"></i><i style="--x:15.00%;--d:22.5s;--delay:-12.0s;--size:4.4px;--alpha:0.66;--sway:23px"></i><i style="--x:77.72%;--d:16.9s;--delay:-2.4s;--size:7.2px;--alpha:0.25;--sway:-4px">❄</i><i style="--x:59.32%;--d:19.6s;--delay:-7.8s;--size:3.8px;--alpha:0.46;--sway:59px"></i><i style="--x:23.25%;--d:19.5s;--delay:-8.5s;--size:4.3px;--alpha:0.27;--sway:-46px"></i><i style="--x:87.47%;--d:24.6s;--delay:-23.6s;--size:12.6px;--alpha:0.31;--sway:42px">❄</i><i style="--x:11.29%;--d:23.9s;--delay:-9.1s;--size:4.9px;--alpha:0.33;--sway:7px"></i><i style="--x:51.64%;--d:14.1s;--delay:-4.6s;--size:2.1px;--alpha:0.61;--sway:-40px"></i><i style="--x:31.95%;--d:20.3s;--delay:-4.7s;--size:10.4px;--alpha:0.62;--sway:9px">❄</i><i style="--x:72.62%;--d:18.1s;--delay:-10.8s;--size:4.7px;--alpha:0.38;--sway:19px">❅</i><i style="--x:48.28%;--d:21.0s;--delay:-20.6s;--size:2.9px;--alpha:0.48;--sway:19px"></i><i style="--x:2.17%;--d:24.6s;--delay:-16.0s;--size:8.2px;--alpha:0.30;--sway:60px">❄</i><i style="--x:33.65%;--d:14.2s;--delay:-2.6s;--size:2.6px;--alpha:0.49;--sway:38px"></i><i style="--x:13.71%;--d:11.9s;--delay:-5.7s;--size:3.6px;--alpha:0.57;--sway:21px"></i><i style="--x:8.00%;--d:24.2s;--delay:-12.5s;--size:9.1px;--alpha:0.34;--sway:-30px">❄</i><i style="--x:96.42%;--d:18.0s;--delay:-11.1s;--size:4.5px;--alpha:0.55;--sway:32px"></i><i style="--x:28.72%;--d:19.3s;--delay:-6.8s;--size:3.5px;--alpha:0.27;--sway:68px">✦</i><i style="--x:37.59%;--d:16.5s;--delay:-2.8s;--size:5.6px;--alpha:0.49;--sway:15px">❄</i></div>
 
+    <div class="apps-head">
+      <div class="kicker">Azimuth · для моряков</div>
+      <h1 class="apps-title">Выберите приложение</h1>
+    </div>
+
+    <div class="apps" id="apps" aria-label="Приложения Azimuth">
+      <article class="app">
+        <div class="cover nav"><img class="pc" src="img/pc.webp" alt=""><img class="ph" src="img/home.webp" alt=""><span class="sale">−20% до 1 января</span></div>
+        <div class="app-body">
+          <div class="app-id"><img src="img/icon.svg" alt=""><div><b>AZIMUTH Navigator</b><small>Штурманский помощник</small></div></div>
+          <p>Судовые расчёты с пошаговым решением, теория «как в учебнике» и тренажёр МППСС.</p>
+          <div class="chips"><span>Android</span><span>iPhone</span><span>Windows</span><span>v 1.7.3</span></div>
+          <div class="acts">
+            <a class="b g" href="files/AZIMUTH-1.7.3.apk" download>Android</a><a class="b g" href="app/">iPhone</a><a class="b g" href="files/AZIMUTH-1.7.3-Windows.zip" download>Windows</a>
+          </div>
+          <button id="ny-open" class="b wide ny" type="button" data-prices aria-haspopup="dialog" aria-controls="ny-prices">✦ Узнать стоимость</button>
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="cover ins"><img class="ph" src="inspect/img/screen-home.png" alt=""><span class="new">Новое</span></div>
+        <div class="app-body">
+          <div class="app-id"><img src="inspect/app/icon-192.png" alt=""><div><b>AZIMUTH Inspect</b><small>Проверки судового оборудования</small></div></div>
+          <p>Радио, спасательные и противопожарные средства: сроки, чек-листы, QR-метки, отчёт для PSC.</p>
+          <div class="chips"><span>Android</span><span>iPhone</span><span>Пробная версия</span></div>
+          <div class="acts">
+            <a class="b g" href="inspect/files/AZIMUTH-Inspect-0.4.2.apk" download>Android</a><a class="b g" href="inspect/app/">iPhone</a>
+          </div>
+          <a class="b wide" href="inspect/">Подробнее и цены →</a>
+        </div>
+      </article>
+
+      <article class="app">
+        <div class="cover game"><img src="games/reis-00-00/play/assets/launch.webp" alt=""><span class="new">Бесплатно</span></div>
+        <div class="app-body">
+          <div class="app-id"><img src="games/reis-00-00/play/touch-icon.png" alt=""><div><b>Рейс 00:00</b><small>Azimuth Games · Огни фьорда</small></div></div>
+          <p>Проведи корабль Санты через сто портов, зажги маяки и отбейся от ледяной эскадры.</p>
+          <div class="chips"><span>В браузере</span><span>Android</span><span>v 1.1.0</span></div>
+          <div class="acts">
+            <a class="b g" href="games/reis-00-00/play/">▶ Играть</a><a class="b g" href="files/Azimuth-Games-Reis-00-00-1.1.0.apk" download>Android</a>
+          </div>
+          <a class="b wide" href="games/reis-00-00/">Об игре →</a>
+        </div>
+      </article>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+
+  <section id="navigator" class="hero">
     <div class="mark"><img src="img/icon.svg" alt=""></div>
     <div class="kicker">Штурманский помощник</div>
     <h1 class="word">AZIMUTH</h1>
@@ -243,7 +342,7 @@ body:has(#ny-prices[open]){overflow:hidden}
     <p class="lead">Судовые расчёты с пошаговым решением, морская теория «как в учебнике» и тренажёр МППСС. Работает без интернета — на мостике, в рейсе, в море.</p>
     <div class="badges"><span class="badge">Android 7+</span><span class="badge">iPhone и iPad</span><span class="badge">Windows 10 / 11</span><span class="badge">Без интернета</span><span class="badge">Версия 1.7.3</span></div>
 
-    <button type="button" id="ny-open" class="ny-open" aria-haspopup="dialog" aria-controls="ny-prices">
+    <button type="button" class="ny-open" data-prices aria-haspopup="dialog" aria-controls="ny-prices">
       Узнать стоимость <span aria-hidden="true">↗</span>
     </button>
 
@@ -274,24 +373,8 @@ body:has(#ny-prices[open]){overflow:hidden}
       </a>
     </div>
     <div class="tip"><span style="color:var(--gold);font-weight:700">i</span><span>Если открыли ссылку из приложения соцсети и файл не скачивается — нажмите <b>⋯</b> в правом верхнем углу → <b>«Открыть в браузере»</b> и скачайте ещё раз. На iPhone страница должна быть открыта именно в <b>Safari</b>.</span></div>
-  </header>
-
-  <section id="inspect">
-    <h2>Экосистема AZIMUTH</h2>
-    <h3 class="big">Новое приложение — AZIMUTH Inspect</h3>
-    <a class="box insp" href="inspect/">
-      <img src="inspect/app/icon-192.png" alt="">
-      <div><p class="t">Проверки судового оборудования с телефона</p>
-      <p class="d">Радиооборудование, спасательные и противопожарные средства: сроки, чек-листы, QR-метки на оборудовании, сертификаты PDF и отчёт для PSC. Android и iPhone, без интернета, бесплатная пробная версия.</p></div>
-      <span class="go">Подробнее →</span>
-    </a>
-    <a class="box insp" href="games/reis-00-00/" style="margin-top:16px">
-      <img src="games/reis-00-00/play/touch-icon.png" alt="">
-      <div><p class="t">Рейс 00:00 — Огни фьорда</p>
-      <p class="d">Бесплатная игра Azimuth Games. Проведи корабль Санты через сто портов, доставь звёзды к маякам и отбейся от ледяной эскадры.</p></div>
-      <span class="go">Скачать и играть →</span>
-    </a>
   </section>
+
 
   <section id="release-notes">
     <h2>Новое в AZIMUTH 1.7.3</h2>
@@ -494,7 +577,18 @@ body:has(#ny-prices[open]){overflow:hidden}
 </dialog>
 <script>
 const prices = document.getElementById('ny-prices');
-document.getElementById('ny-open').addEventListener('click', () => prices.showModal());
+document.querySelectorAll('[data-prices]').forEach(b => b.addEventListener('click', () => prices.showModal()));
+// точки под витриной приложений: по одной на карточку, активная — та, что сейчас на экране
+const apps = document.getElementById('apps'), dots = document.querySelector('.dots');
+const cards = [...apps.children];
+cards.forEach(() => dots.appendChild(document.createElement('i')));
+const markDot = () => {
+  const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+  const atEnd = apps.scrollLeft >= apps.scrollWidth - apps.clientWidth - 2;
+  const k = atEnd ? cards.length - 1 : Math.min(cards.length - 1, Math.round(apps.scrollLeft / step));
+  [...dots.children].forEach((d, n) => d.classList.toggle('on', n === k));
+};
+apps.addEventListener('scroll', markDot, { passive: true }); markDot();
 prices.querySelector('.ny-close').addEventListener('click', () => prices.close());
 prices.addEventListener('click', event => { if (event.target === prices) prices.close(); });
 </script>
