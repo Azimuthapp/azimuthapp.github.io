@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AZIMUTH Watch — учёт часов работы и отдыха моряков (CRW-008, MLC 2006)</title>
+<meta name="description" content="Программа для Windows: табели CRW-008 и ИМО/МОТ заполняются сами, отдых проверяется по MLC 2006 и ПДНВ. 7 дней бесплатно, работает без интернета.">
+<meta name="theme-color" content="#0A1324">
+<meta property="og:title" content="AZIMUTH Watch">
+<meta property="og:description" content="Табели часов работы и отдыха CRW-008, проверка MLC 2006 / ПДНВ. Windows, без интернета, 7 дней бесплатно.">
+<link rel="icon" href="img/icon.png" type="image/png">
+<style>
+:root{--navy:#0A1324;--navy2:#0F1B31;--mint:#5CFFD1;--gold:#D7B46A;--ivory:#F2EBDC;--mute:#A9A79E;--mute2:#D9D2C3;--hair:rgba(242,235,220,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 75% -10%,#15233F,transparent),var(--navy);color:var(--ivory);font:16px/1.6 Inter,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--mint)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:14px;padding:22px 0}
+header img{width:40px;height:40px;border-radius:12px}
+.brand{font:600 13px/1 Inter,sans-serif;letter-spacing:.34em;color:var(--mute2)}
+.beta{font:700 11px/1 Inter,sans-serif;letter-spacing:.14em;color:#1a1408;background:var(--gold);border-radius:999px;padding:6px 10px}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:14px}header nav a{color:var(--mute);text-decoration:none}
+.hero{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center;padding:28px 0 40px}
+h1{font:600 clamp(34px,5.4vw,56px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 18px}
+h2{font:600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 16px}
+.lead{font-size:18px;color:var(--mute2);margin:0 0 22px}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}
+.key div{border:1px solid rgba(215,180,106,.5);background:rgba(215,180,106,.08);border-radius:16px;padding:12px 14px}
+.key b{display:block;font-size:19px;color:var(--gold);line-height:1.2}.key span{font-size:13px;color:var(--mute2)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:16px;font-weight:600;text-decoration:none;border:1px solid var(--hair);color:var(--ivory)}
+.btn.p{background:var(--mint);color:#062019;border-color:var(--mint);box-shadow:0 0 34px rgba(92,255,209,.28)}
+.btn.g{background:var(--gold);color:#1a1408;border-color:var(--gold)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.screen{border-radius:16px;border:1px solid var(--hair);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#0b1426}
+.screen img{display:block;width:100%}
+.screen .bar{display:flex;gap:6px;padding:9px 12px;background:#0f1b31}.screen .bar i{width:9px;height:9px;border-radius:50%;background:#2c3a55}
+section{padding:56px 0;border-top:1px solid var(--hair)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--hair);background:rgba(242,235,220,.03);border-radius:20px;padding:20px}
+.card b{display:block;font-size:16px;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:14px}
+.k{display:inline-block;font:600 11px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--mint);margin-bottom:14px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.shots figure{margin:0}
+.shots figure a{display:block}
+.shots figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:14px;border:1px solid var(--hair);display:block;background:#f6f1e6}
+.shots figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+ol.steps li{border:1px solid var(--hair);border-radius:20px;padding:20px;color:var(--mute2);font-size:15px}
+ol.steps li::before{counter-increment:s;content:counter(s);display:block;font:300 38px/1 Inter,sans-serif;color:var(--mint);margin-bottom:10px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.plans .card b{font-size:20px;color:var(--gold)}
+.warn{border:1px solid rgba(215,180,106,.55);background:rgba(215,180,106,.07);border-radius:16px;padding:14px 18px;color:var(--mute2);font-size:15px}
+.warn b{color:var(--gold)}
+video{width:100%;border-radius:16px;border:1px solid var(--hair);background:#000}
+.two{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}
+.faq b{display:block;margin-bottom:4px}.faq p{margin:0 0 16px;color:var(--mute);font-size:15px}
+footer{padding:36px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid var(--hair)}
+footer a{color:var(--mute2)}
+@media(max-width:860px){.hero,.two{grid-template-columns:1fr}.grid,ol.steps,.plans,.shots{grid-template-columns:1fr}header nav{display:none}}
+@media(max-width:520px){.key{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/icon.png" alt=""><span class="brand">AZIMUTH WATCH</span><span class="beta">БЕТА</span>
+<nav><a href="#what">Возможности</a><a href="#shots">Как выглядит</a><a href="#buy">Покупка</a><a href="#help">Инструкция</a><a href="#docs">Документы</a></nav></header>
+
+<div class="hero">
+  <div>
+    <h1>Табели часов работы и отдыха — без ручного счёта</h1>
+    <p class="lead">Программа для Windows: бланк CRW-008 и форма ИМО/МОТ заполняются сами, отдых проверяется по MLC 2006 и ПДНВ, журнал работ и смена экипажа — в одном месте.</p>
+    <div class="key">
+      <div><b>7 дней бесплатно</b><span>все функции, без регистрации</span></div>
+      <div><b>1 компьютер</b><span>одна лицензия — один ПК</span></div>
+      <div><b>Без интернета</b><span>работает в море</span></div>
+    </div>
+    <div class="btns"><a class="btn p" href="files/Azimuth_Watch_Setup.exe">Скачать для Windows</a><a class="btn g" href="mailto:Azimuthseahelp@yandex.ru?subject=Azimuth%20Watch%20%E2%80%94%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8E%20Azimuth%20Watch.%0A%D0%92%D0%B8%D0%B4%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8%3A%206%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2%20/%20%D0%B1%D0%B5%D1%81%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%28%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%8C%D1%82%D0%B5%29%0A%D0%9A%D0%BE%D0%B4%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0%3A%20%28%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%3A%20%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%E2%86%92%20%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20/%20%D0%BA%D0%BB%D1%8E%D1%87%20%E2%86%92%20%D0%9A%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%29%0A">Купить лицензию</a></div>
+    <p class="warn" style="margin-top:16px"><b>Важно: один ключ — одно устройство (ПК).</b> Лицензионный ключ привязывается к вашему компьютеру и на другом компьютере не работает.</p>
+    <p class="note">Бета-версия · сборка 32 · Windows 10 / 11 · 105 МБ · <a href="files/Azimuth_Watch_Setup.exe.sha256">контрольная сумма</a></p>
+  </div>
+  <div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="img/overview.webp" alt="Обзор месяца в Azimuth Watch"></div>
+</div>
+
+<section id="what">
+  <span class="k">ВОЗМОЖНОСТИ</span><h2>Что делает программа</h2>
+  <div class="grid"><div class="card"><b>Бланк CRW-008 сам</b><p>Лист на каждого моряка: сетка часов, отдых за сутки и 7 суток, примечания, подписи. Также форма ИМО/МОТ.</p></div><div class="card"><b>Проверка MLC 2006 и ПДНВ</b><p>Светофор по каждому моряку: 10 ч за 24 ч, 77 ч за 7 суток, два периода, промежуток 14 ч, нормы для моряков до 18 лет.</p></div><div class="card"><b>Журнал работ</b><p>Швартовка, лоцман, бункеровка, учения — одной строкой; работа сама попадает в табели участников.</p></div><div class="card"><b>Смена экипажа</b><p>Списание и приём в любой день, пересменка в один день, отдельный табель списанного.</p></div><div class="card"><b>Бланк вашей компании</b><p>Загрузите свой Excel, Word или PDF — программа найдёт поля, спросит, где не уверена, и будет заполнять его как CRW-008.</p></div><div class="card"><b>Пакет для PSC</b><p>Один PDF для инспекции и сверхурочные в Excel для бухгалтерии.</p></div></div>
+</section>
+
+<section id="shots">
+  <span class="k">КАК ВЫГЛЯДИТ</span><h2>Снимки программы</h2>
+  <div class="shots"><figure><a href="img/overview.webp" target="_blank"><img src="img/overview.webp" alt="Обзор месяца" loading="lazy"></a><figcaption>Обзор месяца</figcaption></figure><figure><a href="img/card.webp" target="_blank"><img src="img/card.webp" alt="Табель моряка по получасам" loading="lazy"></a><figcaption>Табель моряка по получасам</figcaption></figure><figure><a href="img/rest.webp" target="_blank"><img src="img/rest.webp" alt="Проверка отдыха MLC 2006 / ПДНВ" loading="lazy"></a><figcaption>Проверка отдыха MLC 2006 / ПДНВ</figcaption></figure><figure><a href="img/journal.webp" target="_blank"><img src="img/journal.webp" alt="Журнал работ одной строкой" loading="lazy"></a><figcaption>Журнал работ одной строкой</figcaption></figure><figure><a href="img/payroll.webp" target="_blank"><img src="img/payroll.webp" alt="Сверхурочные для бухгалтерии" loading="lazy"></a><figcaption>Сверхурочные для бухгалтерии</figcaption></figure><figure><a href="img/trial.webp" target="_blank"><img src="img/trial.webp" alt="7 дней бесплатно, все функции" loading="lazy"></a><figcaption>7 дней бесплатно, все функции</figcaption></figure></div>
+</section>
+
+<section id="buy">
+  <span class="k">ПОКУПКА</span><h2>Лицензия</h2>
+  <div class="plans">
+    <div class="card"><b>На 6 месяцев</b><p>На контракт: 183 дня с даты выдачи ключа. Все функции и обновления.</p></div>
+    <div class="card"><b>Бессрочная</b><p>Без ограничения срока. Все функции и обновления.</p></div>
+  </div>
+  <p class="warn"><b>Одна лицензия — один компьютер.</b> Ключ выдаётся на код вашего компьютера и на другом не работает. При замене компьютера один перенос бесплатно. Стоимость и реквизиты придут в ответ на письмо.</p>
+  <ol class="steps" style="margin-top:18px">
+    <li>Установите программу и работайте 7 дней бесплатно.</li>
+    <li>«Помощь» → «Лицензия / ключ» → «На 6 месяцев» или «Бессрочная»: письмо с кодом компьютера составится само.</li>
+    <li>В ответ придут стоимость и реквизиты. После оплаты — ключ и чек «Мой налог».</li>
+    <li>Вставьте ключ и нажмите «Активировать». Данные пробного периода сохраняются.</li>
+  </ol>
+  <p class="btns" style="margin-top:20px"><a class="btn g" href="mailto:Azimuthseahelp@yandex.ru?subject=Azimuth%20Watch%20%E2%80%94%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BF%D1%80%D0%B8%D0%BE%D0%B1%D1%80%D0%B5%D1%81%D1%82%D0%B8%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8E%20Azimuth%20Watch.%0A%D0%92%D0%B8%D0%B4%20%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8%3A%206%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2%20/%20%D0%B1%D0%B5%D1%81%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%28%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D1%8C%D1%82%D0%B5%29%0A%D0%9A%D0%BE%D0%B4%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0%3A%20%28%D0%B2%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B5%3A%20%D0%9F%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%20%E2%86%92%20%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20/%20%D0%BA%D0%BB%D1%8E%D1%87%20%E2%86%92%20%D0%9A%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%29%0A">Купить лицензию — написать письмо</a></p>
+  <p class="note">Письмо уходит на Azimuthseahelp@yandex.ru. Код компьютера проще всего скопировать в программе: «Помощь» → «Лицензия / ключ» → «Копировать».</p>
+</section>
+
+<section id="help">
+  <span class="k">ИНСТРУКЦИЯ</span><h2>Видео и инструкция</h2>
+  <div class="two">
+    <video controls preload="metadata" poster="img/overview.webp" src="files/Azimuth-Watch-video.mp4"></video>
+    <div class="card"><b>Инструкция PDF</b><p>Все окна и кнопки со снимками: настройка судна, экипаж, журнал, бланки, закрытие месяца, лицензия.</p>
+      <p style="margin-top:14px"><a class="btn" href="files/Azimuth-Watch-instrukciya.pdf" target="_blank" rel="noopener">Открыть инструкцию</a></p></div>
+  </div>
+</section>
+
+<section>
+  <span class="k">ВОПРОСЫ</span><h2>Коротко</h2>
+  <div class="grid faq" style="grid-template-columns:1fr 1fr"><div><b>Нужен ли интернет?</b><p>Нет. Программа работает в море без интернета. Если интернет есть, она только сверяет точное время и раз в неделю проверяет список отозванных ключей.</p></div><div><b>Сколько компьютеров?</b><p>Одна лицензия — один компьютер: ключ выдаётся на код вашего компьютера. При замене компьютера один перенос бесплатно.</p></div><div><b>Что будет после 7 дней?</b><p>Программа попросит ключ. Все данные сохраняются и откроются сразу после активации.</p></div><div><b>Где хранятся данные?</b><p>Только на вашем компьютере. Экипаж, табели и журнал никуда не передаются.</p></div></div>
+</section>
+
+<section id="docs">
+  <span class="k">ДОКУМЕНТЫ</span><h2>Документы</h2>
+  <p><a href="offer.html">Лицензионный договор-оферта</a> · <a href="privacy.html">Политика обработки персональных данных</a> · <a href="eula.html">Лицензионное соглашение</a> · <a href="files/Azimuth-Watch-instrukciya.pdf">Инструкция</a></p>
+  <p style="color:var(--mute);font-size:14px">AZIMUTH Watch — вспомогательный инструмент учёта часов работы и отдыха. Не заменяет судовую документацию и решения капитана. Бета-версия: о найденных ошибках пишите на Azimuthseahelp@yandex.ru, исправления выходят в бесплатных обновлениях.</p>
+</section>
+</div>
+<footer><div class="wrap">AZIMUTH Watch входит в линейку <a href="../">AZIMUTH</a> — приложения для моряков. Продавец: Полывянный В. М., самозанятый, ИНН 616117679959. Вопросы и ключи: <a href="mailto:Azimuthseahelp@yandex.ru">Azimuthseahelp@yandex.ru</a></div></footer>
+</body>
+</html>
