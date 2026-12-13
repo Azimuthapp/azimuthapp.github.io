@@ -88,6 +88,18 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
 .nyk-flake{position:absolute;right:18px;bottom:12px;font-size:42px;color:#dfeaff22;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.nyk-garland span,.nyk-snow i{animation:none}}
 /*/NY-KIT*/
+/*TRUST*/
+.tstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
+.tstrip>div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #ffffff1a;border-radius:14px;background:#ffffff08}
+.tstrip svg{flex:none;width:22px;height:22px;stroke:#d7b46a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.tstrip p{margin:0}.tstrip b{display:block;color:#f1e6cf;font-size:14.5px;margin-bottom:3px}
+.tstrip span{color:#a9a395;font-size:13px;line-height:1.5}
+@media(max-width:760px){.tstrip{grid-template-columns:1fr}}
+.bt{font-style:normal;display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#d7b46a;color:#1b1407;font:700 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px}
+.pm{display:block;color:#9e978a;font-size:12px;font-weight:400;margin-top:2px}
+.cd small{display:block;font-weight:400;color:#d9b8ad;font-size:12px;margin-top:2px}
+.hrs{color:#a9a395;font-size:13.5px;margin:10px 0 0}
+/*/TRUST*/
 </style>
 <script src="/js/promo.js"></script>
 </head>
@@ -147,6 +159,7 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
     <li>В ответ придут реквизиты. После оплаты — чек из «Мой налог» и письмо со ссылкой активации.</li>
     <li>Откройте ссылку на телефоне — приложение разблокируется. Интернет не нужен. Новый телефон — новый код бесплатно.</li>
   </ol>
+  <div class="tstrip"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>Данные остаются у вас</b><span>Приложение работает без интернета, всё хранится только на вашем устройстве.</span></p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><p><b>Официально</b><span>Самозанятый, ИНН 616117679959. Чек «Мой налог» на каждую оплату.</span></p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Отвечаем с 9:00 до 22:00 МСК</b><span>Пишите на Azimuthseahelp@yandex.ru — ответим в это время.</span></p></div></div>
 </section>
 
 <section id="docs">

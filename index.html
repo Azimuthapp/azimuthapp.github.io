@@ -359,6 +359,18 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
 .nyk-flake{position:absolute;right:18px;bottom:12px;font-size:42px;color:#dfeaff22;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.nyk-garland span,.nyk-snow i{animation:none}}
 /*/NY-KIT*/
+/*TRUST*/
+.tstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
+.tstrip>div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #ffffff1a;border-radius:14px;background:#ffffff08}
+.tstrip svg{flex:none;width:22px;height:22px;stroke:#d7b46a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.tstrip p{margin:0}.tstrip b{display:block;color:#f1e6cf;font-size:14.5px;margin-bottom:3px}
+.tstrip span{color:#a9a395;font-size:13px;line-height:1.5}
+@media(max-width:760px){.tstrip{grid-template-columns:1fr}}
+.bt{font-style:normal;display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#d7b46a;color:#1b1407;font:700 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px}
+.pm{display:block;color:#9e978a;font-size:12px;font-weight:400;margin-top:2px}
+.cd small{display:block;font-weight:400;color:#d9b8ad;font-size:12px;margin-top:2px}
+.hrs{color:#a9a395;font-size:13.5px;margin:10px 0 0}
+/*/TRUST*/
 </style>
 <script src="/js/promo.js"></script>
 </head>
@@ -462,11 +474,11 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
     <div class="pr">
       <div class="box nyk-cap"><!--NYK--><span class="nyk-tag">❄ −20% до 1 января</span><!--/NYK-->
         <div class="hd"><img src="img/icon.svg" alt=""><div><b>AZIMUTH Navigator</b><small>Android · iPhone · Windows</small></div></div>
-        <div class="cd promo-only">⏳ До конца акции осталось <b class="promo-days">19 дней</b></div>
+        <div class="cd promo-only">⏳ До конца акции осталось <b class="promo-days">19 дней</b><small>затем обычные цены: 599 / 1 999 / 3 490 ₽</small></div>
         <ul>
           <li><span>1 месяц</span><span><del>599 ₽</del><span data-reg="599 ₽">540 ₽</span></span></li>
           <li><span>6 месяцев</span><span><del>1 999 ₽</del><span data-reg="1 999 ₽">1 700 ₽</span></span></li>
-          <li><span>12 месяцев</span><span><del>3 490 ₽</del><span data-reg="3 490 ₽">2 790 ₽</span></span></li>
+          <li><span>12 месяцев <em class="bt">выгоднее всего</em><small class="pm" data-reg="≈ 291 ₽ в месяц">≈ 233 ₽ в месяц</small></span><span><del>3 490 ₽</del><span data-reg="3 490 ₽">2 790 ₽</span></span></li>
         </ul>
         <p class="nt"><span class="promo-only">Новогодняя акция до 1 января 2027 г. </span>Один ключ — компьютер и телефон. Без ключа — бесплатная демоверсия.</p>
         <a class="b" href="navigator/">Подробнее о Navigator →</a>
@@ -484,15 +496,16 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
         <div class="hd"><img src="watch/img/icon.png" alt=""><div><b>AZIMUTH Watch</b><small>Windows</small></div></div>
         <ul>
           <li><span>6 месяцев</span><span>5 490 ₽</span></li>
-          <li><span>Бессрочно</span><span>9 990 ₽</span></li>
+          <li><span>Бессрочно <em class="bt">выгоднее</em><small class="pm">дешевле, чем дважды по 6 месяцев</small></span><span>9 990 ₽</span></li>
         </ul>
         <p class="nt">Первые 7 дней — полная версия бесплатно. <b style="color:#D7B46A">Один ключ — один компьютер.</b></p>
         <a class="b" href="watch/">Подробнее о Watch →</a>
       </div>
     </div>
-    <p class="free">Игра «Рейс 00:00» — бесплатно. Оплата только картами российских банков, на каждую оплату — чек из «Мой налог».</p>
+    <p class="free">Игра «Рейс 00:00» — бесплатно. Оплата только картами российских банков.</p>
+    <div class="tstrip"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p><b>Данные остаются у вас</b><span>Приложения работают без интернета, всё хранится только на вашем устройстве.</span></p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><p><b>Официально</b><span>Самозанятый, ИНН 616117679959. Чек «Мой налог» на каждую оплату.</span></p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>Отвечаем с 9:00 до 22:00 МСК</b><span>Пишите на Azimuthseahelp@yandex.ru — ответим в это время.</span></p></div></div>
     <div class="faq">
-      <details class="inst"><summary>Как получить ключ?</summary><p>Напишите на <a href="mailto:Azimuthseahelp@yandex.ru">Azimuthseahelp@yandex.ru</a>: какое приложение и срок нужны, и пришлите код устройства — он есть в самом приложении. В ответ придут реквизиты. После оплаты пришлём ключ и чек из «Мой налог» — вставьте ключ в приложение, и всё готово.</p></details>
+      <details class="inst"><summary>Как получить ключ?</summary><p>Напишите на <a href="mailto:Azimuthseahelp@yandex.ru">Azimuthseahelp@yandex.ru</a>: какое приложение и срок нужны, и пришлите код устройства — он есть в самом приложении. В ответ придут реквизиты. После оплаты пришлём ключ и чек из «Мой налог» — вставьте ключ в приложение, и всё готово. Отвечаем с 9:00 до 22:00 МСК.</p></details>
       <details class="inst"><summary>Поменял телефон или компьютер — ключ пропадёт?</summary><p>Нет. Напишите нам и пришлите код нового устройства — перенесём ключ бесплатно. Для Watch: ключ работает на одном компьютере, при замене компьютера один перенос бесплатный.</p></details>
       <details class="inst"><summary>Можно сначала попробовать бесплатно?</summary><p>Да. Navigator работает как демоверсия без ключа, в Inspect пробная версия со всеми функциями до 5 единиц оборудования, Watch первые 7 дней работает полностью. Ключ покупаете, только если приложение подошло.</p></details>
     </div>
@@ -508,6 +521,7 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
       <div class="box"><p>После оплаты — чек из «Мой налог» и ключ. Вставьте ключ в приложение — готово.</p><small>Данные пробного периода сохраняются. Ключ привязан к устройству; при замене — перенос.</small></div>
     </div>
     <a class="b g mailbtn" href="mailto:azimuthseahelp@yandex.ru?subject=%D0%9F%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20AZIMUTH&amp;body=%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%3A%20%0A%D0%A1%D1%80%D0%BE%D0%BA%3A%20%0A%D0%9A%D0%BE%D0%B4%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%3A%20%0A">✉ Написать: azimuthseahelp@yandex.ru</a>
+    <p class="hrs">Отвечаем на письма с 9:00 до 22:00 по московскому времени.</p>
   </section>
 
   <section id="install">
