@@ -21,7 +21,7 @@
 @font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
   --bg:#050505;--panel:#0d0d0f;--panel2:#121214;--line:rgba(227,192,127,.18);--line2:rgba(255,255,255,.08);
-  --gold:#e3c07f;--gold2:#c9a35a;--gold3:#8f6f33;--text:#f2ede4;--muted:#a59f94;--dim:#76716a;
+  --gold:#e3c07f;--gold2:#c9a35a;--gold3:#8f6f33;--text:#f2ede4;--muted:#c7c0b3;--dim:#9d978c;
   --grad:linear-gradient(100deg,#8f6f33 0%,#e3c07f 30%,#fff1cf 50%,#e3c07f 70%,#a37f3d 100%);
   --r:18px;--font:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
@@ -40,14 +40,14 @@ main,footer{position:relative;z-index:1}
 .hero{padding:64px 0 28px;text-align:center}
 .mark{width:84px;height:84px;margin:0 auto 22px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(227,192,127,.12)}
 .mark img{width:100%;height:100%;display:block}
-.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
+.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.32em;text-transform:uppercase}
 .kicker:before,.kicker:after{content:"";width:28px;height:1px;background:var(--gold2)}
 h1.word{margin:14px 0 6px;font:600 clamp(46px,11vw,92px)/1 "Cinzel",serif;letter-spacing:.14em;padding-left:.14em;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ru-name{margin-top:2px;color:var(--gold2);font:600 15px/1.2 var(--font);letter-spacing:.45em;padding-left:.45em;text-transform:uppercase}
 .lead{max-width:640px;margin:18px auto 0;color:#d9d3c8;font-size:18px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
-.badge{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.badge{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--muted)}
 /* ---------- загрузки ---------- */
 .dl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 14px}
 .card{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:var(--r);background:linear-gradient(180deg,var(--panel2),var(--panel));
@@ -55,27 +55,27 @@ h1.word{margin:14px 0 6px;font:600 clamp(46px,11vw,92px)/1 "Cinzel",serif;letter
 .card:hover{transform:translateY(-3px);border-color:rgba(227,192,127,.5);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(227,192,127,.15)}
 .card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(227,192,127,.08);border:1px solid var(--line);color:var(--gold);margin-bottom:8px}
 .card .t{font-size:19px;font-weight:700}
-.card .s{font-size:13.5px;color:var(--muted)}
-.card .btn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.card .s{font-size:15px;color:var(--muted)}
+.card .btn{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;font-size:14.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .card.primary .btn{background:var(--grad);background-size:200% 100%;color:#1a1306;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .card:not(.primary) .btn{border:1px solid rgba(227,192,127,.45);color:var(--gold)}
-.tip{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(227,192,127,.06);border:1px dashed rgba(227,192,127,.3);color:#d9d3c8;font-size:14.5px}
+.tip{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(227,192,127,.06);border:1px dashed rgba(227,192,127,.3);color:#d9d3c8;font-size:15.5px}
 .tip b{color:var(--gold)}
 /* ---------- секции ---------- */
 section{padding:56px 0 8px}
-h2{margin:0 0 6px;font:600 13px/1.4 var(--font);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h2{margin:0 0 6px;font:600 14.5px/1.4 var(--font);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 h3.big{margin:0 0 26px;font-size:clamp(26px,4.6vw,38px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
 .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--gold3) transparent}
 .shot{flex:0 0 auto;width:236px;scroll-snap-align:start;margin:0}
 .shot img{width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:26px;border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.6);display:block;background:#0a0f1c}
-.shot figcaption{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
+.shot figcaption{margin-top:10px;font-size:15px;color:var(--muted);text-align:center}
 .pcshot{margin:26px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.6)}
 .pcshot img{width:100%;display:block}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{padding:22px 18px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line2)}
 .stat .n{font:600 42px/1 "Cinzel",serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat .l{margin-top:8px;font-weight:600}
-.stat .d{margin-top:4px;color:var(--muted);font-size:14px}
+.stat .d{margin-top:4px;color:var(--muted);font-size:15px}
 .feat{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 28px;margin-top:26px;padding:0;list-style:none}
 .feat li{position:relative;padding-left:22px;color:#d9d3c8}
 .feat li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border:1px solid var(--gold);transform:rotate(45deg)}
@@ -84,14 +84,14 @@ h3.big{margin:0 0 26px;font-size:clamp(26px,4.6vw,38px);line-height:1.2;font-wei
 .box h4{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:10px}
 .box ol{margin:0;padding-left:20px;color:#d9d3c8}
 .box ol li{margin-bottom:8px}
-.box .note{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.box .note{margin-top:12px;font-size:15px;color:var(--muted)}
 .lic{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
 .mail{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 18px;border-radius:12px;border:1px solid rgba(227,192,127,.45);font-weight:600}
 .docs{display:flex;flex-wrap:wrap;gap:10px}
-.docs a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);color:var(--text);font-size:14.5px}
+.docs a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);color:var(--text);font-size:15.5px}
 .docs a:hover{border-color:var(--line);text-decoration:none}
-.disc{margin-top:18px;color:var(--dim);font-size:13px;max-width:760px}
-footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--line2);color:var(--dim);font-size:13px}
+.disc{margin-top:18px;color:var(--dim);font-size:14.5px;max-width:760px}
+footer{margin-top:56px;padding:26px 0 40px;border-top:1px solid var(--line2);color:var(--dim);font-size:14.5px}
 footer .fw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
 
@@ -99,14 +99,14 @@ footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
 .rv-list{display:flex;flex-direction:column;gap:12px}
 .rv-item{padding:18px 20px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line2)}
 .rv-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.rv-name{font-weight:700}.rv-date{color:var(--dim);font-size:13px}
+.rv-name{font-weight:700}.rv-date{color:var(--dim);font-size:14.5px}
 .rv-stars{color:var(--gold);letter-spacing:.12em;font-size:17px}
 .rv-stars i{color:#3a3a3e;font-style:normal}
 .rv-text{margin:8px 0 0;color:#d9d3c8}
 .rv-empty{padding:26px 22px;border-radius:var(--r);border:1px dashed var(--line);color:var(--muted)}
 .rv-sum{display:flex;align-items:center;gap:12px;margin:-10px 0 18px;color:var(--muted)}
 .rv-sum b{font:600 30px/1 "Cinzel",serif;color:var(--gold)}
-.rv-form label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.rv-form label{display:block;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
 .rv-form input,.rv-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0a0a0c;color:var(--text);font:16px var(--font);outline:none}
 .rv-form input:focus,.rv-form textarea:focus{border-color:rgba(227,192,127,.55)}
 .rv-form textarea{min-height:110px;resize:vertical}
@@ -114,11 +114,11 @@ footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
 .rv-pick button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:#0a0a0c;color:#4a4a50;font-size:22px;cursor:pointer;transition:color .15s,border-color .15s}
 .rv-pick button.on{color:var(--gold);border-color:rgba(227,192,127,.5)}
 .rv-send:disabled{opacity:.6;cursor:wait}
-.rv-send{margin-top:16px;width:100%;height:48px;border:0;border-radius:12px;background:var(--grad);color:#1a1306;font:700 13px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.rv-note{margin-top:10px;font-size:12.5px;color:var(--dim)}
-.rv-form label.rv-ok{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:400;color:var(--muted);margin:14px 0 0;cursor:pointer}
+.rv-send{margin-top:16px;width:100%;height:48px;border:0;border-radius:12px;background:var(--grad);color:#1a1306;font:700 14.5px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.rv-note{margin-top:10px;font-size:14px;color:var(--dim)}
+.rv-form label.rv-ok{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--muted);margin:14px 0 0;cursor:pointer}
 .rv-form label.rv-ok input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;padding:0;accent-color:var(--gold)}
-.rv-err{margin-top:8px;font-size:13.5px;color:#ff9a8a;min-height:1.2em}
+.rv-err{margin-top:8px;font-size:15px;color:#ff9a8a;min-height:1.2em}
 @media (max-width:1040px){.dl{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
 @media (max-width:820px){
   .rv-grid{grid-template-columns:1fr}
@@ -133,7 +133,7 @@ footer .fm{font:600 15px "Cinzel",serif;letter-spacing:.2em;color:var(--gold2)}
 }
 /* Seasonal price preview */
 .hero{position:relative;padding-top:22px;isolation:isolate}
-.ny-banner{position:relative;min-height:67px;display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 31px;padding:23px 18px 8px;overflow:hidden;border-radius:15px;border:1px solid #8e744f65;background:radial-gradient(ellipse at 50% -60%,#214348 0,transparent 78%),linear-gradient(110deg,#101616,#151812 59%,#17140f);font-size:13px;letter-spacing:.035em;color:#f0e7d1}
+.ny-banner{position:relative;min-height:67px;display:flex;align-items:center;justify-content:center;gap:15px;margin:0 auto 31px;padding:23px 18px 8px;overflow:hidden;border-radius:15px;border:1px solid #8e744f65;background:radial-gradient(ellipse at 50% -60%,#214348 0,transparent 78%),linear-gradient(110deg,#101616,#151812 59%,#17140f);font-size:14.5px;letter-spacing:.035em;color:#f0e7d1}
 .ny-banner b,.ny-star{color:#efd298}.ny-star{font-size:16px}
 .ny-snow{position:absolute;left:0;right:0;top:85px;height:390px;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 74%,transparent)}
 .ny-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#e3eef5;opacity:.28;animation:ny-fall var(--d) linear var(--delay) infinite}
@@ -147,16 +147,16 @@ body:has(#ny-prices[open]){overflow:hidden}
 @keyframes ny-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
 .ny-sheet{position:relative;padding:48px 32px 32px;min-height:100%;background:radial-gradient(ellipse at 82% -10%,#28444788,transparent 48%),linear-gradient(175deg,#101618,#11100e 81%)}
 .ny-close{position:absolute;right:23px;top:20px;border:1px solid #b3a4845d;border-radius:50%;background:#11191a;color:#f3e4c7;width:42px;height:42px;font:26px/1 var(--font);cursor:pointer}
-.ny-kicker{margin:0 0 9px;color:#eac682;font-size:11px;font-weight:700;letter-spacing:.19em}
+.ny-kicker{margin:0 0 9px;color:#eac682;font-size:12.5px;font-weight:700;letter-spacing:.19em}
 #ny-title{margin:0;color:#f8f4e9;font:700 31px/1.15 var(--font);letter-spacing:-.035em;text-transform:none}
-.ny-sub,.ny-foot{margin:12px 0 0;color:#c2bcb0;font-size:14px}
+.ny-sub,.ny-foot{margin:12px 0 0;color:#c2bcb0;font-size:15px}
 .ny-tariffs{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
 .ny-tariff{padding:14px 16px;border:1px solid #a68a5859;border-radius:13px;background:#171a19;box-shadow:inset 0 1px #fbe5b30b}
 .ny-term,.ny-values{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ny-term strong{font-size:16px}.ny-term span{color:#b6e9d9;background:#234236;border:1px solid #58847466;border-radius:999px;font-size:12px;font-weight:700;padding:2px 9px}
+.ny-term strong{font-size:16px}.ny-term span{color:#b6e9d9;background:#234236;border:1px solid #58847466;border-radius:999px;font-size:14px;font-weight:700;padding:2px 9px}
 .ny-values{justify-content:flex-start;margin-top:7px;gap:15px;flex-wrap:wrap}
-.ny-values del{color:#aaa297;font-size:14px}.ny-values strong{font-size:26px;color:#f2d393;font-variant-numeric:tabular-nums;line-height:1.15}
-.ny-foot{font-size:13px;margin-top:19px}
+.ny-values del{color:#aaa297;font-size:15px}.ny-values strong{font-size:26px;color:#f2d393;font-variant-numeric:tabular-nums;line-height:1.15}
+.ny-foot{font-size:14.5px;margin-top:19px}
 @media(max-width:560px){.hero{padding-top:12px}.ny-banner{margin-bottom:27px;min-height:58px;gap:8px;padding-inline:8px}.ny-banner b{white-space:nowrap}.ny-sheet{padding:58px 23px 24px}#ny-title{font-size:29px}}
 @media(prefers-reduced-motion:reduce){#ny-prices[open]{animation:none}.ny-snow{display:none}}
 
@@ -182,8 +182,8 @@ body:has(#ny-prices[open]){overflow:hidden}
 @keyframes ny-photo-glow{0%,100%{opacity:.08}50%{opacity:.32}}
 .ny-banner{margin:0 auto 25px;width:max-content;max-width:100%;min-height:0;padding:7px 17px;gap:9px;
   color:#f3ddbb;background:#151513a6;backdrop-filter:blur(7px);border:1px solid #c9a36472;
-  border-radius:100px;font-size:12px;letter-spacing:.045em}
-.ny-star{font-size:12px}
+  border-radius:100px;font-size:14px;letter-spacing:.045em}
+.ny-star{font-size:14px}
 .ny-snow{top:73px;height:570px;z-index:-1;mask-image:linear-gradient(transparent,#000 8%,#000 62%,transparent)}
 .ny-snow i{opacity:calc(var(--alpha)*.72)}
 .ny-snow i:nth-child(4n){filter:blur(1px)}
@@ -193,7 +193,7 @@ body:has(#ny-prices[open]){overflow:hidden}
 @media(max-width:1040px){.hero{padding-top:74px}}
 @media(max-width:660px){
  .hero{padding-top:65px}
- .ny-banner{margin-bottom:24px;font-size:11px}
+ .ny-banner{margin-bottom:24px;font-size:12.5px}
  .ny-photo{width:100vw;height:490px;aspect-ratio:auto}
  .ny-photo::before{background:linear-gradient(to bottom,transparent,#070b14 44%,#050505 82%),
    url("img/azimuth-winter.webp") center top/720px auto no-repeat;mask-image:none}
@@ -211,7 +211,7 @@ body:has(#ny-prices[open]){overflow:hidden}
 .insp img{width:76px;height:76px;border-radius:20px;display:block}
 .insp .t{font-size:20px;font-weight:700;margin:0 0 6px}
 .insp .d{margin:0;color:#d9d3c8;font-size:15px;line-height:1.55}
-.insp .go{display:flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:12px;border:1px solid rgba(227,192,127,.45);color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.insp .go{display:flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:12px;border:1px solid rgba(227,192,127,.45);color:var(--gold);font-size:14.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 @media (max-width:720px){.insp{grid-template-columns:52px 1fr;gap:14px 16px;align-items:start}.insp img{width:52px;height:52px;border-radius:14px}.insp .d{grid-column:1/-1}.insp>div{display:contents}.insp .t{align-self:center;font-size:17px;margin:0}.insp .go{grid-column:1/-1}}
 
 /* ---------- витрина приложений ---------- */
@@ -229,19 +229,19 @@ body:has(#ny-prices[open]){overflow:hidden}
 .cover.ins{background:radial-gradient(ellipse at 70% 0,#1f4a4a,#0c1515 70%)}
 .cover.ins .ph{position:absolute;left:50%;top:20px;width:42%;transform:translateX(-50%) rotate(-4deg);border-radius:14px;border:3px solid #1b1b1d;box-shadow:0 14px 34px #000c}
 .cover.game img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.sale,.new{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:99px;font:700 11px var(--font);letter-spacing:.04em;color:#1a1408;background:var(--grad)}
+.sale,.new{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:99px;font:700 12.5px var(--font);letter-spacing:.04em;color:#1a1408;background:var(--grad)}
 .new{background:#e3c07f}
 .sale{background:linear-gradient(100deg,#c33a32,#ec6a4c);color:#fff}
 .app-body{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px;flex:1}
 .app-id{display:flex;gap:12px;align-items:center}
 .app-id img{width:46px;height:46px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
 .app-id b{display:block;font-size:18px;line-height:1.2;color:#fff3da}
-.app-id small{color:var(--muted);font-size:13px}
-.app-body p{margin:0;color:#cfc8bb;font-size:14px;line-height:1.5;flex:1}
+.app-id small{color:var(--muted);font-size:14.5px}
+.app-body p{margin:0;color:#cfc8bb;font-size:15px;line-height:1.5;flex:1}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{padding:3px 9px;border:1px solid var(--line2);border-radius:99px;font-size:12px;color:var(--muted)}
+.chips span{padding:3px 9px;border:1px solid var(--line2);border-radius:99px;font-size:14px;color:var(--muted)}
 .acts{display:flex;gap:8px}
-.b{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 10px;border-radius:11px;font:700 14px var(--font);white-space:nowrap;cursor:pointer;
+.b{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 10px;border-radius:11px;font:700 15px var(--font);white-space:nowrap;cursor:pointer;
   color:#f8dfa7;border:1px solid #e3c07f70;background:linear-gradient(115deg,#302819,#18160e)}
 .b:hover{text-decoration:none;background:#41341e}
 .acts .b{flex:1}
@@ -257,46 +257,46 @@ body:has(#ny-prices[open]){overflow:hidden}
   .apps-title{font-size:26px}
   .cover{height:150px}
   .app-body{gap:10px;padding:14px 16px 16px}
-  .app-body p{font-size:13.5px}
+  .app-body p{font-size:15px}
   .chips span:nth-child(n+4){display:none}
-  .b{min-height:40px;font-size:13.5px}
+  .b{min-height:40px;font-size:15px}
 }
 .cover.ins .ph{height:auto;max-width:none}
 #navigator{padding-top:40px}
-.cover.watch img{width:100%;height:100%;object-fit:cover;object-position:left top}.app .onepc{margin:8px 0 0;padding:7px 10px;border:1px solid rgba(215,180,106,.55);border-radius:10px;color:#D7B46A;font-size:13px;font-weight:600}
+.cover.watch img{width:100%;height:100%;object-fit:cover;object-position:left top}.app .onepc{margin:8px 0 0;padding:7px 10px;border:1px solid rgba(215,180,106,.55);border-radius:10px;color:#D7B46A;font-size:14.5px;font-weight:600}
 
 /* ---------- цены и витрина (2026-12) ---------- */
 .price{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#e3c07f0f;border:1px solid #e3c07f33}
-.price b{font:700 17px/1.25 var(--font);color:#fff3da}.price b del{color:var(--dim);font-weight:400;font-size:14px;margin-right:6px}
-.price small{font-size:12.5px;color:var(--muted);line-height:1.35}
-.price .club{color:#1a1408;background:var(--grad);border-radius:8px;padding:3px 8px;font-weight:700;font-size:12px;margin-top:6px;width:max-content;max-width:100%;white-space:normal}
-.onepc{margin:0;padding:6px 10px;border:1px solid rgba(227,192,127,.55);border-radius:10px;color:#D7B46A;font-size:12.5px;font-weight:600;flex:0 0 auto!important}
+.price b{font:700 17px/1.25 var(--font);color:#fff3da}.price b del{color:var(--dim);font-weight:400;font-size:15px;margin-right:6px}
+.price small{font-size:14px;color:var(--muted);line-height:1.35}
+.price .club{color:#1a1408;background:var(--grad);border-radius:8px;padding:3px 8px;font-weight:700;font-size:14px;margin-top:6px;width:max-content;max-width:100%;white-space:normal}
+.onepc{margin:0;padding:6px 10px;border:1px solid rgba(227,192,127,.55);border-radius:10px;color:#D7B46A;font-size:14px;font-weight:600;flex:0 0 auto!important}
 @media(min-width:1201px){.apps{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;width:min(1300px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}.app{flex:none}}
 @media(min-width:901px) and (max-width:1200px){.apps{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}.app{flex:none}}
 .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pr .box{display:flex;flex-direction:column;gap:10px}
 .pr .hd{display:flex;align-items:center;gap:12px}.pr .hd img{width:40px;height:40px;border-radius:11px}
-.pr .hd b{font-size:17px;color:#fff3da;line-height:1.2}.pr .hd small{display:block;color:var(--muted);font-size:12.5px}
+.pr .hd b{font-size:17px;color:#fff3da;line-height:1.2}.pr .hd small{display:block;color:var(--muted);font-size:14px}
 .pr ul{list-style:none;margin:4px 0 0;padding:0}
 .pr li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15px}
 .pr li span:last-child{font-weight:700;color:#fff3da;white-space:nowrap}.pr li del{color:var(--dim);font-weight:400;margin-right:6px}
 .pr li.club{border:1px solid #e3c07f66;border-radius:10px;padding:9px 10px;margin-top:8px;background:#e3c07f12}
 .pr li.club span:first-child{color:var(--gold)}
-.pr .nt{font-size:13px;color:var(--muted);flex:1}
+.pr .nt{font-size:14.5px;color:var(--muted);flex:1}
 .pr .b{margin-top:4px}
-.free{margin-top:14px;color:var(--muted);font-size:14px}
+.free{margin-top:14px;color:var(--muted);font-size:15px}
 .buy3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
 .buy3 .box{position:relative;padding-top:58px}
 .buy3 .box:before{counter-increment:s;content:counter(s);position:absolute;left:22px;top:16px;font:600 30px/1 "Cinzel",serif;color:var(--gold)}
-.buy3 p{margin:0;color:#d9d3c8;font-size:14.5px}.buy3 small{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+.buy3 p{margin:0;color:#d9d3c8;font-size:15.5px}.buy3 small{display:block;margin-top:8px;color:var(--muted);font-size:14.5px}
 .mailbtn{display:inline-flex;margin-top:18px;max-width:420px}
 details.inst{border:1px solid var(--line2);border-radius:14px;background:var(--panel);margin-bottom:10px}
 details.inst summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;display:flex;justify-content:space-between}
 details.inst summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}details.inst[open] summary::after{content:"−"}
-details.inst ol{margin:0;padding:0 24px 18px 40px;color:#d9d3c8;font-size:14.5px}details.inst li{margin-bottom:6px}
+details.inst ol{margin:0;padding:0 24px 18px 40px;color:#d9d3c8;font-size:15.5px}details.inst li{margin-bottom:6px}
 .docg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.docg .box h4{margin:0 0 10px;color:#fff3da}.docg a{display:block;padding:5px 0;font-size:14.5px}
-.back{display:inline-flex;gap:8px;align-items:center;margin:0 0 22px;color:var(--gold);font-size:14px}
+.docg .box h4{margin:0 0 10px;color:#fff3da}.docg a{display:block;padding:5px 0;font-size:15.5px}
+.back{display:inline-flex;gap:8px;align-items:center;margin:0 0 22px;color:var(--gold);font-size:15px}
 @media(max-width:900px){.pr,.buy3,.docg{grid-template-columns:1fr}}
 
 
@@ -334,10 +334,10 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
 .nyk-cap:before{content:"";position:absolute;left:8px;right:8px;top:-10px;height:20px;z-index:2;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 V11 Q8 3 20 8 Q32 1 47 7 Q60 2 74 9 Q88 3 104 7 Q118 0 134 8 Q148 3 162 7 Q178 1 200 10 V20Z' fill='%23f4f8ff'/%3E%3Cpath d='M0 20 V15 Q50 10 100 15 T200 14 V20Z' fill='%23dbe7f7'/%3E%3C/svg%3E") 0 0/200px 20px repeat-x;
   filter:drop-shadow(0 3px 3px #0007);border-radius:10px 10px 0 0}
-.nyk-tag{position:absolute;top:-14px;right:16px;z-index:3;padding:5px 11px;border-radius:99px;font:700 11px/1.2 Inter,sans-serif;letter-spacing:.05em;
+.nyk-tag{position:absolute;top:-14px;right:16px;z-index:3;padding:5px 11px;border-radius:99px;font:700 12.5px/1.2 Inter,sans-serif;letter-spacing:.05em;
   color:#fff;background:linear-gradient(100deg,#b8322b,#ec6a4c);box-shadow:0 0 18px #ec6a4c66;white-space:nowrap}
 .nyk-banner{position:relative;z-index:7;display:flex;justify-content:center;margin:6px auto 0;width:max-content;max-width:calc(100% - 32px);
-  padding:7px 18px;border-radius:99px;border:1px solid #c9a36480;background:#15151399;color:#f3ddbb;font:600 12px/1.4 Inter,sans-serif;letter-spacing:.05em;text-align:center}
+  padding:7px 18px;border-radius:99px;border:1px solid #c9a36480;background:#15151399;color:#f3ddbb;font:600 14px/1.4 Inter,sans-serif;letter-spacing:.05em;text-align:center}
 .nyk-banner b{color:#ffd88a}
 .nyk-flake{position:absolute;right:18px;bottom:12px;font-size:42px;color:#dfeaff22;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.nyk-garland span,.nyk-snow i{animation:none}}
@@ -346,18 +346,65 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
 .tstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
 .tstrip>div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #ffffff1a;border-radius:14px;background:#ffffff08}
 .tstrip svg{flex:none;width:22px;height:22px;stroke:#d7b46a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
-.tstrip p{margin:0}.tstrip b{display:block;color:#f1e6cf;font-size:14.5px;margin-bottom:3px}
-.tstrip span{color:#a9a395;font-size:13px;line-height:1.5}
+.tstrip p{margin:0}.tstrip b{display:block;color:#f1e6cf;font-size:15.5px;margin-bottom:3px}
+.tstrip span{color:#a9a395;font-size:14.5px;line-height:1.5}
 @media(max-width:760px){.tstrip{grid-template-columns:1fr}}
 .bt{font-style:normal;display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#d7b46a;color:#1b1407;font:700 10px/1.5 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px}
-.pm{display:block;color:#9e978a;font-size:12px;font-weight:400;margin-top:2px}
-.cd small{display:block;font-weight:400;color:#d9b8ad;font-size:12px;margin-top:2px}
-.hrs{color:#a9a395;font-size:13.5px;margin:10px 0 0}
+.pm{display:block;color:#9e978a;font-size:14px;font-weight:400;margin-top:2px}
+.cd small{display:block;font-weight:400;color:#d9b8ad;font-size:14px;margin-top:2px}
+.hrs{color:#a9a395;font-size:15px;margin:10px 0 0}
 /*/TRUST*/
+/*UX-BIG*/
+/*UX*/
+.topbar{position:sticky;top:0;z-index:60;background:#07090cd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e3c07f2e}
+.tb-in{max-width:1240px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:26px}
+.tb-logo{display:flex;align-items:center;gap:10px;font:700 16px Inter,sans-serif;letter-spacing:.22em;color:#e3c07f;white-space:nowrap}
+.tb-logo img{width:32px;height:32px;border-radius:8px}
+.tb-links{display:flex;gap:22px}
+.tb-links a{color:#efe8dc;font-size:15.5px;font-weight:600;white-space:nowrap}
+.tb-links a:hover{color:#e3c07f}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.tb-hrs{display:flex;align-items:center;gap:8px;color:#d9d2c5;font-size:14.5px;white-space:nowrap}
+.tb-hrs i{width:9px;height:9px;border-radius:50%;background:#8d877c}
+.tb-hrs.on i{background:#5fe08f;box-shadow:0 0 10px #5fe08f}
+.tb-mail{padding:9px 16px;border-radius:99px;background:linear-gradient(100deg,#a37f3d,#e3c07f 45%,#fff1cf);color:#1a1408;font-weight:700;font-size:15px;white-space:nowrap}
+section[id],#faq,#apps{scroll-margin-top:80px}
+.sash{top:62px!important}
+@media(max-width:1100px){.tb-links{gap:16px}.tb-hrs{display:none}}
+@media(max-width:820px){
+ .tb-in{height:auto;flex-wrap:wrap;gap:8px 12px;padding:10px 14px}
+ .tb-logo{font-size:14px}.tb-logo img{width:28px;height:28px}
+ .tb-right{gap:10px}.tb-hrs{display:flex;font-size:13px}.tb-mail{padding:7px 12px;font-size:13.5px}
+ .tb-links{order:3;width:100%;overflow-x:auto;gap:18px;padding:2px 0 4px;scrollbar-width:none}
+ .tb-links::-webkit-scrollbar{display:none}
+ .sash{top:auto!important}
+}
+@media(max-width:420px){.tb-mail{display:none}}
+.b.big{min-height:54px;font-size:17px;font-weight:700;width:100%;margin-top:6px}
+details.dl{width:100%}
+details.dl summary{list-style:none;cursor:pointer}
+details.dl summary::-webkit-details-marker{display:none}
+details.dl[open] summary{filter:brightness(.9)}
+.dlm{display:grid;gap:8px;margin-top:8px}
+.dlm a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;border:1px solid #e3c07f40;border-radius:12px;background:#ffffff08;color:#f2ede4;font-weight:600;font-size:16px}
+.dlm a small{color:#c7c0b3;font-weight:400;font-size:13.5px}
+.dlm a.me{border-color:#e3c07f;background:#e3c07f1a}
+.dl-alt{display:block;text-align:center;margin-top:8px;font-size:14.5px;color:#e3c07f}
+.buy{display:inline-flex;align-items:center;justify-content:center;padding:7px 14px;border-radius:99px;border:1px solid #e3c07f8c;color:#f3d48e;font-weight:700;font-size:14px;white-space:nowrap;background:#e3c07f12}
+.buy:hover{background:#e3c07f;color:#1a1408}
+.pr li{display:grid!important;grid-template-columns:1fr auto auto;gap:12px;align-items:center}
+/*/UX*/
 </style>
 <script src="/js/promo.js"></script>
 </head>
 <body>
+<nav class="topbar" aria-label="Меню"><div class="tb-in">
+<a class="tb-logo" href="/"><img src="/img/icon.svg" alt="">AZIMUTH</a>
+<div class="tb-links"><a href="/#apps">Приложения</a><a href="/#prices">Цены</a><a href="/#buy">Как купить</a><a href="/#install">Установка</a><a href="/#faq">Вопросы</a></div>
+<div class="tb-right"><span class="tb-hrs"><i></i>Отвечаем 9:00–22:00 МСК</span><a class="tb-mail" href="mailto:Azimuthseahelp@yandex.ru">Написать нам</a></div>
+</div></nav>
+<script>(function(){var h=(new Date().getUTCHours()+3)%24,e=document.querySelector('.tb-hrs');if(e&&h>=9&&h<22)e.classList.add('on')})()</script>
+
 <svg class="bgrose" viewBox="-100 -100 200 200" aria-hidden="true">
   <g fill="none" stroke="#e3c07f" stroke-width=".35">
     <circle r="96"/><circle r="88"/><circle r="60"/>
@@ -614,11 +661,11 @@ html.promo-off .nyk-garland,html.promo-off .nyk-snow,html.promo-off .nyk-tag,htm
     <p class="ny-sub promo-only">Акция действует до <strong><time datetime="2027-01-01">1 января 2027 года</time></strong> — осталось <strong class="promo-days">19 дней</strong>.</p>
     <ul class="ny-tariffs" style="position:relative;z-index:2"><li class="ny-tariff"><div class="ny-term"><strong>1 месяц</strong><span class="promo-only">−10%</span></div>
       <div class="ny-values"><del aria-label="Обычная цена 599 ₽">599 ₽</del>
-      <strong data-reg="599 ₽">540 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>6 месяцев</strong><span class="promo-only">−15%</span></div>
+      <strong data-reg="599 ₽">540 ₽</strong></div><div style="margin-top:10px"><a class="buy" href="mailto:Azimuthseahelp@yandex.ru?subject=%D0%9F%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20AZIMUTH%20Navigator%20%E2%80%94%201%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%3A%20AZIMUTH%20Navigator%20%E2%80%94%201%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86.%0A%D0%9A%D0%BE%D0%B4%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%28%D0%B8%D0%B7%20%D0%BE%D0%BA%D0%BD%D0%B0%20%D0%B2%D0%B2%D0%BE%D0%B4%D0%B0%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%29%3A%20%0A">Купить</a></div></li><li class="ny-tariff"><div class="ny-term"><strong>6 месяцев</strong><span class="promo-only">−15%</span></div>
       <div class="ny-values"><del aria-label="Обычная цена 1 999 ₽">1 999 ₽</del>
-      <strong data-reg="1 999 ₽">1 700 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>12 месяцев <em class="bt">выгоднее всего</em></strong><span class="promo-only">−20%</span></div>
+      <strong data-reg="1 999 ₽">1 700 ₽</strong></div><div style="margin-top:10px"><a class="buy" href="mailto:Azimuthseahelp@yandex.ru?subject=%D0%9F%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20AZIMUTH%20Navigator%20%E2%80%94%206%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%3A%20AZIMUTH%20Navigator%20%E2%80%94%206%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2.%0A%D0%9A%D0%BE%D0%B4%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%28%D0%B8%D0%B7%20%D0%BE%D0%BA%D0%BD%D0%B0%20%D0%B2%D0%B2%D0%BE%D0%B4%D0%B0%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%29%3A%20%0A">Купить</a></div></li><li class="ny-tariff"><div class="ny-term"><strong>12 месяцев <em class="bt">выгоднее всего</em></strong><span class="promo-only">−20%</span></div>
       <div class="ny-values"><del aria-label="Обычная цена 3 490 ₽">3 490 ₽</del>
-      <strong data-reg="3 490 ₽">2 790 ₽</strong><small class="pm" data-reg="≈ 291 ₽ в месяц">≈ 233 ₽ в месяц</small></div></li></ul>
+      <strong data-reg="3 490 ₽">2 790 ₽</strong><small class="pm" data-reg="≈ 291 ₽ в месяц">≈ 233 ₽ в месяц</small></div><div style="margin-top:10px"><a class="buy" href="mailto:Azimuthseahelp@yandex.ru?subject=%D0%9F%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20AZIMUTH%20Navigator%20%E2%80%94%2012%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%0A%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%3A%20AZIMUTH%20Navigator%20%E2%80%94%2012%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86%D0%B5%D0%B2.%0A%D0%9A%D0%BE%D0%B4%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%28%D0%B8%D0%B7%20%D0%BE%D0%BA%D0%BD%D0%B0%20%D0%B2%D0%B2%D0%BE%D0%B4%D0%B0%20%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%29%3A%20%0A">Купить</a></div></li></ul>
     <p class="ny-foot">Один ключ на компьютер и телефон.<span class="promo-only"> Акционные цены округлены. После 1 января — 599 / 1 999 / 3 490 ₽.</span><br>Отвечаем на письма с 9:00 до 22:00 МСК.</p>
   </div>
 </dialog>
