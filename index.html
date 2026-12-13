@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AZIMUTH (Азимут) — штурманский помощник</title>
-<meta name="description" content="Судовые расчёты с пошаговым решением, морская теория и тренажёр МППСС. Работает без интернета. Android, iPhone и Windows.">
+<title>AZIMUTH — приложения для моряков: Navigator, Inspect, Watch</title>
+<meta name="description" content="Приложения AZIMUTH для моряков: Navigator — судовые расчёты и тренажёр МППСС, Inspect — проверки судового оборудования, Watch — табели часов работы и отдыха по MLC 2006 и ПДНВ. Без интернета.">
 <meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AZIMUTH — штурманский помощник">
-<meta property="og:description" content="Судовые расчёты с пошаговым решением, морская теория и тренажёр МППСС. Android, iPhone и Windows, без интернета.">
+<meta property="og:title" content="AZIMUTH — приложения для моряков">
+<meta property="og:description" content="Navigator, Inspect и Watch: расчёты, проверки оборудования и табели отдыха. Работают без интернета.">
 <meta property="og:image" content="https://azimuthapp.github.io/img/og.jpg">
 <meta property="og:url" content="https://azimuthapp.github.io/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -173,7 +173,7 @@ body:has(#ny-prices[open]){overflow:hidden}
 .ny-photo{position:absolute;z-index:-3;pointer-events:none;top:0;left:50%;width:min(1460px,100vw);aspect-ratio:2/1;transform:translateX(-50%);overflow:hidden}
 .ny-photo::before{content:"";position:absolute;inset:0;background:
   linear-gradient(to bottom,transparent 0 58%,#0505056a 80%,#050505 100%),
-  url("img/azimuth-winter.png") center top/100% auto no-repeat;
+  url("img/azimuth-winter.webp") center top/100% auto no-repeat;
   mask-image:linear-gradient(90deg,#0000,#000 7% 93%,#0000)}
 .ny-photo i{position:absolute;left:var(--x);top:var(--y);width:68px;height:68px;transform:translate(-50%,-50%);
   background:radial-gradient(circle,var(--light),transparent 69%);opacity:.12;mix-blend-mode:screen;
@@ -195,9 +195,9 @@ body:has(#ny-prices[open]){overflow:hidden}
  .ny-banner{margin-bottom:24px;font-size:11px}
  .ny-photo{width:100vw;height:490px;aspect-ratio:auto}
  .ny-photo::before{background:linear-gradient(to bottom,transparent,#070b14 44%,#050505 82%),
-   url("img/azimuth-winter.png") center top/720px auto no-repeat;mask-image:none}
+   url("img/azimuth-winter.webp") center top/720px auto no-repeat;mask-image:none}
  .ny-photo::after{content:"";position:absolute;top:105px;right:0;width:145px;height:245px;
-   background:url("img/azimuth-winter.png") right -59px/600px auto no-repeat;
+   background:url("img/azimuth-winter.webp") right -59px/600px auto no-repeat;
    mask-image:radial-gradient(ellipse 105% 69% at 96% 41%,#000 30%,#0009 55%,transparent 90%);opacity:.86}
  .ny-photo i{display:none}
  .ny-snow{top:62px;height:573px}
@@ -263,6 +263,40 @@ body:has(#ny-prices[open]){overflow:hidden}
 .cover.ins .ph{height:auto;max-width:none}
 #navigator{padding-top:40px}
 .cover.watch img{width:100%;height:100%;object-fit:cover;object-position:left top}.app .onepc{margin:8px 0 0;padding:7px 10px;border:1px solid rgba(215,180,106,.55);border-radius:10px;color:#D7B46A;font-size:13px;font-weight:600}
+
+/* ---------- цены и витрина (2026-12) ---------- */
+.price{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#e3c07f0f;border:1px solid #e3c07f33}
+.price b{font:700 17px/1.25 var(--font);color:#fff3da}.price b del{color:var(--dim);font-weight:400;font-size:14px;margin-right:6px}
+.price small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.price .club{color:#1a1408;background:var(--grad);border-radius:8px;padding:3px 8px;font-weight:700;font-size:12px;margin-top:6px;width:max-content;max-width:100%;white-space:normal}
+.onepc{margin:0;padding:6px 10px;border:1px solid rgba(227,192,127,.55);border-radius:10px;color:#D7B46A;font-size:12.5px;font-weight:600;flex:0 0 auto!important}
+@media(min-width:1201px){.apps{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;width:min(1300px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}.app{flex:none}}
+@media(min-width:901px) and (max-width:1200px){.apps{display:grid;grid-template-columns:repeat(2,1fr);overflow:visible}.app{flex:none}}
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pr .box{display:flex;flex-direction:column;gap:10px}
+.pr .hd{display:flex;align-items:center;gap:12px}.pr .hd img{width:40px;height:40px;border-radius:11px}
+.pr .hd b{font-size:17px;color:#fff3da;line-height:1.2}.pr .hd small{display:block;color:var(--muted);font-size:12.5px}
+.pr ul{list-style:none;margin:4px 0 0;padding:0}
+.pr li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.pr li span:last-child{font-weight:700;color:#fff3da;white-space:nowrap}.pr li del{color:var(--dim);font-weight:400;margin-right:6px}
+.pr li.club{border:1px solid #e3c07f66;border-radius:10px;padding:9px 10px;margin-top:8px;background:#e3c07f12}
+.pr li.club span:first-child{color:var(--gold)}
+.pr .nt{font-size:13px;color:var(--muted);flex:1}
+.pr .b{margin-top:4px}
+.free{margin-top:14px;color:var(--muted);font-size:14px}
+.buy3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.buy3 .box{position:relative;padding-top:58px}
+.buy3 .box:before{counter-increment:s;content:counter(s);position:absolute;left:22px;top:16px;font:600 30px/1 "Cinzel",serif;color:var(--gold)}
+.buy3 p{margin:0;color:#d9d3c8;font-size:14.5px}.buy3 small{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+.mailbtn{display:inline-flex;margin-top:18px;max-width:420px}
+details.inst{border:1px solid var(--line2);border-radius:14px;background:var(--panel);margin-bottom:10px}
+details.inst summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;display:flex;justify-content:space-between}
+details.inst summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}details.inst[open] summary::after{content:"−"}
+details.inst ol{margin:0;padding:0 24px 18px 40px;color:#d9d3c8;font-size:14.5px}details.inst li{margin-bottom:6px}
+.docg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.docg .box h4{margin:0 0 10px;color:#fff3da}.docg a{display:block;padding:5px 0;font-size:14.5px}
+.back{display:inline-flex;gap:8px;align-items:center;margin:0 0 22px;color:var(--gold);font-size:14px}
+@media(max-width:900px){.pr,.buy3,.docg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -290,28 +324,31 @@ body:has(#ny-prices[open]){overflow:hidden}
     <div class="apps-head">
       <div class="kicker">Azimuth · для моряков</div>
       <h1 class="apps-title">Выберите приложение</h1>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:15px">Navigator · Inspect · Watch — программы для штурманов и судовых офицеров. Работают без интернета.</p>
     </div>
 
     <div class="apps" id="apps" aria-label="Приложения Azimuth">
       <article class="app">
-        <div class="cover nav"><img class="pc" src="img/pc.webp" width="1400" height="840" decoding="async" alt=""><img class="ph" src="img/home.webp" width="640" height="1385" decoding="async" alt=""><span class="sale">−20% до 1 января</span></div>
+        <div class="cover nav"><img class="pc" src="img/pc.webp" width="1400" height="840" decoding="async" alt="AZIMUTH Navigator на компьютере"><img class="ph" src="img/home.webp" width="640" height="1385" decoding="async" alt="AZIMUTH Navigator на телефоне"><span class="sale">−20% до 1 января</span></div>
         <div class="app-body">
           <div class="app-id"><img src="img/icon.svg" alt=""><div><b>AZIMUTH Navigator</b><small>Штурманский помощник</small></div></div>
           <p>Судовые расчёты с пошаговым решением, теория «как в учебнике» и тренажёр МППСС.</p>
           <div class="chips"><span>Android</span><span>iPhone</span><span>Windows</span><span>v 1.7.3</span></div>
+          <div class="price"><b><del>от 599 ₽</del>от 540 ₽</b><small>1, 6 или 12 месяцев · ключ на компьютер и телефон</small></div>
           <div class="acts">
             <a class="b g" href="files/AZIMUTH-1.7.3.apk" download>Android</a><a class="b g" href="app/">iPhone</a><a class="b g" href="files/AZIMUTH-1.7.3-Windows.zip" download>Windows</a>
           </div>
-          <button id="ny-open" class="b wide ny" type="button" data-prices aria-haspopup="dialog" aria-controls="ny-prices">✦ Узнать стоимость</button>
+          <a class="b wide ny" href="navigator/">✦ Подробнее и цены →</a>
         </div>
       </article>
 
       <article class="app">
-        <div class="cover ins"><img class="ph" src="inspect/img/screen-home.png" width="780" height="1688" decoding="async" alt=""><span class="new">Новое</span></div>
+        <div class="cover ins"><img class="ph" src="inspect/img/screen-home.png" width="780" height="1688" decoding="async" alt="Экран AZIMUTH Inspect"><span class="new">Новое</span></div>
         <div class="app-body">
           <div class="app-id"><img src="inspect/app/icon-192.png" alt=""><div><b>AZIMUTH Inspect</b><small>Проверки судового оборудования</small></div></div>
           <p>Радио, спасательные и противопожарные средства: сроки, чек-листы, QR-метки, отчёт для PSC.</p>
-          <div class="chips"><span>Android</span><span>iPhone</span><span>Пробная версия</span></div>
+          <div class="chips"><span>Android</span><span>iPhone</span><span>Пробная версия бесплатно</span></div>
+          <div class="price"><b>2 990 ₽ · навсегда</b><small>разовая покупка, без подписки</small><span class="club">1 990 ₽ — владельцам Navigator от 6 месяцев</span></div>
           <div class="acts">
             <a class="b g" href="inspect/files/AZIMUTH-Inspect-0.4.2.apk" download>Android</a><a class="b g" href="inspect/app/">iPhone</a>
           </div>
@@ -320,24 +357,12 @@ body:has(#ny-prices[open]){overflow:hidden}
       </article>
 
       <article class="app">
-        <div class="cover game"><img src="games/reis-00-00/play/assets/launch.webp" width="1440" height="810" decoding="async" alt=""><span class="new">Бесплатно</span></div>
-        <div class="app-body">
-          <div class="app-id"><img src="games/reis-00-00/play/touch-icon.png" alt=""><div><b>Рейс 00:00</b><small>Azimuth Games · Огни фьорда</small></div></div>
-          <p>Проведи корабль Санты через сто портов, зажги маяки и отбейся от ледяной эскадры.</p>
-          <div class="chips"><span>В браузере</span><span>Android</span><span>v 1.1.0</span></div>
-          <div class="acts">
-            <a class="b g" href="games/reis-00-00/play/">▶ Играть</a><a class="b g" href="files/Azimuth-Games-Reis-00-00-1.1.0.apk" download>Android</a>
-          </div>
-          <a class="b wide" href="games/reis-00-00/">Об игре →</a>
-        </div>
-      </article>
-
-      <article class="app">
-        <div class="cover watch"><img src="watch/img/overview.webp" width="1366" height="740" decoding="async" alt=""><span class="new">Бета · 7 дней бесплатно</span></div>
+        <div class="cover watch"><img src="watch/img/overview.webp" width="1366" height="740" decoding="async" alt="Обзор месяца в AZIMUTH Watch"><span class="new">Бета · 7 дней бесплатно</span></div>
         <div class="app-body">
           <div class="app-id"><img src="watch/img/icon.png" alt=""><div><b>AZIMUTH Watch</b><small>Часы работы и отдыха</small></div></div>
           <p>Табели учёта часов работы и отдыха заполняются сами, отдых проверяется по MLC 2006 и ПДНВ.</p>
           <div class="chips"><span>Windows</span><span>1 компьютер</span><span>Без интернета</span></div>
+          <div class="price"><b>5 490 ₽ · 6 мес.</b><small>бессрочно — 9 990 ₽ · 7 дней бесплатно</small></div>
           <p class="onepc">Важно: один ключ — одно устройство (ПК)</p>
           <div class="acts">
             <a class="b g" href="watch/files/Azimuth_Watch_Setup.exe">Скачать для Windows</a>
@@ -345,185 +370,102 @@ body:has(#ny-prices[open]){overflow:hidden}
           <a class="b wide" href="watch/">Подробнее и цены →</a>
         </div>
       </article>
+
+      <article class="app">
+        <div class="cover game"><img src="games/reis-00-00/play/assets/launch.webp" width="1440" height="810" decoding="async" alt="Игра Рейс 00:00"><span class="new">Бесплатно</span></div>
+        <div class="app-body">
+          <div class="app-id"><img src="games/reis-00-00/play/touch-icon.png" alt=""><div><b>Рейс 00:00</b><small>Azimuth Games · Огни фьорда</small></div></div>
+          <p>Проведи корабль Санты через сто портов, зажги маяки и отбейся от ледяной эскадры.</p>
+          <div class="chips"><span>В браузере</span><span>Android</span><span>v 1.1.0</span></div>
+          <div class="price"><b>Бесплатно</b><small>в браузере и на Android</small></div>
+          <div class="acts">
+            <a class="b g" href="games/reis-00-00/play/">▶ Играть</a><a class="b g" href="files/Azimuth-Games-Reis-00-00-1.1.0.apk" download>Android</a>
+          </div>
+          <a class="b wide" href="games/reis-00-00/">Об игре →</a>
+        </div>
+      </article>
+
+
+
     </div>
     <div class="dots" aria-hidden="true"></div>
   </header>
 
-  <section id="navigator" class="hero">
-    <div class="mark"><img src="img/icon.svg" alt=""></div>
-    <div class="kicker">Штурманский помощник</div>
-    <h1 class="word">AZIMUTH</h1>
-    <div class="ru-name">Азимут</div>
-    <p class="lead">Судовые расчёты с пошаговым решением, морская теория «как в учебнике» и тренажёр МППСС. Работает без интернета — на мостике, в рейсе, в море.</p>
-    <div class="badges"><span class="badge">Android 7+</span><span class="badge">iPhone и iPad</span><span class="badge">Windows 10 / 11</span><span class="badge">Без интернета</span><span class="badge">Версия 1.7.3</span></div>
 
-    <button type="button" class="ny-open" data-prices aria-haspopup="dialog" aria-controls="ny-prices">
-      Узнать стоимость <span aria-hidden="true">↗</span>
-    </button>
-
-    <div class="dl">
-      <a class="card primary" href="files/AZIMUTH-1.7.3.apk" download>
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
-        <span class="t">Android</span>
-        <span class="s">Файл APK · 20 МБ</span>
-        <span class="btn">Скачать</span>
-      </a>
-      <a class="card primary" href="app/">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5h3"/></svg></span>
-        <span class="t">iPhone и iPad</span>
-        <span class="s">Через Safari · без App Store</span>
-        <span class="btn">Открыть на iPhone</span>
-      </a>
-      <a class="card primary" href="files/AZIMUTH-1.7.3-Windows.zip" download>
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M8.5 20h7M12 16.5V20"/></svg></span>
-        <span class="t">Windows</span>
-        <span class="s">Установщик · 15 МБ</span>
-        <span class="btn">Скачать</span>
-      </a>
-      <a class="card" href="files/AZIMUTH-instrukciya.pdf" target="_blank" rel="noopener">
-        <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 15.5h6"/></svg></span>
-        <span class="t">Инструкция</span>
-        <span class="s">Установка и активация · PDF</span>
-        <span class="btn">Открыть</span>
-      </a>
+  <section id="prices">
+    <h2>Цены</h2>
+    <h3 class="big">Все приложения на одном экране</h3>
+    <div class="pr">
+      <div class="box">
+        <div class="hd"><img src="img/icon.svg" alt=""><div><b>AZIMUTH Navigator</b><small>Android · iPhone · Windows</small></div></div>
+        <ul>
+          <li><span>1 месяц</span><span><del>599 ₽</del>540 ₽</span></li>
+          <li><span>6 месяцев</span><span><del>1 999 ₽</del>1 700 ₽</span></li>
+          <li><span>12 месяцев</span><span><del>3 490 ₽</del>2 790 ₽</span></li>
+        </ul>
+        <p class="nt">Новогодняя акция до 1 января 2027 г. Один ключ — компьютер и телефон. Без ключа — бесплатная демоверсия.</p>
+        <a class="b" href="navigator/">Подробнее о Navigator →</a>
+      </div>
+      <div class="box">
+        <div class="hd"><img src="inspect/app/icon-192.png" alt=""><div><b>AZIMUTH Inspect</b><small>Android · iPhone</small></div></div>
+        <ul>
+          <li><span>Навсегда, без подписки</span><span>2 990 ₽</span></li>
+          <li class="club"><span>Владельцам Navigator<br><small style="color:var(--muted);font-size:12px">ключ на 6 или 12 месяцев</small></span><span>1 990 ₽</span></li>
+        </ul>
+        <p class="nt">Пробная версия бесплатно: все функции, до 5 единиц оборудования.</p>
+        <a class="b" href="inspect/">Подробнее об Inspect →</a>
+      </div>
+      <div class="box">
+        <div class="hd"><img src="watch/img/icon.png" alt=""><div><b>AZIMUTH Watch</b><small>Windows · бета</small></div></div>
+        <ul>
+          <li><span>6 месяцев</span><span>5 490 ₽</span></li>
+          <li><span>Бессрочно</span><span>9 990 ₽</span></li>
+        </ul>
+        <p class="nt">Первые 7 дней — полная версия бесплатно. <b style="color:#D7B46A">Один ключ — один компьютер.</b></p>
+        <a class="b" href="watch/">Подробнее о Watch →</a>
+      </div>
     </div>
-    <div class="tip"><span style="color:var(--gold);font-weight:700">i</span><span>Если открыли ссылку из приложения соцсети и файл не скачивается — нажмите <b>⋯</b> в правом верхнем углу → <b>«Открыть в браузере»</b> и скачайте ещё раз. На iPhone страница должна быть открыта именно в <b>Safari</b>.</span></div>
+    <p class="free">Игра «Рейс 00:00» — бесплатно. Оплата только картами российских банков, на каждую оплату — чек из «Мой налог».</p>
   </section>
 
-
-  <section id="release-notes">
-    <h2>Новое в AZIMUTH 1.7.3</h2>
-    <ul class="feat">
-      <li>Навигационный жучок с курсами, пеленгами, поправками и учебной задачей</li>
-      <li>Судовые огни 360° с секторами видимости и режимом «Узнай судно»</li>
-      <li>Офлайн-словарь с переводом между русским и английским</li>
-      <li>Таблица девиации через 15° и калькулятор дальности видимости</li>
-      <li>В полной версии доступны перевод курсов и пеленгов и глава о планировании перехода по резолюции ИМО A.893(21)</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Как это выглядит</h2>
-    <h3 class="big">Вахтенный инструмент, а не просто калькулятор</h3>
-    <div class="shots">
-      <figure class="shot"><img src="img/home.webp" alt="Главный экран" loading="lazy"><figcaption>Главный экран</figcaption></figure>
-      <figure class="shot"><img src="img/ship.webp" alt="Моё судно" loading="lazy"><figcaption>Моё судно — данные один раз</figcaption></figure>
-      <figure class="shot"><img src="img/draft.webp" alt="Драфт-сюрвей" loading="lazy"><figcaption>Драфт-сюрвей и отчёт в Word</figcaption></figure>
-      <figure class="shot"><img src="img/trainer.webp" alt="Тренажёр МППСС" loading="lazy"><figcaption>Тренажёр МППСС — 40 ситуаций</figcaption></figure>
-      <figure class="shot"><img src="img/theory.webp" alt="Теория МППСС" loading="lazy"><figcaption>Официальный текст МППСС-72</figcaption></figure>
+  <section id="buy">
+    <h2>Как купить</h2>
+    <h3 class="big">Ключ — в ответ на письмо</h3>
+    <div class="buy3">
+      <div class="box"><p>Напишите на почту, какое приложение и срок нужны, и пришлите код устройства из приложения.</p>
+        <small>Navigator — окно ввода ключа · Inspect — «Настройки» → «Полная версия» → «Купить» · Watch — «Помощь» → «Лицензия / ключ» → «Копировать»</small></div>
+      <div class="box"><p>В ответ придут реквизиты. Оплатите картой российского банка.</p><small>Если вам меньше 18 лет — сообщите об этом до оплаты.</small></div>
+      <div class="box"><p>После оплаты — чек из «Мой налог» и ключ. Вставьте ключ в приложение — готово.</p><small>Данные пробного периода сохраняются. Ключ привязан к устройству; при замене — перенос.</small></div>
     </div>
-    <div class="pcshot"><img src="img/pc.webp" alt="AZIMUTH на компьютере" loading="lazy"></div>
+    <a class="b g mailbtn" href="mailto:azimuthseahelp@yandex.ru?subject=%D0%9F%D0%BE%D0%BA%D1%83%D0%BF%D0%BA%D0%B0%20AZIMUTH&amp;body=%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%3A%20%0A%D0%A1%D1%80%D0%BE%D0%BA%3A%20%0A%D0%9A%D0%BE%D0%B4%20%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%3A%20%0A">✉ Написать: azimuthseahelp@yandex.ru</a>
   </section>
 
-  <section>
-    <h2>Что внутри</h2>
-    <h3 class="big">Всё, что нужно на вахте и при грузовых операциях</h3>
-    <div class="stats">
-      <div class="stat"><div class="n">40</div><div class="l">расчётов и инструментов</div><div class="d">с пошаговым решением и формулами</div></div>
-      <div class="stat"><div class="n">40</div><div class="l">ситуаций МППСС</div><div class="d">анимированный тренажёр с разбором</div></div>
-      <div class="stat"><div class="n">10</div><div class="l">тем теории</div><div class="d">МППСС, МАМС, ГМССБ, ОСПС и др.</div></div>
-      <div class="stat"><div class="n">0</div><div class="l">интернета</div><div class="d">работает полностью офлайн</div></div>
-    </div>
-    <ul class="feat">
-      <li>«Моё судно»: данные судна вводятся один раз — расчёты заполняются сами</li>
-      <li>Драфт-сюрвей по 6 маркам с поправками на дифферент и отчётом в Word</li>
-      <li>Остойчивость, FWA/DWA, груз на стреле, грузовая шкала, бункер</li>
-      <li>Груз по замеру танка (VCF, таблица 54B), остаток балласта</li>
-      <li>Ортодромия, счисление по лагу, CPA/TCPA, снос, истинный ветер</li>
-      <li>Место по Солнцу, поправка компаса по Солнцу, секстан</li>
-      <li>UKC, squat, прилив, точка начала поворота, проход под мостом</li>
-      <li>Журналы тревог и корректуры карт — данные остаются на устройстве</li>
-      <li>Русский и английский языки, тёмная тема для ночной вахты</li>
-      <li>Один ключ — компьютер и телефон</li>
-    </ul>
-  </section>
-
-  <section>
+  <section id="install">
     <h2>Установка</h2>
-    <h3 class="big">Две минуты — и готово</h3>
-    <p>Для обновления на Windows или Android запустите новый установщик поверх текущей версии. На iPhone и iPad откройте AZIMUTH с уже установленной иконки при подключении к интернету.</p>
-    <div class="steps">
-      <div class="box">
-        <h4>Android</h4>
-        <ol>
-          <li>Скачайте <b>AZIMUTH-1.7.3.apk</b> и откройте файл.</li>
-          <li>Телефон попросит разрешить установку из этого источника — включите «Разрешить» и вернитесь назад.</li>
-          <li>Нажмите «Установить». Если Google Play Защита предупредит — «Подробнее» → «Всё равно установить».</li>
-        </ol>
-      </div>
-      <div class="box">
-        <h4>iPhone и iPad</h4>
-        <ol>
-          <li>Откройте эту страницу в <b>Safari</b> и нажмите <b>«Открыть на iPhone»</b>.</li>
-          <li>Нажмите <b>«Поделиться»</b> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;color:var(--gold)"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> → <b>«На экран „Домой“»</b> → «Добавить». В новых версиях iOS кнопка спрятана под «•••».</li>
-          <li>Откройте AZIMUTH <b>с новой иконки</b> и дождитесь загрузки. Интернет нужен только в этот первый раз.</li>
-        </ol>
-        <div class="note">App Store не нужен. Ключ вводится в приложении с иконки. Не удаляйте иконку — вместе с ней удалятся активация и журналы.</div>
-      </div>
-      <div class="box">
-        <h4>Windows</h4>
-        <ol>
-          <li>Скачайте архив, распакуйте и запустите <b>AZIMUTH-Setup-1.7.3.exe</b>.</li>
-          <li>Если Windows покажет «Система Windows защитила ваш компьютер» — «Подробнее» → «Выполнить в любом случае».</li>
-          <li>Примите договор, нажмите «Установить». Ярлык появится на рабочем столе.</li>
-        </ol>
-        <div class="note">Предупреждения появляются потому, что программа распространяется не через магазин приложений. Программа ничего не отправляет в интернет.</div>
-      </div>
-    </div>
+    <h3 class="big">Две минуты, без магазина приложений</h3>
+    <details class="inst"><summary>Android</summary><ol>
+      <li>Скачайте файл <b>.apk</b> кнопкой «Android» на карточке приложения и откройте его.</li>
+      <li>Разрешите установку из этого источника и вернитесь назад.</li>
+      <li>Нажмите «Установить». Если Google Play Защита предупредит — «Подробнее» → «Всё равно установить».</li></ol></details>
+    <details class="inst"><summary>iPhone и iPad</summary><ol>
+      <li>Откройте сайт в <b>Safari</b> и нажмите «iPhone» на карточке приложения.</li>
+      <li>«Поделиться» → «На экран „Домой“» → «Добавить». В новых iOS кнопка спрятана под «•••».</li>
+      <li>Откройте приложение с новой иконки. Интернет нужен только в первый раз. Иконку не удаляйте — вместе с ней удалится активация.</li></ol></details>
+    <details class="inst"><summary>Windows</summary><ol>
+      <li>Скачайте установщик кнопкой «Windows» на карточке приложения и запустите.</li>
+      <li>Если появится «Система Windows защитила ваш компьютер» — «Подробнее» → «Выполнить в любом случае».</li>
+      <li>Примите договор и нажмите «Установить». Программы AZIMUTH ничего не отправляют в интернет.</li></ol></details>
+    <div class="tip" style="margin-top:14px"><span style="color:var(--gold);font-weight:700">i</span><span>Открыли сайт из соцсети и файл не скачивается? Нажмите <b>⋯</b> → <b>«Открыть в браузере»</b>.</span></div>
   </section>
 
-  <section>
-    <h2>Демоверсия и полная версия</h2>
-    <h3 class="big">Попробуйте бесплатно</h3>
-    <div class="lic">
-      <div class="box">
-        <h4>Без ключа — демоверсия</h4>
-        <p style="margin:0;color:#d9d3c8">Работает бессрочно. В демоверсии доступны, среди прочего, поправка компаса, навигационный жучок, таблица девиации, дальность видимости, офлайн-словарь и часть ситуаций с судовыми огнями.</p>
-      </div>
-      <div class="box">
-        <h4>С ключом — полная версия</h4>
-        <p style="margin:0;color:#d9d3c8">Все расчёты, теория и тренажёр. Ключ на 1, 6 или 12 месяцев, один ключ — один компьютер и один телефон: Android или iPhone. Условия — в договоре-оферте.</p>
-        <a class="mail" href="mailto:azimuthseahelp@yandex.ru">✉ azimuthseahelp@yandex.ru</a>
-        <p style="margin:12px 0 0;color:#a39b8d;font-size:14px">Оплата принимается только с карт российских банков. На каждую оплату выдаётся чек из приложения «Мой налог».</p>
-        <p style="margin:12px 0 0;color:#a39b8d;font-size:14px">Если вам меньше 18 лет, сообщите об этом продавцу до оплаты. Если требуется письменное согласие законного представителя на покупку, продавец запросит его до отправки реквизитов. Когда нужно согласие на обработку персональных данных, подтвердите его отдельным письмом.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews">
-    <h2>Отзывы</h2>
-    <h3 class="big">Что говорят штурманы</h3>
-    <div class="rv-sum" id="rv-sum" hidden></div>
-    <div class="rv-grid">
-      <div class="rv-list" id="rv-list"><div class="rv-empty">Отзывов пока нет — станьте первым. Расскажите, какие расчёты пригодились на вахте и чего не хватает.</div></div>
-      <form class="box rv-form" id="rv-form" novalidate style="position:relative">
-        <h4>Оставить отзыв</h4>
-        <label for="rv-name">Ник или имя — будет виден всем</label>
-        <input id="rv-name" maxlength="40" placeholder="Например: Старпом с балкера" autocomplete="off">
-        <label>Оценка</label>
-        <div class="rv-pick" id="rv-pick" role="radiogroup" aria-label="Оценка от 1 до 5">
-          <button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button>
-        </div>
-        <label for="rv-text">Отзыв</label>
-        <textarea id="rv-text" maxlength="1200" placeholder="Что понравилось, что улучшить"></textarea>
-        <label class="rv-ok"><input type="checkbox" id="rv-consent"> <span>Согласен(на) на публикацию ника, оценки и текста на этой странице — <a href="docs/soglasie-otzyv.html" target="_blank">условия согласия</a></span></label>
-        <div class="rv-err" id="rv-err"></div>
-        <input id="rv-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <button class="rv-send" type="submit">Отправить отзыв</button>
-        <p class="rv-note">Почту указывать не нужно. Отзыв появится на странице после проверки — обычно в течение суток. Публикуются только ник или имя, оценка и текст. Настоящее имя указывать не обязательно.</p>
-      </form>
-    </div>
-  </section>
-
-  <section>
+  <section id="docs">
     <h2>Документы</h2>
-    <div class="docs">
-      <a href="docs/oferta.pdf" target="_blank" rel="noopener">Лицензионный договор-оферта</a>
-      <a href="docs/privacy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a>
-      <a href="docs/consent.pdf" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
-      <a href="files/AZIMUTH-instrukciya.pdf" target="_blank" rel="noopener">Инструкция покупателя</a>
+    <div class="docg">
+      <div class="box"><h4>Navigator</h4><a href="docs/oferta.pdf" target="_blank" rel="noopener">Договор-оферта</a><a href="docs/privacy.pdf" target="_blank" rel="noopener">Политика обработки ПД</a><a href="docs/consent.pdf" target="_blank" rel="noopener">Согласие на обработку ПД</a><a href="files/AZIMUTH-instrukciya.pdf" target="_blank" rel="noopener">Инструкция</a></div>
+      <div class="box"><h4>Inspect</h4><a href="inspect/legal/offer.html">Договор-оферта</a><a href="inspect/legal/privacy.html">Политика обработки ПД</a><a href="inspect/legal/consent.html">Согласие на обработку ПД</a><a href="inspect/legal/guide.html">Руководство</a></div>
+      <div class="box"><h4>Watch</h4><a href="watch/offer.html">Договор-оферта</a><a href="watch/privacy.html">Политика обработки ПД</a><a href="watch/eula.html">Лицензионное соглашение</a><a href="watch/files/Azimuth-Watch-instrukciya.pdf" target="_blank" rel="noopener">Инструкция</a></div>
     </div>
-    <p class="disc">AZIMUTH — вспомогательный и учебный инструмент. Результаты расчётов не заменяют официальные расчёты, судовую документацию, действующие редакции нормативных документов и решения капитана и вахтенного помощника.</p>
+    <p class="disc">Приложения AZIMUTH — вспомогательные и учебные инструменты. Они не заменяют официальные расчёты, судовую документацию, действующие нормативные документы и решения капитана.</p>
   </section>
 </main>
 
@@ -534,66 +476,9 @@ body:has(#ny-prices[open]){overflow:hidden}
   </div>
 </footer>
 <script>
-(function(){
-  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-  var stars=function(n){n=Math.max(1,Math.min(5,Math.round(n)));return "★".repeat(n)+"<i>"+"★".repeat(5-n)+"</i>"};
-  var API="https://functions.yandexcloud.net/d4ebj4caadv8pom0ia8l";
-  var fmtDate=function(ms){try{return new Date(ms).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}};
-  function render(list){
-    if(!Array.isArray(list)||!list.length)return;
-    var avg=list.reduce(function(a,x){return a+Number(x.stars||0)},0)/list.length;
-    var sum=document.getElementById("rv-sum");sum.hidden=false;
-    sum.innerHTML="<b>"+avg.toFixed(1).replace(".",",")+"</b><span class='rv-stars'>"+stars(avg)+"</span><span>отзывов: "+list.length+"</span>";
-    document.getElementById("rv-list").innerHTML=list.map(function(x){
-      return "<div class='rv-item'><div class='rv-head'><span class='rv-name'>"+esc(x.name||"Аноним")+"</span><span class='rv-stars'>"+stars(x.stars)+"</span></div>"+
-        "<p class='rv-text'>"+esc(x.text||"")+"</p><div class='rv-date'>"+esc(x.created?fmtDate(x.created):(x.date||""))+"</div></div>"}).join("");
-  }
-  fetch(API+"?action=list",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){render(d.reviews)})
-    .catch(function(){fetch("reviews.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():[]}).then(render).catch(function(){})});
-  var val=0,pick=document.getElementById("rv-pick");
-  pick.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;val=+b.dataset.v;
-    [].forEach.call(pick.children,function(c){c.classList.toggle("on",+c.dataset.v<=val)})});
-  var MSG={stars:"Поставьте оценку от 1 до 5 звёзд.",name:"Укажите ник или имя — от 2 до 40 знаков.",text:"Напишите отзыв — хотя бы пару предложений (от 10 знаков).",
-    consent:"Отметьте согласие на публикацию — без него отзыв нельзя разместить.",links:"Ссылки и контакты в отзыве не публикуются — уберите их, пожалуйста.",
-    words:"Отзыв содержит недопустимые слова.",limit:"С этого устройства уже отправлено 2 отзыва за сутки. Попробуйте завтра.",spam:"Не удалось отправить отзыв."};
-  var form=document.getElementById("rv-form"),err=document.getElementById("rv-err"),btn=form.querySelector(".rv-send");
-  form.addEventListener("submit",function(e){e.preventDefault();
-    var name=document.getElementById("rv-name").value.trim(),text=document.getElementById("rv-text").value.trim(),consent=document.getElementById("rv-consent").checked;
-    if(!val){err.textContent=MSG.stars;return}
-    if(name.length<2){err.textContent=MSG.name;return}
-    if(text.length<10){err.textContent=MSG.text;return}
-    if(!consent){err.textContent=MSG.consent;return}
-    err.textContent="";btn.disabled=true;btn.textContent="Отправляем…";
-    fetch(API+"?action=submit",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({name:name,stars:val,text:text,consent:true,website:document.getElementById("rv-hp").value})})
-    .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
-    .then(function(x){
-      if(x.ok){form.innerHTML="<h4>Спасибо за отзыв!</h4><p class='rv-note' style='font-size:15px;color:var(--muted)'>Он появится на странице после проверки — обычно в течение суток.</p>";return}
-      err.textContent=MSG[x.d&&x.d.error]||"Не удалось отправить отзыв. Попробуйте ещё раз позже.";btn.disabled=false;btn.textContent="Отправить отзыв";
-    }).catch(function(){err.textContent="Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.";btn.disabled=false;btn.textContent="Отправить отзыв"});
-  });
-})();
+(function(){var h=location.hash;if(/^#(navigator|reviews|release-notes)$/.test(h))location.replace("navigator/"+(h==="#navigator"?"":h));})();
 </script>
-<dialog id="ny-prices" aria-labelledby="ny-title">
-  <div class="ny-sheet">
-    <button class="ny-close" type="button" aria-label="Закрыть панель" autofocus>×</button>
-    <p class="ny-kicker">НОВОГОДНЯЯ АКЦИЯ</p>
-    <h2 id="ny-title">Стоимость лицензии</h2>
-    <p class="ny-sub">Акция действует до <strong><time datetime="2027-01-01">1 января 2027 года</time></strong>.</p>
-    <ul class="ny-tariffs"><li class="ny-tariff"><div class="ny-term"><strong>1 месяц</strong><span>−10%</span></div>
-      <div class="ny-values"><del aria-label="Обычная цена 599 ₽">599 ₽</del>
-      <strong aria-label="Цена по акции 540 ₽">540 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>6 месяцев</strong><span>−15%</span></div>
-      <div class="ny-values"><del aria-label="Обычная цена 1 999 ₽">1 999 ₽</del>
-      <strong aria-label="Цена по акции 1 700 ₽">1 700 ₽</strong></div></li><li class="ny-tariff"><div class="ny-term"><strong>12 месяцев</strong><span>−20%</span></div>
-      <div class="ny-values"><del aria-label="Обычная цена 3 490 ₽">3 490 ₽</del>
-      <strong aria-label="Цена по акции 2 790 ₽">2 790 ₽</strong></div></li></ul>
-    <p class="ny-foot">Один ключ на компьютер и телефон. Акционные цены округлены.</p>
-  </div>
-</dialog>
 <script>
-const prices = document.getElementById('ny-prices');
-document.querySelectorAll('[data-prices]').forEach(b => b.addEventListener('click', () => prices.showModal()));
-// точки под витриной приложений: по одной на карточку, активная — та, что сейчас на экране
 const apps = document.getElementById('apps'), dots = document.querySelector('.dots');
 const cards = [...apps.children];
 cards.forEach(() => dots.appendChild(document.createElement('i')));
@@ -604,8 +489,6 @@ const markDot = () => {
   [...dots.children].forEach((d, n) => d.classList.toggle('on', n === k));
 };
 apps.addEventListener('scroll', markDot, { passive: true }); markDot();
-prices.querySelector('.ny-close').addEventListener('click', () => prices.close());
-prices.addEventListener('click', event => { if (event.target === prices) prices.close(); });
 </script>
 </body>
 </html>
