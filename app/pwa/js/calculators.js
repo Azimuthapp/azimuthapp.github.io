@@ -3209,6 +3209,8 @@ setupTrimDensity();
 /* ================================================================== */
 
 const FIELD_TOOLTIP_IDS = [
+  // AZIMUTH Navigator 2.0 — новые инструменты (что это и откуда взять значение)
+  "mob-speed", "mob-diameter", "mob-situation", "mob-visibility", "mob-elapsed", "mob-side", "ca-own-course", "ca-own-speed", "ca-req-cpa", "ca-bearing", "ca-range", "ca-tgt-course", "ca-tgt-speed", "ca-delay", "ca-visibility", "pi-course", "pi-passing", "pi-side", "pi-danger", "pi-danger-side", "pi-ahead", "pi-scale", "rr-roll-period", "rr-length", "rr-speed", "rr-course", "rr-wave-from", "rr-wave-period", "rr-wave-height", "mw-lateral", "mw-frontal", "mw-wind", "mw-gust", "mw-wind-angle", "mw-underwater", "mw-current", "mw-current-angle", "mw-breast", "mw-springs", "mw-mbl", "mw-allow", "mw-cy-wind", "mw-cx-wind", "mw-cy-current", "tdw-depth", "tdw-draft", "tdw-squat", "tdw-ukc", "tdw-events-head", "an-depth", "an-hawse", "an-shackles", "an-loa", "an-gps", "an-danger", "an-margin",
   "sun-date", "sun-time", "sun-event", "sun-lat-deg", "sun-lon-deg", "sun-cb", "sun-var",
   "nl-issue", "nl-notices", "nl-navarea", "nl-area",
   "bd-distance",
@@ -3243,7 +3245,9 @@ function setupFieldTooltips() {
     const input = document.getElementById(fieldId);
     if (!input) return;
     const field = input.closest(".field");
-    const label = field ? field.querySelector("label") : null;
+    // Заголовок раздела с id тоже может нести подсказку (таблица приливов и т.п.)
+    const label = field ? field.querySelector("label")
+      : (input.classList.contains("section-header") ? input : null);
     if (!label) return;
 
     let icon = label.querySelector(".info-icon");
@@ -3660,6 +3664,8 @@ const PAID_CALCS = new Set([
   "dew-point", "ullage", "ballast-sounding", "deadweight-scale", "fwa",
   "suspended-load",
   "wheel-over", "air-draft", "astro",
+  // AZIMUTH Navigator 2.0 («Человек за бортом» открыт в демо)
+  "collision-avoid", "parallel-index", "roll-risk", "mooring-wind", "tide-window", "anchorage",
 ]);
 // Бесплатно: compass, std, unit-converter, coords-converter, ukc, tides
 // (не входят в PAID_CALCS выше).
@@ -3965,6 +3971,9 @@ function setupAstro() {
     }
   });
 }
+
+/** Общие помощники для калькуляторов AZIMUTH Navigator 2.0 (js/navigator2.js). */
+window.AzimuthCalc = { renderSteps, wireStepsToggle, setBtnBusy, translateError, u, parseNum };
 
 /** Доступ к динамическим таблицам для «Моё судно» (js/ship-profile.js). */
 window.ShipHelperDyn = {

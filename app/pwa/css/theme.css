@@ -16,21 +16,23 @@
 @import url('../vendor/fonts/fonts.css');
 
 :root {
-  --bg: #0a0f1c;
-  --bg-elevated: #0f1526;
-  --surface: #131b30;
-  --surface-hover: #1a2340;
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --surface-border-strong: rgba(255, 255, 255, 0.14);
+  /* AZIMUTH Navigator 2.0: глубокий чёрный + золото (в одном стиле с
+     иконкой и заставкой). */
+  --bg: #06080d;
+  --bg-elevated: #0b0e16;
+  --surface: #0f131d;
+  --surface-hover: #151a27;
+  --surface-border: rgba(227, 192, 127, 0.10);
+  --surface-border-strong: rgba(227, 192, 127, 0.20);
 
   --text: #f2f5fc;
   --text-secondary: #8b96b8;
   --text-tertiary: #5b6584;
 
-  --accent: #22d3ee;
-  --accent-strong: #06b6d4;
-  --accent-soft: rgba(34, 211, 238, 0.12);
-  --accent-2: #6366f1;
+  --accent: #e3c07f;
+  --accent-strong: #c9a35a;
+  --accent-soft: rgba(227, 192, 127, 0.12);
+  --accent-2: #b8892f;
 
   --success: #34d399;
   --warning: #f5b942;
@@ -43,7 +45,7 @@
   --radius-pill: 999px;
 
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 40px rgba(0, 0, 0, 0.35);
-  --shadow-glow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 8px 30px rgba(34, 211, 238, 0.15);
+  --shadow-glow: 0 0 0 1px rgba(227, 192, 127, 0.25), 0 8px 30px rgba(227, 192, 127, 0.15);
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
@@ -72,8 +74,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes sh-glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35); }
-  50% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 192, 127, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(227, 192, 127, 0); }
 }
 
 /* Применяется JS-ом при показе калькулятора/группы/раздела теории —
@@ -113,17 +115,17 @@
   --text-secondary: #4b5573;
   --text-tertiary: #838db0;
 
-  --accent: #0891b2;
-  --accent-strong: #0e7490;
-  --accent-soft: rgba(8, 145, 178, 0.10);
-  --accent-2: #4f46e5;
+  --accent: #9a7428;
+  --accent-strong: #7a5a1c;
+  --accent-soft: rgba(154, 116, 40, 0.10);
+  --accent-2: #8a6420;
 
   --success: #059669;
   --warning: #b45309;
   --warning-soft: rgba(180, 83, 9, 0.08);
 
   --shadow-card: 0 1px 2px rgba(16, 22, 42, 0.06), 0 16px 40px rgba(16, 22, 42, 0.10);
-  --shadow-glow: 0 0 0 1px rgba(8, 145, 178, 0.18), 0 8px 24px rgba(8, 145, 178, 0.12);
+  --shadow-glow: 0 0 0 1px rgba(154, 116, 40, 0.18), 0 8px 24px rgba(154, 116, 40, 0.12);
 }
 
 /* Фоновая "подкладка" — раунд 4 (2026-09-30). Раунд 3 (отдельная
@@ -154,8 +156,8 @@
 :root[data-theme="light"] body {
   background:
     radial-gradient(circle at 15% -10%, rgba(79, 70, 229, 0.07), transparent 45%),
-    radial-gradient(circle at 90% 0%, rgba(8, 145, 178, 0.08), transparent 40%),
-    radial-gradient(circle at 50% 115%, rgba(8, 145, 178, 0.05), transparent 55%),
+    radial-gradient(circle at 90% 0%, rgba(154, 116, 40, 0.08), transparent 40%),
+    radial-gradient(circle at 50% 115%, rgba(154, 116, 40, 0.05), transparent 55%),
     url("../img/chart-light.svg"),
     var(--bg);
   background-repeat: no-repeat;
@@ -234,9 +236,9 @@ html { overflow-x: hidden; }
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 15% -10%, rgba(99, 102, 241, 0.16), transparent 45%),
-    radial-gradient(circle at 90% 0%, rgba(34, 211, 238, 0.10), transparent 40%),
-    radial-gradient(circle at 50% 115%, rgba(34, 211, 238, 0.06), transparent 55%),
+    radial-gradient(circle at 15% -10%, rgba(201, 163, 90, 0.16), transparent 45%),
+    radial-gradient(circle at 90% 0%, rgba(227, 192, 127, 0.10), transparent 40%),
+    radial-gradient(circle at 50% 115%, rgba(227, 192, 127, 0.06), transparent 55%),
     url("../img/chart-dark.svg"),
     var(--bg);
   background-repeat: no-repeat;
@@ -277,11 +279,11 @@ body {
    почти сливается с фоном страницы (тот же тон), в светлой — даёт
    контрастную тёмную рейку слева на светлом фоне. */
 .sidebar {
-  --bg-elevated: #0c1220;
-  --surface: #141c33;
-  --surface-hover: #1b2540;
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --surface-border-strong: rgba(255, 255, 255, 0.16);
+  --bg-elevated: #05070b;
+  --surface: #0f131d;
+  --surface-hover: #161b28;
+  --surface-border: rgba(227, 192, 127, 0.10);
+  --surface-border-strong: rgba(227, 192, 127, 0.20);
   --text: #eef1fa;
   --text-secondary: #92a0c4;
   --text-tertiary: #5c6790;
@@ -318,7 +320,7 @@ body {
   justify-content: space-between;
   gap: 24px;
   padding: 22px 16px;
-  background: linear-gradient(185deg, #10182c, #0a0f1e);
+  background: linear-gradient(185deg, #0a0d14, #04060a);
   border-right: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 6px 0 32px rgba(8, 12, 24, 0.18);
   position: sticky;
@@ -1407,7 +1409,7 @@ body {
   align-items: center;
   gap: 8px;
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  color: #04141a;
+  color: #1a1206;
   border: none;
   font-family: var(--font);
   font-size: 13px;
@@ -1418,13 +1420,13 @@ body {
   margin-bottom: 30px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(34, 211, 238, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 20px rgba(227, 192, 127, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform var(--dur-fast) var(--ease-snap),
     box-shadow var(--dur-normal) var(--ease-smooth);
 }
 
-.btn-primary:hover { box-shadow: 0 8px 32px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35); transform: translateY(-1px); }
-.btn-primary:active { transform: translateY(0) scale(0.97); box-shadow: 0 3px 14px rgba(34, 211, 238, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.btn-primary:hover { box-shadow: 0 8px 32px rgba(227, 192, 127, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0) scale(0.97); box-shadow: 0 3px 14px rgba(227, 192, 127, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
 
 .btn-secondary {
   display: inline-flex;
@@ -1565,8 +1567,8 @@ body {
   margin-top: 24px;
   padding: 24px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.10), rgba(99, 102, 241, 0.08));
-  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: linear-gradient(135deg, rgba(227, 192, 127, 0.10), rgba(201, 163, 90, 0.08));
+  border: 1px solid rgba(227, 192, 127, 0.25);
   display: none;
 }
 
@@ -2127,11 +2129,11 @@ body {
 .scene-btn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.18);
   background: rgba(255,255,255,.06); color: #fff; display: grid; place-items: center; cursor: pointer; transition: transform var(--dur-fast); }
 .scene-btn:active { transform: scale(.92); }
-.scene-play { background: #22d3ee; color: #04141a; border-color: #22d3ee; }
+.scene-play { background: #e3c07f; color: #04141a; border-color: #e3c07f; }
 .scene-track { position: relative; flex: 1; height: 34px; display: flex; align-items: center; }
 .scene-ticks { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; }
 .scene-ticks span { position: absolute; top: -7px; width: 2px; height: 14px; background: rgba(227,192,127,.65); border-radius: 1px; }
-.scene-range { width: 100%; accent-color: #22d3ee; background: transparent; position: relative; }
+.scene-range { width: 100%; accent-color: #e3c07f; background: transparent; position: relative; }
 @media (max-width: 560px) {
   .scene-canvas { aspect-ratio: 4 / 3.4; }
   .scene-text { font-size: 13.5px; }
@@ -2298,7 +2300,7 @@ body {
   background: var(--surface); border: 1px solid var(--surface-border-strong); color: var(--text); }
 .nl-chip i { font: 700 10.5px var(--font); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
 .nl-chip.issue { border-color: rgba(227,192,127,.5); }
-.nl-chip.nav { border-color: rgba(34,211,238,.45); }
+.nl-chip.nav { border-color: rgba(227, 192, 127,.45); }
 .nl-date { font: 500 13px var(--font-mono); color: var(--text-secondary); }
 .nl-toggle { font: 600 12.5px var(--font); padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
   border: 1px solid var(--warning); color: var(--warning); background: transparent; transition: all var(--dur-fast); }
@@ -2329,7 +2331,7 @@ html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(227
 .read-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .read-progress.on { opacity: 1; }
 .read-progress span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0);
-  background: linear-gradient(90deg, #22d3ee, #e3c07f); box-shadow: 0 0 10px rgba(227,192,127,.6); }
+  background: linear-gradient(90deg, #e3c07f, #e3c07f); box-shadow: 0 0 10px rgba(227,192,127,.6); }
 
 .to-top { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 50px; height: 50px; padding: 3px; border-radius: 50%;
   border: 1px solid rgba(255,255,255,.12); background: rgba(10,16,30,.82); backdrop-filter: blur(10px); cursor: pointer;

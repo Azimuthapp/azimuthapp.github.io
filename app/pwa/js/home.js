@@ -11,7 +11,14 @@
 (function () {
   "use strict";
   const LAST_KEY = "shiphelper-last-calc";
-  const GROUPS = ["ship", "navigation", "tools", "maneuvering", "cargo", "theory"];
+  const GROUPS = ["ship", "navigation", "tools", "maneuvering", "cargo", "theory", "exam"];
+  // «Новое в версии 2.0»: [группа, калькулятор или null, заголовок, описание]
+  const WHATSNEW = [
+    ["maneuvering", "mob", "app.tabs.mob", "home.new.mob"],
+    ["navigation", "collision-avoid", "app.tabs.collision_avoid", "home.new.ca"],
+    ["maneuvering", "roll-risk", "app.tabs.roll_risk", "home.new.rr"],
+    ["exam", null, "app.groups.exam", "home.new.exam"],
+  ];
   const QUICK = [
     ["navigation", "compass"], ["navigation", "cpa"], ["navigation", "std"], ["navigation", "sailing"],
     ["maneuvering", "ukc"], ["maneuvering", "squat"], ["cargo", "draft"], ["cargo", "stability"],
@@ -73,7 +80,8 @@
     wrap.innerHTML = GROUPS.map((g) => {
       const icon = document.querySelector(`.sidebar-nav button[data-group="${g}"] .nav-icon`);
       let n, key;
-      if (g === "theory") { n = document.querySelectorAll("#theory-topic-select option").length || 9; key = "home.count_topics"; }
+      if (g === "exam") { n = 0; key = "home.count_exam"; }
+      else if (g === "theory") { n = document.querySelectorAll("#theory-topic-select option").length || 9; key = "home.count_topics"; }
       else if (g === "ship") {
         n = 0;
         try { n = ((JSON.parse(localStorage.getItem("shiphelper-ship-profiles") || "{}").ships) || []).length; } catch (e) { /* пусто */ }
@@ -85,6 +93,20 @@
         <span class="home-tile-title">${esc(T(`app.groups.${g}`))}</span>
         <span class="home-tile-desc">${esc(T(`home.desc.${g}`))}</span>
         <span class="home-tile-count">${esc(count)}</span>
+      </button>`;
+    }).join("");
+  }
+
+  function renderWhatsNew() {
+    const wrap = $("home-whatsnew");
+    if (!wrap) return;
+    wrap.innerHTML = WHATSNEW.map(([g, c, title, desc]) => {
+      const icon = document.querySelector(`.sidebar-nav button[data-group="${g}"] .nav-icon`);
+      const attr = c ? `data-home-calc="${g}/${c}"` : `data-home-open="${g}"`;
+      return `<button type="button" class="home-new-card" ${attr}>
+        <span class="home-new-top"><span class="home-tile-icon">${icon ? icon.innerHTML : ""}</span><span class="badge-new">${esc(T("app.badge_new"))}</span></span>
+        <span class="home-new-title">${esc(T(title))}</span>
+        <span class="home-new-desc">${esc(T(desc))}</span>
       </button>`;
     }).join("");
   }
@@ -176,11 +198,12 @@
       off.classList.toggle("ok", !!ready);
     }
     const v = $("home-version");
-    if (v) v.textContent = window.ShipHelperAppVersion ? `Azimuth v${window.ShipHelperAppVersion}` : "";
+    if (v) v.textContent = window.ShipHelperAppVersion ? `AZIMUTH Navigator v${window.ShipHelperAppVersion}` : "";
   }
 
   function renderAll() {
     drawRoseTicks();
+    renderWhatsNew();
     renderTiles();
     renderQuick();
     renderContinue();

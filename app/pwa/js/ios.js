@@ -35,12 +35,12 @@
   back.innerHTML = `
     <div class="about-modal ios-install" role="dialog" aria-modal="true">
       <img class="ios-install-icon" src="icons/icon-192.png" alt="">
-      <h2 data-i18n="app.ios.install_title">Установите AZIMUTH на экран «Домой»</h2>
+      <h2 data-i18n="app.ios.install_title">Установите AZIMUTH Navigator на экран «Домой»</h2>
       <p class="ios-install-lead" data-i18n="app.ios.install_lead">Приложение откроется на весь экран и будет работать без интернета.</p>
       <ol class="ios-steps">
         <li><span class="ios-step-ico">${SHARE}</span><span data-i18n="app.ios.step1">Нажмите «Поделиться» в Safari.</span></li>
         <li><span class="ios-step-ico">${PLUS}</span><span data-i18n="app.ios.step2">Выберите «На экран „Домой“» и нажмите «Добавить».</span></li>
-        <li><span class="ios-step-ico ios-step-num">3</span><span data-i18n="app.ios.step3">Откройте AZIMUTH с новой иконки и дождитесь загрузки.</span></li>
+        <li><span class="ios-step-ico ios-step-num">3</span><span data-i18n="app.ios.step3">Откройте AZIMUTH Navigator с новой иконки и дождитесь загрузки.</span></li>
         <li><span class="ios-step-ico ios-step-num">4</span><span data-i18n="app.ios.step4">Ключ вводите уже там.</span></li>
       </ol>
       <p class="field-hint ios-install-note" data-i18n="app.ios.not_safari">Нет кнопки «Поделиться»? Откройте эту страницу в Safari.</p>

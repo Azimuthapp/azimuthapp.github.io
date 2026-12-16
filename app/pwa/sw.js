@@ -117,7 +117,7 @@
 // v52: 1.7.1 — согласованный порядок покупки и обработки данных.
 // v53: курсы и пеленги, судовые огни и офлайн-переводчик.
 // v55: таблица девиации, дальность, перевод румбов и планирование перехода.
-const CACHE_NAME = "shiphelper-v55";
+const CACHE_NAME = "shiphelper-v57";
 
 // Стабильное имя — НЕ зависит от CACHE_NAME и не чистится при его
 // бампе (см. activate ниже). Версия в имени — на случай, если сама
@@ -177,6 +177,10 @@ const APP_SHELL = [
   "./js/lights-360.js",
   "./js/home.js",
   "./js/scroll-ui.js",
+  "./js/navigator2.js",
+  "./js/exam.js",
+  "./css/navigator2.css",
+  "./exam/questions.json",
   "./img/colregs/NRHB_23_Intl_dii.webp",
   "./img/colregs/NRHB_23_a.webp",
   "./img/colregs/NRHB_23_aii.webp",
@@ -279,6 +283,13 @@ const CORE_FILES = [
   "../core/fwa.py",
   "../core/suspended_load.py",
   "../core/license.py",
+  "../core/mob.py",
+  "../core/collision_avoidance.py",
+  "../core/parallel_index.py",
+  "../core/roll_risk.py",
+  "../core/wind_load.py",
+  "../core/tide_window.py",
+  "../core/anchorage.py",
 ];
 
 const DATA_FILES = [

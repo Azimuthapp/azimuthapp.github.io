@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>AZIMUTH</title>
+  <title>AZIMUTH Navigator</title>
   <meta name="theme-color" content="#000000">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="AZIMUTH">
+  <meta name="apple-mobile-web-app-title" content="AZIMUTH Navigator">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <!-- ?v=N — версионный query-параметр, синхронный с CACHE_NAME в sw.js.
        Без него браузер может продолжать отдавать старую версию файла из
@@ -18,8 +18,9 @@
        обычной перезагрузки страницы — см. CLAUDE.md, разделы про
        повторяющийся баг кэширования. При каждом бампе CACHE_NAME нужно
        поднять и это число у всех локальных <script>/<link> ниже. -->
-  <link rel="stylesheet" href="css/theme.css?v=55">
-  <link rel="stylesheet" href="css/learning-tools.css?v=55">
+  <link rel="stylesheet" href="css/theme.css?v=57">
+  <link rel="stylesheet" href="css/learning-tools.css?v=57">
+  <link rel="stylesheet" href="css/navigator2.css?v=57">
 </head>
 <body>
 
@@ -64,8 +65,8 @@
     <div class="splash-progress" aria-hidden="true"><span></span></div>
     <div class="loading-text" id="loading-text">Загружаю…</div>
   </div>
-  <script src="js/durable-store.js?v=55"></script>
-  <script src="js/splash.js?v=55"></script>
+  <script src="js/durable-store.js?v=57"></script>
+  <script src="js/splash.js?v=57"></script>
 
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
@@ -80,6 +81,7 @@
           </div>
           <div class="app-brand-text">
             <h1 class="wordmark">AZIMUTH</h1>
+            <div class="nav-sub">NAVIGATOR</div>
             <p data-i18n="app.caption">Прототип для проверки расчётных модулей.</p>
           </div>
         </div>
@@ -160,6 +162,17 @@
               </svg>
             </span>
             <span data-i18n="app.groups.theory">Теория и справочник</span>
+          </button>
+          <button data-group="exam">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M2.5 9 L12 4.5 L21.5 9 L12 13.5 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M6.5 11 V15.5 C6.5 17 9 18.5 12 18.5 C15 18.5 17.5 17 17.5 15.5 V11" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="21.5" y1="9" x2="21.5" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span data-i18n="app.groups.exam">Экзамены</span>
+            <span class="badge-new" data-i18n="app.badge_new">НОВОЕ</span>
           </button>
         </nav>
       </div>
@@ -292,6 +305,7 @@
             <img class="about-app-icon" src="icons/icon.svg" alt="">
             <div>
               <div class="about-app-name wordmark">AZIMUTH</div>
+              <div class="nav-sub">NAVIGATOR</div>
               <div class="about-app-version" id="about-version-value">—</div>
             </div>
           </div>
@@ -333,6 +347,7 @@
             <div class="home-hero-body">
               <div class="home-eyebrow" data-i18n="home.eyebrow">Штурманский помощник</div>
               <h2 class="home-title wordmark">AZIMUTH</h2>
+              <div class="nav-sub nav-sub-hero">NAVIGATOR</div>
               <p class="home-sub" data-i18n="home.subtitle">Расчёты с пошаговым решением, морская теория «как в учебнике» и судовые журналы — всё работает без интернета.</p>
               <div class="home-cta">
                 <button type="button" class="btn-primary home-continue" id="home-continue">
@@ -347,6 +362,9 @@
               <div class="home-clock-date" id="home-date"></div>
             </div>
           </section>
+
+          <h3 class="home-h" data-i18n="home.whatsnew">Новое в версии 2.0</h3>
+          <div class="home-whatsnew" id="home-whatsnew"></div>
 
           <h3 class="home-h" data-i18n="home.sections">Разделы</h3>
           <div class="home-tiles" id="home-tiles"></div>
@@ -429,6 +447,8 @@
           <button data-calc="sailing" data-i18n="app.tabs.sailing">Ортодромия/Локсодромия</button>
           <button data-calc="log" data-i18n="app.tabs.log">Счисление по лагу</button>
           <button data-calc="cpa" data-i18n="app.tabs.cpa">CPA/TCPA</button>
+          <button class="is-new" data-calc="collision-avoid" data-i18n="app.tabs.collision_avoid">Манёвр расхождения</button>
+          <button class="is-new" data-calc="parallel-index" data-i18n="app.tabs.parallel_index">Параллельная индексация</button>
           <button data-calc="drift" data-i18n="app.tabs.drift">Снос течением</button>
           <button data-calc="true-wind" data-i18n="app.tabs.true_wind">Истинный ветер</button>
           <button data-calc="multi-eta" data-i18n="app.tabs.multi_eta">ETA по маршруту</button>
@@ -1007,6 +1027,163 @@
           </div>
         </div>
         </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: collision-avoid ===================== -->
+        <section class="calc-page n2-page" data-calc="collision-avoid" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.ca.title">Манёвр расхождения «что если»</h2>
+          <p class="card-subtitle" data-i18n="n2.ca.caption">Пробный манёвр как на САРП: на сколько отвернуть или до какой скорости сбавить ход, чтобы разойтись на заданной дистанции. С оценкой по МППСС.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="ca-own-course" data-i18n="n2.ca.own_course">Курс свой, °</label>
+              <input type="number" id="ca-own-course" value="0" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-own-speed" data-i18n="n2.ca.own_speed">Скорость своя, уз</label>
+              <input type="number" id="ca-own-speed" value="12" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-req-cpa" data-i18n="n2.ca.req_cpa">Требуемый CPA, мили</label>
+              <input type="number" id="ca-req-cpa" value="2" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-bearing" data-i18n="n2.ca.bearing">Пеленг на цель, °</label>
+              <input type="number" id="ca-bearing" value="45" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-range" data-i18n="n2.ca.range">Дистанция до цели, мили</label>
+              <input type="number" id="ca-range" value="8" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-tgt-course" data-i18n="n2.ca.tgt_course">Курс цели, °</label>
+              <input type="number" id="ca-tgt-course" value="270" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-tgt-speed" data-i18n="n2.ca.tgt_speed">Скорость цели, уз</label>
+              <input type="number" id="ca-tgt-speed" value="10" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-delay" data-i18n="n2.ca.delay">Манёвр через, мин</label>
+              <input type="number" id="ca-delay" value="3" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="ca-visibility" data-i18n="n2.ca.visibility">Видимость</label>
+              <select id="ca-visibility"><option value="good" data-i18n="n2.ca.vis.good">Суда видят друг друга</option><option value="restricted" data-i18n="n2.ca.vis.restricted">Ограниченная видимость</option></select>
+            </div>
+          </div>
+          <button class="btn-primary" id="ca-calc-btn" data-i18n="n2.ca.calc_btn">Подобрать манёвр</button>
+          <div class="result-row n2-results">
+            <div class="result" id="ca-box1">
+              <div class="result-label" id="ca-label1">—</div>
+              <div class="result-value" id="ca-value1">—</div>
+              <div class="field-hint" id="ca-detail1"></div>
+            </div>
+            <div class="result" id="ca-box2">
+              <div class="result-label" id="ca-label2">—</div>
+              <div class="result-value" id="ca-value2">—</div>
+              <div class="field-hint" id="ca-detail2"></div>
+            </div>
+            <div class="result" id="ca-box3">
+              <div class="result-label" id="ca-label3">—</div>
+              <div class="result-value" id="ca-value3">—</div>
+              <div class="field-hint" id="ca-detail3"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="ca-status" hidden></div>
+          <p class="n2-note" data-i18n="n2.ca.model_note">Манёвр считается мгновенным, как пробный манёвр САРП. Судну нужно время, чтобы лечь на новый курс, поэтому выполняйте его раньше и с запасом.</p>
+          <div class="result n2-steps" id="ca-steps-box">
+            <button class="steps-toggle" id="ca-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="ca-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="ca-figure" hidden></div><p class="n2-figcap" data-i18n="n2.ca.fig_note">Прокладка относительного движения, кольца — мили. Красный круг — требуемый CPA.</p></div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: parallel-index ===================== -->
+        <section class="calc-page n2-page" data-calc="parallel-index" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.pi.title">Параллельная индексация и опасный пеленг</h2>
+          <p class="card-subtitle" data-i18n="n2.pi.caption">Линия PI для экрана РЛС и ограждающие пеленг и дистанция: контроль места в узкости без постоянной прокладки.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="pi-course" data-i18n="n2.pi.course">Путь, °</label>
+              <input type="number" id="pi-course" value="0" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="pi-passing" data-i18n="n2.pi.passing">Траверзное расстояние до ориентира, мили</label>
+              <input type="number" id="pi-passing" value="1.2" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="pi-side" data-i18n="n2.pi.side">Ориентир по борту</label>
+              <select id="pi-side"><option value="starboard" data-i18n="n2.common.starboard">правый борт</option><option value="port" data-i18n="n2.common.port">левый борт</option></select>
+            </div>
+            <div class="field">
+              <label for="pi-danger" data-i18n="n2.pi.danger">Кромка опасности от линии пути, мили</label>
+              <input type="number" id="pi-danger" value="0.5" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="pi-danger-side" data-i18n="n2.pi.danger_side">Опасность по борту</label>
+              <select id="pi-danger-side"><option value="starboard" data-i18n="n2.common.starboard">правый борт</option><option value="port" data-i18n="n2.common.port">левый борт</option></select>
+            </div>
+            <div class="field">
+              <label for="pi-ahead" data-i18n="n2.pi.ahead">Ориентир впереди кромки опасности, мили (0 — без пеленга)</label>
+              <input type="number" id="pi-ahead" value="2" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="pi-scale" data-i18n="n2.pi.scale">Шкала РЛС, мили</label>
+              <input type="number" id="pi-scale" value="3" step="0.25" min="0" inputmode="decimal">
+            </div>
+          </div>
+          <button class="btn-primary" id="pi-calc-btn" data-i18n="n2.pi.calc_btn">Построить</button>
+          <div class="result-row n2-results">
+            <div class="result" id="pi-box1">
+              <div class="result-label" id="pi-label1">—</div>
+              <div class="result-value" id="pi-value1">—</div>
+              <div class="field-hint" id="pi-detail1"></div>
+            </div>
+            <div class="result" id="pi-box2">
+              <div class="result-label" id="pi-label2">—</div>
+              <div class="result-value" id="pi-value2">—</div>
+              <div class="field-hint" id="pi-detail2"></div>
+            </div>
+            <div class="result" id="pi-box3">
+              <div class="result-label" id="pi-label3">—</div>
+              <div class="result-value" id="pi-value3">—</div>
+              <div class="field-hint" id="pi-detail3"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="pi-status" hidden></div>
+          <p class="n2-note" data-i18n="n2.pi.how">Как пользоваться: проведите на РЛС линию на расстоянии PI параллельно пути. Пока эхо ориентира идёт по линии, судно на пути. Эхо сместилось внутрь линии (ближе к центру) — судно сносит в сторону ориентира; наружу — от него.</p>
+          <div class="result n2-steps" id="pi-steps-box">
+            <button class="steps-toggle" id="pi-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="pi-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="pi-figure" hidden></div><p class="n2-figcap" data-i18n="n2.pi.fig_note">Экран РЛС, стабилизация по пути вверх. Золото — линия PI, красный — опасная дистанция.</p></div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
 
         <!-- ===================== Снос течением/ветром ===================== -->
         <section class="calc-page" data-calc="drift" hidden>
@@ -1761,12 +1938,17 @@
 
         <nav class="calc-switcher">
           <button class="active" data-calc="ukc" data-i18n="app.tabs.ukc">Under Keel Clearance</button>
+          <button class="is-new" data-calc="mob" data-i18n="app.tabs.mob">Человек за бортом</button>
           <button data-calc="squat" data-i18n="app.tabs.squat">Squat</button>
           <button data-calc="tides" data-i18n="app.tabs.tides">Прилив</button>
+          <button class="is-new" data-calc="tide-window" data-i18n="app.tabs.tide_window">Окно по приливу</button>
           <button data-calc="roll-gm" data-i18n="app.tabs.roll_gm">Период качки → GM</button>
+          <button class="is-new" data-calc="roll-risk" data-i18n="app.tabs.roll_risk">Риск опасной качки</button>
           <button data-calc="blind-distance" data-i18n="app.tabs.blind_distance">Слепая зона по носу</button>
           <button data-calc="wheel-over" data-i18n="app.tabs.wheel_over">Точка начала поворота</button>
           <button data-calc="air-draft" data-i18n="app.tabs.air_draft">Проход под мостом</button>
+          <button class="is-new" data-calc="anchorage" data-i18n="app.tabs.anchorage">Якорная стоянка</button>
+          <button class="is-new" data-calc="mooring-wind" data-i18n="app.tabs.mooring_wind">Ветер у причала</button>
         </nav>
 
         <!-- ===================== Under Keel Clearance ===================== -->
@@ -1860,6 +2042,416 @@
           </div>
         </div>
         </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: mob ===================== -->
+        <section class="calc-page n2-page" data-calc="mob" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.mob.title">Человек за бортом</h2>
+          <p class="card-subtitle" data-i18n="n2.mob.caption">Какой манёвр выполнить, команды на руль и время возврата к месту падения для вашей скорости и циркуляции. По IAMSAR, том III.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="mob-speed" data-i18n="n2.mob.speed">Скорость, уз</label>
+              <input type="number" id="mob-speed" value="12" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mob-diameter" data-i18n="n2.mob.diameter">Тактический диаметр циркуляции, м</label>
+              <input type="number" id="mob-diameter" value="600" step="10" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mob-situation" data-i18n="n2.mob.situation">Ситуация</label>
+              <select id="mob-situation"><option value="immediate" data-i18n="n2.mob.sit.immediate">Падение замечено сразу</option><option value="delayed" data-i18n="n2.mob.sit.delayed">Замечено не сразу, сообщили</option><option value="missing" data-i18n="n2.mob.sit.missing">Человек пропал, хватились</option></select>
+            </div>
+            <div class="field">
+              <label for="mob-visibility" data-i18n="n2.mob.visibility">Видимость</label>
+              <select id="mob-visibility"><option value="day" data-i18n="n2.mob.vis.day">День, человек виден</option><option value="night" data-i18n="n2.mob.vis.night">Ночь или плохая видимость</option></select>
+            </div>
+            <div class="field">
+              <label for="mob-elapsed" data-i18n="n2.mob.elapsed">Прошло с момента падения, мин (0 — неизвестно)</label>
+              <input type="number" id="mob-elapsed" value="0" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mob-side" data-i18n="n2.mob.side">Борт падения</label>
+              <select id="mob-side"><option value="starboard" data-i18n="n2.common.starboard">правый борт</option><option value="port" data-i18n="n2.common.port">левый борт</option></select>
+            </div>
+          </div>
+          <button class="btn-primary" id="mob-calc-btn" data-i18n="n2.mob.calc_btn">Подобрать манёвр</button>
+          <div class="result-row n2-results">
+            <div class="result" id="mob-box1">
+              <div class="result-label" id="mob-label1">—</div>
+              <div class="result-value" id="mob-value1">—</div>
+              <div class="field-hint" id="mob-detail1"></div>
+            </div>
+            <div class="result" id="mob-box2">
+              <div class="result-label" id="mob-label2">—</div>
+              <div class="result-value" id="mob-value2">—</div>
+              <div class="field-hint" id="mob-detail2"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="mob-status" hidden></div>
+          <div class="n2-panel" id="mob-commands-box" hidden>
+            <p class="section-header" data-i18n="n2.mob.commands">Команды</p>
+            <ol class="n2-list" id="mob-commands"></ol>
+          </div>
+          <details class="expander n2-expander">
+            <summary data-i18n="n2.mob.first_actions">Первые действия (IAMSAR, том III)</summary>
+            <ol class="n2-list" id="mob-first-actions"></ol>
+          </details>
+          <p class="n2-note" data-i18n="n2.mob.model_note">Время рассчитано при постоянной скорости и радиусе циркуляции. На циркуляции судно теряет ход, поэтому на деле времени уйдёт больше. Точку отклонения 60°/240° уточняют для своего судна на учениях.</p>
+          <div class="result n2-steps" id="mob-steps-box">
+            <button class="steps-toggle" id="mob-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="mob-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="mob-figure" hidden></div><p class="n2-figcap" data-i18n="n2.common.figure_note">Схема для наглядности, построена по расчёту.</p></div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: tide-window ===================== -->
+        <section class="calc-page n2-page" data-calc="tide-window" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.tw.title">Окно прохода по приливу</h2>
+          <p class="card-subtitle" data-i18n="n2.tw.caption">Когда можно пройти бар или мелководье с нужным запасом под килем: прилив, squat и запас в одном расчёте.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="tdw-depth" data-i18n="n2.tw.depth">Глубина на карте, м</label>
+              <input type="number" id="tdw-depth" value="8" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="tdw-draft" data-i18n="n2.tw.draft">Осадка наибольшая, м</label>
+              <input type="number" id="tdw-draft" value="10.2" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="tdw-squat" data-i18n="n2.tw.squat">Squat, м</label>
+              <input type="number" id="tdw-squat" value="0.5" step="0.05" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="tdw-ukc" data-i18n="n2.tw.ukc">Требуемый запас под килем, м</label>
+              <input type="number" id="tdw-ukc" value="1.0" step="0.1" min="0" inputmode="decimal">
+            </div>
+          </div>
+          <p class="section-header" id="tdw-events-head" data-i18n="n2.tw.events">Малые и полные воды по порядку (из таблиц приливов)</p>
+          <div class="n2-tide-head"><span></span><span data-i18n="n2.tw.time">Время</span><span data-i18n="n2.tw.height">Высота, м</span></div>
+          <div class="n2-tide-events">
+              <div class="n2-tide-row"><span class="n2-tide-n"><span data-i18n="n2.tw.event">Вода</span> 1</span><input type="time" id="tdw-t1" value="00:30" aria-label="time 1"><input type="number" id="tdw-h1" value="0.6" step="0.1" inputmode="decimal" aria-label="height 1"></div>
+              <div class="n2-tide-row"><span class="n2-tide-n"><span data-i18n="n2.tw.event">Вода</span> 2</span><input type="time" id="tdw-t2" value="06:40" aria-label="time 2"><input type="number" id="tdw-h2" value="4.4" step="0.1" inputmode="decimal" aria-label="height 2"></div>
+              <div class="n2-tide-row"><span class="n2-tide-n"><span data-i18n="n2.tw.event">Вода</span> 3</span><input type="time" id="tdw-t3" value="12:55" aria-label="time 3"><input type="number" id="tdw-h3" value="0.7" step="0.1" inputmode="decimal" aria-label="height 3"></div>
+              <div class="n2-tide-row"><span class="n2-tide-n"><span data-i18n="n2.tw.event">Вода</span> 4</span><input type="time" id="tdw-t4" value="19:10" aria-label="time 4"><input type="number" id="tdw-h4" value="4.3" step="0.1" inputmode="decimal" aria-label="height 4"></div>
+          </div>
+          <div class="field-grid" hidden>
+          </div>
+          <button class="btn-primary" id="tdw-calc-btn" data-i18n="n2.tw.calc_btn">Найти окна</button>
+          <div class="result-row n2-results">
+            <div class="result" id="tdw-box1">
+              <div class="result-label" id="tdw-label1">—</div>
+              <div class="result-value" id="tdw-value1">—</div>
+              <div class="field-hint" id="tdw-detail1"></div>
+            </div>
+            <div class="result" id="tdw-box2">
+              <div class="result-label" id="tdw-label2">—</div>
+              <div class="result-value" id="tdw-value2">—</div>
+              <div class="field-hint" id="tdw-detail2"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="tdw-status" hidden></div>
+          <p class="n2-note" data-i18n="n2.tw.model_note">Метод косинуса годится для правильного полусуточного прилива. Для портов с неправильным приливом берите кривую из таблиц и учитывайте нагон и сгон.</p>
+          <div class="result n2-steps" id="tdw-steps-box">
+            <button class="steps-toggle" id="tdw-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="tdw-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="tdw-figure" hidden></div><p class="n2-figcap" data-i18n="n2.tw.fig_note">Косинусоида прилива между малой и полной водой. Золото — окна, пунктир — нужная высота.</p></div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: roll-risk ===================== -->
+        <section class="calc-page n2-page" data-calc="roll-risk" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.rr.title">Риск параметрической и синхронной качки</h2>
+          <p class="card-subtitle" data-i18n="n2.rr.caption">По циркуляру ИМО MSC.1/Circ.1228: попадают ли ваши курс и скорость в опасную зону и как из неё выйти.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="rr-roll-period" data-i18n="n2.rr.roll_period">Период бортовой качки Tr, с</label>
+              <input type="number" id="rr-roll-period" value="22" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rr-length" data-i18n="n2.rr.length">Длина судна L, м</label>
+              <input type="number" id="rr-length" value="200" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rr-speed" data-i18n="n2.rr.speed">Скорость, уз</label>
+              <input type="number" id="rr-speed" value="15" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rr-course" data-i18n="n2.rr.course">Курс, °</label>
+              <input type="number" id="rr-course" value="0" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rr-wave-from" data-i18n="n2.rr.wave_from">Волнение идёт с направления, °</label>
+              <input type="number" id="rr-wave-from" value="180" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rr-wave-period" data-i18n="n2.rr.wave_period">Период волны Tw, с</label>
+              <input type="number" id="rr-wave-period" value="12" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rr-wave-height" data-i18n="n2.rr.wave_height">Высота волны, м (0 — не учитывать)</label>
+              <input type="number" id="rr-wave-height" value="6" step="0.5" min="0" inputmode="decimal">
+            </div>
+          </div>
+          <button class="btn-primary" id="rr-calc-btn" data-i18n="n2.rr.calc_btn">Оценить риск</button>
+          <div class="result-row n2-results">
+            <div class="result" id="rr-box1">
+              <div class="result-label" id="rr-label1">—</div>
+              <div class="result-value" id="rr-value1">—</div>
+              <div class="field-hint" id="rr-detail1"></div>
+            </div>
+            <div class="result" id="rr-box2">
+              <div class="result-label" id="rr-label2">—</div>
+              <div class="result-value" id="rr-value2">—</div>
+              <div class="field-hint" id="rr-detail2"></div>
+            </div>
+            <div class="result" id="rr-box3">
+              <div class="result-label" id="rr-label3">—</div>
+              <div class="result-value" id="rr-value3">—</div>
+              <div class="field-hint" id="rr-detail3"></div>
+            </div>
+            <div class="result" id="rr-box4">
+              <div class="result-label" id="rr-label4">—</div>
+              <div class="result-value" id="rr-value4">—</div>
+              <div class="field-hint" id="rr-detail4"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="rr-status" hidden></div>
+          <p class="n2-note" data-i18n="n2.rr.where_tr">Tr — из «Информации об остойчивости», замера периода качки или калькулятора «Период качки → GM».</p>
+          <p class="n2-note" data-i18n="n2.rr.tolerance_note">Циркуляр не задаёт допуск к «Te ≈ Tr». В приложении: отклонение до 10 % — высокий риск, до 25 % — повышенный.</p>
+          <div class="result n2-steps" id="rr-steps-box">
+            <button class="steps-toggle" id="rr-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="rr-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="rr-figure" hidden></div><p class="n2-figcap" data-i18n="n2.rr.fig_note">0° — волна в нос, 180° — в корму. Кольца — скорость, уз.</p></div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: mooring-wind ===================== -->
+        <section class="calc-page n2-page" data-calc="mooring-wind" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.mw.title">Ветровая нагрузка у причала</h2>
+          <p class="card-subtitle" data-i18n="n2.mw.caption">Держат ли швартовы: сила ветра и течения на корпус, нагрузка на концы, предельный ветер и нужная тяга буксира. Упрощённая оценка по формулам OCIMF.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="mw-lateral" data-i18n="n2.mw.lateral">Боковая парусность, м²</label>
+              <input type="number" id="mw-lateral" value="2500" step="10" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-frontal" data-i18n="n2.mw.frontal">Лобовая парусность, м²</label>
+              <input type="number" id="mw-frontal" value="600" step="10" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-wind" data-i18n="n2.mw.wind">Ветер средний, уз</label>
+              <input type="number" id="mw-wind" value="25" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-gust" data-i18n="n2.mw.gust">Порывы, уз</label>
+              <input type="number" id="mw-gust" value="35" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-wind-angle" data-i18n="n2.mw.wind_angle">Курсовой угол ветра, ° (90 — на траверз)</label>
+              <input type="number" id="mw-wind-angle" value="90" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-underwater" data-i18n="n2.mw.underwater">Площадь подводной части (L × d), м²</label>
+              <input type="number" id="mw-underwater" value="1500" step="10" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-current" data-i18n="n2.mw.current">Течение, уз</label>
+              <input type="number" id="mw-current" value="1" step="0.1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-current-angle" data-i18n="n2.mw.current_angle">Курсовой угол течения, °</label>
+              <input type="number" id="mw-current-angle" value="90" step="1" min="0" max="360" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-breast" data-i18n="n2.mw.breast">Прижимных концов (работают поперёк)</label>
+              <input type="number" id="mw-breast" value="4" step="1" min="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="mw-springs" data-i18n="n2.mw.springs">Шпрингов</label>
+              <input type="number" id="mw-springs" value="4" step="1" min="0" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="mw-mbl" data-i18n="n2.mw.mbl">Разрывная нагрузка конца (MBL), т</label>
+              <input type="number" id="mw-mbl" value="60" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-allow" data-i18n="n2.mw.allow">Допустимо, % MBL</label>
+              <input type="number" id="mw-allow" value="50" step="1" min="1" max="100" inputmode="decimal">
+            </div>
+          </div>
+          <button class="btn-primary" id="mw-calc-btn" data-i18n="n2.mw.calc_btn">Проверить швартовку</button>
+          <div class="result-row n2-results">
+            <div class="result" id="mw-box1">
+              <div class="result-label" id="mw-label1">—</div>
+              <div class="result-value" id="mw-value1">—</div>
+              <div class="field-hint" id="mw-detail1"></div>
+            </div>
+            <div class="result" id="mw-box2">
+              <div class="result-label" id="mw-label2">—</div>
+              <div class="result-value" id="mw-value2">—</div>
+              <div class="field-hint" id="mw-detail2"></div>
+            </div>
+            <div class="result" id="mw-box3">
+              <div class="result-label" id="mw-label3">—</div>
+              <div class="result-value" id="mw-value3">—</div>
+              <div class="field-hint" id="mw-detail3"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="mw-status" hidden></div>
+          <details class="expander n2-expander">
+            <summary data-i18n="n2.mw.coeffs">Коэффициенты (для своего судна)</summary>
+            <div class="field-grid">
+            <div class="field">
+              <label for="mw-cy-wind" data-i18n="n2.mw.cy_wind">Cy ветра</label>
+              <input type="number" id="mw-cy-wind" value="0.9" step="0.05" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-cx-wind" data-i18n="n2.mw.cx_wind">Cx ветра</label>
+              <input type="number" id="mw-cx-wind" value="0.7" step="0.05" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="mw-cy-current" data-i18n="n2.mw.cy_current">Cy течения</label>
+              <input type="number" id="mw-cy-current" value="0.6" step="0.05" min="0" inputmode="decimal">
+            </div>
+            </div>
+          </details>
+          <p class="n2-note" data-i18n="n2.mw.model_note">Оценка: нагрузка делится поровну между концами. На деле концы нагружены неравномерно, полный расчёт — по OCIMF MEG4. Коэффициенты Cy, Cx уточняйте по данным своего судна; на мелководье сила течения растёт в разы.</p>
+          <div class="result n2-steps" id="mw-steps-box">
+            <button class="steps-toggle" id="mw-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="mw-steps-list"></div>
+          </div>
+          </div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.0: anchorage ===================== -->
+        <section class="calc-page n2-page" data-calc="anchorage" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n2.an.title">Якорная стоянка</h2>
+          <p class="card-subtitle" data-i18n="n2.an.caption">Радиус циркуляции на якоре, проверка места до соседей и опасностей, радиус якорной тревоги GPS.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="an-depth" data-i18n="n2.an.depth">Глубина, м</label>
+              <input type="number" id="an-depth" value="20" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="an-hawse" data-i18n="n2.an.hawse">Высота клюза над водой, м</label>
+              <input type="number" id="an-hawse" value="5" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="an-shackles" data-i18n="n2.an.shackles">Вытравлено смычек (1 смычка = 27,5 м)</label>
+              <input type="number" id="an-shackles" value="7" step="0.5" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="an-loa" data-i18n="n2.an.loa">Длина судна LOA, м</label>
+              <input type="number" id="an-loa" value="180" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="an-gps" data-i18n="n2.an.gps">От клюза до антенны GPS, м</label>
+              <input type="number" id="an-gps" value="150" step="1" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="an-danger" data-i18n="n2.an.danger">От якоря до опасности, м (0 — нет)</label>
+              <input type="number" id="an-danger" value="600" step="10" min="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="an-margin" data-i18n="n2.an.margin">Запас безопасности, м</label>
+              <input type="number" id="an-margin" value="50" step="10" min="0" inputmode="decimal">
+            </div>
+          </div>
+          <p class="section-header" data-i18n="n2.an.neighbours">Соседние суда</p>
+          <div class="n2-nb-head"><span data-i18n="n2.an.n_name">Судно</span><span data-i18n="n2.an.n_dist">До его якоря, м</span><span data-i18n="n2.an.n_radius">Его радиус, м</span></div>
+          <div class="n2-nb">
+              <div class="n2-nb-row"><input type="text" id="an-n1-name" value="Alpha" aria-label="ship 1"><input type="number" id="an-n1-dist" value="800" step="10" min="0" inputmode="decimal" aria-label="distance 1"><input type="number" id="an-n1-radius" value="390" step="10" min="0" inputmode="decimal" aria-label="radius 1"></div>
+              <div class="n2-nb-row"><input type="text" id="an-n2-name" value="" aria-label="ship 2"><input type="number" id="an-n2-dist" value="" step="10" min="0" inputmode="decimal" aria-label="distance 2"><input type="number" id="an-n2-radius" value="" step="10" min="0" inputmode="decimal" aria-label="radius 2"></div>
+              <div class="n2-nb-row"><input type="text" id="an-n3-name" value="" aria-label="ship 3"><input type="number" id="an-n3-dist" value="" step="10" min="0" inputmode="decimal" aria-label="distance 3"><input type="number" id="an-n3-radius" value="" step="10" min="0" inputmode="decimal" aria-label="radius 3"></div>
+          </div>
+          <div class="field-grid" hidden>
+          </div>
+          <button class="btn-primary" id="an-calc-btn" data-i18n="n2.an.calc_btn">Проверить место</button>
+          <div class="result-row n2-results">
+            <div class="result" id="an-box1">
+              <div class="result-label" id="an-label1">—</div>
+              <div class="result-value" id="an-value1">—</div>
+              <div class="field-hint" id="an-detail1"></div>
+            </div>
+            <div class="result" id="an-box2">
+              <div class="result-label" id="an-label2">—</div>
+              <div class="result-value" id="an-value2">—</div>
+              <div class="field-hint" id="an-detail2"></div>
+            </div>
+          </div>
+          <div class="n2-status" id="an-status" hidden></div>
+          <p class="n2-note" data-i18n="n2.an.watch">Для контроля: возьмите пеленг и дистанцию на 2–3 ориентира сразу после постановки, ставьте якорную тревогу GPS с этим радиусом. Пеленги, которые не меняются, — признак того, что якорь держит.</p>
+          <p class="n2-note" data-i18n="n2.an.model_note">Цепь считается натянутой прямой — оценка радиуса с запасом. При шторме радиус ближе к расчётному, в штиль меньше.</p>
+          <div class="result n2-steps" id="an-steps-box">
+            <button class="steps-toggle" id="an-steps-toggle">
+              <span class="chevron">›</span>
+              <span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span>
+            </button>
+            <div class="steps-list" id="an-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="an-figure" hidden></div><p class="n2-figcap" data-i18n="n2.an.fig_note">Схема в масштабе: круг своего судна, соседи и опасность.</p></div>
+          </div>
+          <div class="disclaimer">
+            <span class="dot"></span>
+            <span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span>
+          </div>
+        </div>
+        </section>
+
 
         <!-- ===================== Squat ===================== -->
         <section class="calc-page" data-calc="squat" hidden>
@@ -3050,6 +3642,29 @@
         <!-- ===================== /Группа "Грузовые операции" =================== -->
 
         <!-- ===================== Группа "Теория и справочник" ===================== -->
+        <!-- ===================== AZIMUTH Navigator 2.0: Экзамены =====================
+             Вопросы — exam/questions.json, логика и режимы — js/exam.js. -->
+        <div class="group-content" data-group="exam" hidden>
+          <section class="exam-page" id="exam-page">
+            <div class="card">
+              <h2 class="card-title" data-i18n="exam.title">Экзамены</h2>
+              <p class="card-subtitle" data-i18n="exam.caption">Вопросы по первоисточникам с пояснением и ссылкой на теорию, экзамен на время и расчётные задачи с пошаговым решением.</p>
+              <div class="segmented exam-modes" id="exam-mode-switch">
+                <button type="button" class="active" data-mode="train" data-i18n="exam.mode.train">Тренировка</button>
+                <button type="button" data-mode="timed" data-i18n="exam.mode.timed">Экзамен на время</button>
+                <button type="button" data-mode="mistakes" data-i18n="exam.mode.mistakes">Мои ошибки</button>
+                <button type="button" data-mode="tasks" data-i18n="exam.mode.tasks">Расчётные задачи</button>
+                <button type="button" data-mode="stats" data-i18n="exam.mode.stats">Статистика</button>
+              </div>
+              <div id="exam-body" class="exam-body"></div>
+              <div class="disclaimer">
+                <span class="dot"></span>
+                <span data-i18n="exam.disclaimer">Учебный материал. Перед экзаменом сверяйтесь с действующими редакциями МППСС, СОЛАС, МСС, SMCP и Кодекса ОСПС.</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
         <div class="group-content" data-group="theory" hidden>
         <div class="card">
           <h2 class="card-title" data-i18n="theory.subheader">Теория</h2>
@@ -3197,27 +3812,29 @@
        грузит остальные свои файлы (.wasm/.zip) через fetch(), и sw.js
        кэширует их все одинаково (см. PYODIDE_URL_PREFIX в sw.js). -->
   <script src="vendor/pyodide/pyodide.js"></script>
-  <script src="js/i18n.js?v=55"></script>
-  <script src="js/pyodide-bridge.js?v=55"></script>
-  <script src="js/docx-writer.js?v=55"></script>
-  <script src="js/colregs-scenes.js?v=55"></script>
-  <script src="js/theory-scenes.js?v=55"></script>
-  <script src="js/colregs-trainer.js?v=55"></script>
-  <script src="js/home.js?v=55"></script>
-  <script src="js/scroll-ui.js?v=55"></script>
-  <script src="vendor/tweetnacl/nacl-fast.min.js?v=55"></script>
-  <script src="js/license.js?v=55"></script>
-  <script src="js/ios.js?v=55"></script>
-  <script src="js/legal.js?v=55"></script>
-  <script src="js/app.js?v=55"></script>
-  <script src="js/steps-en.js?v=55"></script>
-  <script src="js/calculators.js?v=55"></script>
-  <script src="js/ship-profile.js?v=55"></script>
-  <script src="js/navigation-aids.js?v=55"></script>
-  <script src="js/compass-diagram.js?v=55"></script>
-  <script src="js/word-translator.js?v=55"></script>
-  <script src="js/light-configurations.js?v=55"></script>
-  <script src="js/ship-light-view.js?v=55"></script>
-  <script src="js/lights-360.js?v=55"></script>
+  <script src="js/i18n.js?v=57"></script>
+  <script src="js/pyodide-bridge.js?v=57"></script>
+  <script src="js/docx-writer.js?v=57"></script>
+  <script src="js/colregs-scenes.js?v=57"></script>
+  <script src="js/theory-scenes.js?v=57"></script>
+  <script src="js/colregs-trainer.js?v=57"></script>
+  <script src="js/home.js?v=57"></script>
+  <script src="js/scroll-ui.js?v=57"></script>
+  <script src="vendor/tweetnacl/nacl-fast.min.js?v=57"></script>
+  <script src="js/license.js?v=57"></script>
+  <script src="js/ios.js?v=57"></script>
+  <script src="js/legal.js?v=57"></script>
+  <script src="js/app.js?v=57"></script>
+  <script src="js/steps-en.js?v=57"></script>
+  <script src="js/calculators.js?v=57"></script>
+  <script src="js/navigator2.js?v=57"></script>
+  <script src="js/exam.js?v=57"></script>
+  <script src="js/ship-profile.js?v=57"></script>
+  <script src="js/navigation-aids.js?v=57"></script>
+  <script src="js/compass-diagram.js?v=57"></script>
+  <script src="js/word-translator.js?v=57"></script>
+  <script src="js/light-configurations.js?v=57"></script>
+  <script src="js/ship-light-view.js?v=57"></script>
+  <script src="js/lights-360.js?v=57"></script>
 </body>
 </html>

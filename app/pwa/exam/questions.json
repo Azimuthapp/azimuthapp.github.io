@@ -1,0 +1,3642 @@
+{
+ "version": 1,
+ "topics": [
+  "colregs",
+  "lights",
+  "iala",
+  "gmdss",
+  "smcp",
+  "flags",
+  "meteo",
+  "isps"
+ ],
+ "questions": [
+  {
+   "id": "colregs-01",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Какое судно по Правилу 3 называется «лишённым возможности управляться»?",
+    "options": [
+     "Судно, которое в силу исключительных обстоятельств не может маневрировать, как требуют Правила, и поэтому не может уступить дорогу",
+     "Судно, занятое тралением мин",
+     "Судно, которое из-за своей осадки может следовать только по фарватеру",
+     "Любое судно, стоящее на якоре"
+    ],
+    "explain": "Правило 3(f): «лишённое возможности управляться» — судно, которое в силу каких-либо исключительных обстоятельств не способно маневрировать, как требуется Правилами, и поэтому не может уступить дорогу другому судну.",
+    "ref_label": "Правило 3. Общие определения"
+   },
+   "en": {
+    "q": "Under Rule 3, what is a «vessel not under command»?",
+    "options": [
+     "A vessel which through some exceptional circumstance is unable to manoeuvre as required by the Rules and is therefore unable to keep out of the way",
+     "A vessel engaged in mine clearance operations",
+     "A vessel which because of her draught can only navigate within a channel",
+     "Any vessel at anchor"
+    ],
+    "explain": "Rule 3(f): a vessel not under command is one which through some exceptional circumstance is unable to manoeuvre as required by these Rules and is therefore unable to keep out of the way of another vessel.",
+    "ref_label": "Rule 3. General definitions"
+   }
+  },
+  {
+   "id": "colregs-02",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Когда судно считается «на ходу» по Правилу 3?",
+    "options": [
+     "Когда оно не стоит на якоре, не ошвартовано к берегу и не сидит на мели",
+     "Только когда оно имеет ход относительно воды",
+     "Только когда работает главный двигатель",
+     "Когда оно движется относительно грунта со скоростью более 1 узла"
+    ],
+    "explain": "Правило 3(i): судно «на ходу» — судно, которое не стоит на якоре, не ошвартовано к берегу и не сидит на мели. Судно может быть на ходу и без хода относительно воды (например, в дрейфе).",
+    "ref_label": "Правило 3. Общие определения"
+   },
+   "en": {
+    "q": "When is a vessel «underway» under Rule 3?",
+    "options": [
+     "When she is not at anchor, or made fast to the shore, or aground",
+     "Only when she is making way through the water",
+     "Only when her main engine is running",
+     "When she is moving over the ground at more than 1 knot"
+    ],
+    "explain": "Rule 3(i): «underway» means that a vessel is not at anchor, or made fast to the shore, or aground. A vessel can be underway without making way (e.g. drifting).",
+    "ref_label": "Rule 3. General definitions"
+   }
+  },
+  {
+   "id": "colregs-03",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Что такое «ограниченная видимость» по Правилу 3?",
+    "options": [
+     "Любые условия, при которых видимость ограничена из-за тумана, мглы, снегопада, сильного ливня, песчаной бури или по другим подобным причинам",
+     "Тёмное время суток от захода до восхода солнца",
+     "Видимость менее 2 миль независимо от причины",
+     "Только туман, при котором не видно бака с мостика"
+    ],
+    "explain": "Правило 3(l): ограниченная видимость — любые условия, при которых видимость ограничена из-за тумана, мглы, снегопада, сильного ливня, песчаных бурь или по другим подобным причинам. Числового порога Правила не устанавливают, ночь сама по себе ограниченной видимостью не является.",
+    "ref_label": "Правило 3. Общие определения"
+   },
+   "en": {
+    "q": "What is «restricted visibility» under Rule 3?",
+    "options": [
+     "Any condition in which visibility is restricted by fog, mist, falling snow, heavy rainstorms, sandstorms or any other similar causes",
+     "The hours of darkness between sunset and sunrise",
+     "Visibility of less than 2 miles for any reason",
+     "Only fog so thick that the forecastle cannot be seen from the bridge"
+    ],
+    "explain": "Rule 3(l): restricted visibility means any condition in which visibility is restricted by fog, mist, falling snow, heavy rainstorms, sandstorms or any other similar causes. The Rules set no numerical limit, and darkness alone is not restricted visibility.",
+    "ref_label": "Rule 3. General definitions"
+   }
+  },
+  {
+   "id": "colregs-04",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 4
+   },
+   "ru": {
+    "q": "Как должно вестись наблюдение по Правилу 5?",
+    "options": [
+     "Постоянно, зрительно и на слух, а также всеми имеющимися средствами, соответствующими обстоятельствам",
+     "Только радиолокатором, если он исправен",
+     "Зрительно, а радар включается только при ограниченной видимости",
+     "Только в тёмное время суток и в узкостях"
+    ],
+    "explain": "Правило 5: каждое судно должно постоянно вести надлежащее зрительное и слуховое наблюдение, а также использовать все имеющиеся средства, соответствующие обстоятельствам и условиям, чтобы полностью оценить ситуацию и опасность столкновения.",
+    "ref_label": "Правило 5. Наблюдение"
+   },
+   "en": {
+    "q": "How must a look-out be kept under Rule 5?",
+    "options": [
+     "At all times, by sight and hearing as well as by all available means appropriate to the circumstances",
+     "By radar only, if radar is operational",
+     "By sight, with radar switched on only in restricted visibility",
+     "Only at night and in narrow channels"
+    ],
+    "explain": "Rule 5: every vessel shall at all times maintain a proper look-out by sight and hearing as well as by all available means appropriate in the prevailing circumstances and conditions so as to make a full appraisal of the situation and of the risk of collision.",
+    "ref_label": "Rule 5. Look-out"
+   }
+  },
+  {
+   "id": "colregs-05",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Какой фактор Правило 6 НЕ называет при выборе безопасной скорости?",
+    "options": [
+     "Время прибытия в порт по графику судовладельца",
+     "Состояние видимости",
+     "Интенсивность движения, включая скопления рыболовных судов",
+     "Соотношение осадки и имеющихся глубин"
+    ],
+    "explain": "Правило 6 перечисляет: видимость, интенсивность движения, маневренные качества судна, фоновое освещение ночью, ветер, волнение и течение, близость навигационных опасностей, соотношение осадки и глубины, а для судов с радаром — его характеристики. Коммерческий график в этом перечне нет.",
+    "ref_label": "Правило 6. Безопасная скорость"
+   },
+   "en": {
+    "q": "Which factor is NOT listed in Rule 6 for determining a safe speed?",
+    "options": [
+     "The owner's scheduled time of arrival in port",
+     "The state of visibility",
+     "The traffic density including concentrations of fishing vessels",
+     "The draught in relation to the available depth of water"
+    ],
+    "explain": "Rule 6 lists visibility, traffic density, manoeuvrability, background light at night, wind, sea and current, proximity of navigational hazards, draught versus depth, and radar characteristics for vessels with radar. A commercial schedule is not a factor.",
+    "ref_label": "Rule 6. Safe speed"
+   }
+  },
+  {
+   "id": "colregs-06",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Какой признак, по Правилу 7, указывает на существование опасности столкновения?",
+    "options": [
+     "Компасный пеленг приближающегося судна заметно не изменяется",
+     "Дистанция до судна больше 6 миль",
+     "Судно видно только по радару",
+     "У судна виден только кормовой огонь"
+    ],
+    "explain": "Правило 7(d)(i): опасность столкновения считается существующей, если компасный пеленг приближающегося судна заметно не изменяется. Пункт (ii) добавляет: она может существовать и при заметном изменении пеленга, особенно при сближении с очень большим судном, буксиром или на близком расстоянии.",
+    "ref_label": "Правило 7. Опасность столкновения"
+   },
+   "en": {
+    "q": "Under Rule 7, which sign indicates that risk of collision exists?",
+    "options": [
+     "The compass bearing of an approaching vessel does not appreciably change",
+     "The range to the vessel is more than 6 miles",
+     "The vessel is detected by radar only",
+     "Only the vessel's sternlight is visible"
+    ],
+    "explain": "Rule 7(d)(i): risk of collision shall be deemed to exist if the compass bearing of an approaching vessel does not appreciably change. Sub-paragraph (ii) adds that it may sometimes exist even when an appreciable bearing change is evident, particularly when approaching a very large vessel, a tow or a vessel at close range.",
+    "ref_label": "Rule 7. Risk of collision"
+   }
+  },
+  {
+   "id": "colregs-07",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Что запрещает Правило 7(c)?",
+    "options": [
+     "Делать предположения на основании недостаточной информации, особенно недостаточной радиолокационной",
+     "Использовать радар для оценки опасности столкновения в ясную погоду",
+     "Брать пеленги по гирокомпасу",
+     "Менять скорость, пока не определена опасность столкновения"
+    ],
+    "explain": "Правило 7(c): не следует делать предположений на основании недостаточной информации, особенно недостаточной радиолокационной информации.",
+    "ref_label": "Правило 7. Опасность столкновения"
+   },
+   "en": {
+    "q": "What does Rule 7(c) prohibit?",
+    "options": [
+     "Making assumptions on the basis of scanty information, especially scanty radar information",
+     "Using radar to assess risk of collision in clear weather",
+     "Taking bearings with a gyro compass",
+     "Changing speed before risk of collision is determined"
+    ],
+    "explain": "Rule 7(c): assumptions shall not be made on the basis of scanty information, especially scanty radar information.",
+    "ref_label": "Rule 7. Risk of collision"
+   }
+  },
+  {
+   "id": "colregs-08",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 7
+   },
+   "ru": {
+    "q": "Каким должно быть изменение курса для предупреждения столкновения по Правилу 8?",
+    "options": [
+     "Достаточно большим, чтобы его легко обнаружило другое судно; следует избегать ряда последовательных небольших изменений",
+     "Не более 10°, чтобы не сбить с толку другое судно",
+     "Только влево, чтобы разойтись правыми бортами",
+     "Плавным — несколько изменений по 5°"
+    ],
+    "explain": "Правило 8(b): любое изменение курса и/или скорости должно быть, если позволяют обстоятельства, достаточно большим, чтобы его легко обнаружило другое судно визуально или с помощью радара; следует избегать ряда последовательных небольших изменений курса и/или скорости.",
+    "ref_label": "Правило 8. Действия для предупреждения столкновения"
+   },
+   "en": {
+    "q": "What kind of alteration of course to avoid collision does Rule 8 require?",
+    "options": [
+     "Large enough to be readily apparent to another vessel; a succession of small alterations should be avoided",
+     "No more than 10° so as not to confuse the other vessel",
+     "Always to port so as to pass starboard to starboard",
+     "Gradual — several alterations of 5°"
+    ],
+    "explain": "Rule 8(b): any alteration of course and/or speed shall, if the circumstances admit, be large enough to be readily apparent to another vessel observing visually or by radar; a succession of small alterations should be avoided.",
+    "ref_label": "Rule 8. Action to avoid collision"
+   }
+  },
+  {
+   "id": "colregs-09",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Что Правило 9 требует от судна длиной менее 20 м и от парусного судна в узкости?",
+    "options": [
+     "Не затруднять движение судна, которое может безопасно плавать только в пределах узкого прохода",
+     "Держаться левой стороны прохода",
+     "Становиться на якорь при подходе любого крупного судна",
+     "Подавать один продолжительный звук каждые 2 минуты"
+    ],
+    "explain": "Правило 9(b): судно длиной менее 20 м или парусное судно не должно затруднять движение судна, которое может безопасно следовать только в пределах узкого прохода или фарватера.",
+    "ref_label": "Правило 9. Плавание в узкостях"
+   },
+   "en": {
+    "q": "What does Rule 9 require of a vessel of less than 20 m or a sailing vessel in a narrow channel?",
+    "options": [
+     "Not to impede the passage of a vessel which can safely navigate only within the channel",
+     "To keep to the port side of the channel",
+     "To anchor whenever a large vessel approaches",
+     "To sound one prolonged blast every 2 minutes"
+    ],
+    "explain": "Rule 9(b): a vessel of less than 20 metres in length or a sailing vessel shall not impede the passage of a vessel which can safely navigate only within a narrow channel or fairway.",
+    "ref_label": "Rule 9. Narrow channels"
+   }
+  },
+  {
+   "id": "colregs-10",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 9
+   },
+   "ru": {
+    "q": "Как судно должно пересекать полосу движения системы разделения движения (Правило 10)?",
+    "options": [
+     "Курсом, по возможности перпендикулярным общему направлению потока",
+     "Под углом не более 45° к направлению потока",
+     "Только через зону разделения",
+     "Курсом, параллельным потоку, до ближайшего выхода"
+    ],
+    "explain": "Правило 10(c): судно, по возможности, должно избегать пересечения полос движения, но если оно вынуждено это сделать, то должно пересекать их курсом, по возможности перпендикулярным к общему направлению потока движения.",
+    "ref_label": "Правило 10. Плавание по системам разделения движения"
+   },
+   "en": {
+    "q": "How should a vessel cross a traffic lane of a traffic separation scheme (Rule 10)?",
+    "options": [
+     "On a heading as nearly as practicable at right angles to the general direction of traffic flow",
+     "At an angle of no more than 45° to the traffic flow",
+     "Only through the separation zone",
+     "Parallel to the flow until the nearest exit"
+    ],
+    "explain": "Rule 10(c): a vessel shall, so far as practicable, avoid crossing traffic lanes but if obliged to do so shall cross on a heading as nearly as practicable at right angles to the general direction of traffic flow.",
+    "ref_label": "Rule 10. Traffic separation schemes"
+   }
+  },
+  {
+   "id": "colregs-11",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 12
+   },
+   "ru": {
+    "q": "Когда судно считается обгоняющим (Правило 13)?",
+    "options": [
+     "Когда оно подходит к другому судну с направления более 22,5° позади его траверза",
+     "Когда его скорость больше скорости другого судна",
+     "Когда оно подходит с любого направления позади траверза",
+     "Когда другое судно видно у него справа по носу"
+    ],
+    "explain": "Правило 13(b): судно считается обгоняющим, когда оно подходит к другому судну с направления более 22,5° позади траверза последнего, т. е. ночью видит только его кормовой огонь и не видит бортовых.",
+    "ref_label": "Правило 13. Обгон"
+   },
+   "en": {
+    "q": "When is a vessel deemed to be overtaking (Rule 13)?",
+    "options": [
+     "When coming up with another vessel from a direction more than 22.5° abaft her beam",
+     "When her speed is greater than that of the other vessel",
+     "When approaching from any direction abaft the beam",
+     "When the other vessel is seen on her starboard bow"
+    ],
+    "explain": "Rule 13(b): a vessel shall be deemed to be overtaking when coming up with another vessel from a direction more than 22.5 degrees abaft her beam, so that at night she would be able to see only the sternlight of that vessel but neither of her sidelights.",
+    "ref_label": "Rule 13. Overtaking"
+   }
+  },
+  {
+   "id": "colregs-12",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 12
+   },
+   "ru": {
+    "q": "Обгоняющее судно в ходе обгона оказалось на пересекающемся курсе. Что требует Правило 13?",
+    "options": [
+     "Продолжать уступать дорогу, пока оно окончательно не пройдёт и не будет чисто",
+     "Действовать по Правилу 15 как пересекающее судно",
+     "Сохранять курс и скорость — теперь дорогу уступает обгоняемое",
+     "Подать пять коротких звуков и остановиться"
+    ],
+    "explain": "Правило 13(d): последующее изменение пеленга не делает обгоняющее судно пересекающим курс другого и не освобождает его от обязанности уступать дорогу обгоняемому, пока оно окончательно не пройдёт и не оставит его позади.",
+    "ref_label": "Правило 13. Обгон"
+   },
+   "en": {
+    "q": "An overtaking vessel finds herself on a crossing course during the manoeuvre. What does Rule 13 require?",
+    "options": [
+     "To keep out of the way until she is finally past and clear",
+     "To act under Rule 15 as a crossing vessel",
+     "To keep her course and speed, as the overtaken vessel now gives way",
+     "To sound five short blasts and stop"
+    ],
+    "explain": "Rule 13(d): any subsequent alteration of the bearing shall not make the overtaking vessel a crossing vessel or relieve her of the duty of keeping clear of the overtaken vessel until she is finally past and clear.",
+    "ref_label": "Rule 13. Overtaking"
+   }
+  },
+  {
+   "id": "colregs-13",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 13
+   },
+   "ru": {
+    "q": "Два судна с механическим двигателем идут прямо или почти прямо друг на друга. Что требует Правило 14?",
+    "options": [
+     "Каждое изменяет курс вправо, чтобы они разошлись левыми бортами",
+     "Каждое изменяет курс влево, чтобы разойтись правыми бортами",
+     "Уступает дорогу судно меньшего размера",
+     "Оба застопоривают машины"
+    ],
+    "explain": "Правило 14(a): когда два судна с механическим двигателем идут прямо или почти прямо друг на друга так, что возникает опасность столкновения, каждое из них должно изменить курс вправо, чтобы они разошлись левыми бортами.",
+    "ref_label": "Правило 14. Ситуация сближения судов, идущих прямо друг на друга"
+   },
+   "en": {
+    "q": "Two power-driven vessels meet on reciprocal or nearly reciprocal courses. What does Rule 14 require?",
+    "options": [
+     "Each shall alter course to starboard so that each passes on the port side of the other",
+     "Each shall alter course to port to pass starboard to starboard",
+     "The smaller vessel gives way",
+     "Both stop their engines"
+    ],
+    "explain": "Rule 14(a): when two power-driven vessels are meeting on reciprocal or nearly reciprocal courses so as to involve risk of collision each shall alter her course to starboard so that each shall pass on the port side of the other.",
+    "ref_label": "Rule 14. Head-on situation"
+   }
+  },
+  {
+   "id": "colregs-14",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 14
+   },
+   "ru": {
+    "q": "Курсы двух судов с механическим двигателем пересекаются. Какое судно уступает дорогу (Правило 15)?",
+    "options": [
+     "То, которое видит другое судно со своей правой стороны",
+     "То, которое видит другое судно со своей левой стороны",
+     "Судно с меньшей скоростью",
+     "Судно, которое заметило другое позже"
+    ],
+    "explain": "Правило 15: судно, которое имеет другое судно со своей правой стороны, должно уступить ему дорогу и, если позволяют обстоятельства, избегать пересечения курса другого судна по его носу.",
+    "ref_label": "Правило 15. Ситуация пересечения курсов"
+   },
+   "en": {
+    "q": "Two power-driven vessels are crossing. Which one gives way (Rule 15)?",
+    "options": [
+     "The vessel which has the other on her own starboard side",
+     "The vessel which has the other on her own port side",
+     "The slower vessel",
+     "The vessel which sighted the other later"
+    ],
+    "explain": "Rule 15: the vessel which has the other on her own starboard side shall keep out of the way and shall, if the circumstances of the case admit, avoid crossing ahead of the other vessel.",
+    "ref_label": "Rule 15. Crossing situation"
+   }
+  },
+  {
+   "id": "colregs-15",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 16
+   },
+   "ru": {
+    "q": "Когда судно, которому уступают дорогу, может предпринять действия своим манёвром (Правило 17(a)(ii))?",
+    "options": [
+     "Как только станет очевидно, что судно, обязанное уступить дорогу, не предпринимает надлежащих действий",
+     "Только когда столкновения уже нельзя избежать действиями одного уступающего",
+     "В любой момент, если считает свой манёвр удобнее",
+     "Только после разрешения СУДС"
+    ],
+    "explain": "Правило 17(a)(ii): судно, сохраняющее курс и скорость, может предпринять действия для предупреждения столкновения только своим манёвром, как только станет очевидно, что судно, обязанное уступить дорогу, не предпринимает надлежащих действий. Пункт (b) обязывает действовать, когда столкновения уже нельзя избежать действиями одного уступающего.",
+    "ref_label": "Правило 17. Действия судна, которому уступают дорогу"
+   },
+   "en": {
+    "q": "When may the stand-on vessel take action by her manoeuvre alone (Rule 17(a)(ii))?",
+    "options": [
+     "As soon as it becomes apparent that the give-way vessel is not taking appropriate action",
+     "Only when collision can no longer be avoided by the give-way vessel alone",
+     "At any time if she finds her own manoeuvre more convenient",
+     "Only after permission from VTS"
+    ],
+    "explain": "Rule 17(a)(ii): the stand-on vessel may take action to avoid collision by her manoeuvre alone as soon as it becomes apparent to her that the give-way vessel is not taking appropriate action. Paragraph (b) requires action when collision cannot be avoided by the give-way vessel alone.",
+    "ref_label": "Rule 17. Action by the stand-on vessel"
+   }
+  },
+  {
+   "id": "colregs-16",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 16
+   },
+   "ru": {
+    "q": "Чего по Правилу 17(c) следует избегать судну с механическим двигателем, которому уступают дорогу при пересечении курсов?",
+    "options": [
+     "Изменения курса влево, если другое судно находится у него с левой стороны",
+     "Уменьшения скорости",
+     "Изменения курса вправо",
+     "Подачи звуковых сигналов"
+    ],
+    "explain": "Правило 17(c): судно с механическим двигателем, предпринимающее действия при пересечении курсов, чтобы избежать столкновения с другим судном с механическим двигателем, не должно, если позволяют обстоятельства, изменять курс влево, если другое судно находится с его левой стороны.",
+    "ref_label": "Правило 17. Действия судна, которому уступают дорогу"
+   },
+   "en": {
+    "q": "Under Rule 17(c), what should a stand-on power-driven vessel in a crossing situation avoid?",
+    "options": [
+     "Altering course to port for a vessel on her own port side",
+     "Reducing speed",
+     "Altering course to starboard",
+     "Sounding sound signals"
+    ],
+    "explain": "Rule 17(c): a power-driven vessel which takes action in a crossing situation to avoid collision with another power-driven vessel shall, if the circumstances of the case admit, not alter course to port for a vessel on her own port side.",
+    "ref_label": "Rule 17. Action by the stand-on vessel"
+   }
+  },
+  {
+   "id": "colregs-17",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 17
+   },
+   "ru": {
+    "q": "Каким судам должно уступать дорогу судно с механическим двигателем на ходу по Правилу 18(a)?",
+    "options": [
+     "Лишённому возможности управляться, ограниченному в возможности маневрировать, занятому ловом рыбы и парусному",
+     "Лишённому возможности управляться, ограниченному в возможности маневрировать, стеснённому осадкой и лоцманскому",
+     "Только лишённому возможности управляться и ограниченному в возможности маневрировать",
+     "Парусному, гребному и любому судну длиной менее 20 м"
+    ],
+    "explain": "Правило 18(a): судно с механическим двигателем на ходу должно уступать дорогу судну, лишённому возможности управляться; судну, ограниченному в возможности маневрировать; судну, занятому ловом рыбы; парусному судну. Судну, стеснённому осадкой, по Правилу 18(d) не уступают дорогу, а избегают затруднять его движение.",
+    "ref_label": "Правило 18. Взаимные обязанности судов"
+   },
+   "en": {
+    "q": "Under Rule 18(a), which vessels must a power-driven vessel underway keep out of the way of?",
+    "options": [
+     "A vessel not under command, a vessel restricted in her ability to manoeuvre, a vessel engaged in fishing and a sailing vessel",
+     "A vessel not under command, a vessel restricted in her ability to manoeuvre, a vessel constrained by her draught and a pilot vessel",
+     "Only a vessel not under command and a vessel restricted in her ability to manoeuvre",
+     "A sailing vessel, a rowing boat and any vessel under 20 m"
+    ],
+    "explain": "Rule 18(a): a power-driven vessel underway shall keep out of the way of a vessel not under command, a vessel restricted in her ability to manoeuvre, a vessel engaged in fishing and a sailing vessel. For a vessel constrained by her draught Rule 18(d) requires others to avoid impeding her safe passage.",
+    "ref_label": "Rule 18. Responsibilities between vessels"
+   }
+  },
+  {
+   "id": "colregs-18",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 18
+   },
+   "ru": {
+    "q": "Судно при ограниченной видимости обнаружено только радаром впереди траверза и не обгоняется вами. Чего по Правилу 19(d) следует по возможности избегать?",
+    "options": [
+     "Изменения курса влево",
+     "Изменения курса вправо",
+     "Уменьшения скорости",
+     "Подачи туманных сигналов"
+    ],
+    "explain": "Правило 19(d): если изменение курса неизбежно, следует по возможности избегать изменения курса влево в отношении судна, находящегося впереди траверза (кроме обгоняемого), и изменения курса в сторону судна, находящегося на траверзе или позади траверза.",
+    "ref_label": "Правило 19. Плавание судов при ограниченной видимости"
+   },
+   "en": {
+    "q": "In restricted visibility a vessel is detected by radar alone forward of the beam and is not being overtaken. What should be avoided under Rule 19(d)?",
+    "options": [
+     "An alteration of course to port",
+     "An alteration of course to starboard",
+     "A reduction of speed",
+     "Sounding fog signals"
+    ],
+    "explain": "Rule 19(d): if an alteration of course is made, so far as possible avoid an alteration to port for a vessel forward of the beam other than one being overtaken, and an alteration towards a vessel abeam or abaft the beam.",
+    "ref_label": "Rule 19. Conduct of vessels in restricted visibility"
+   }
+  },
+  {
+   "id": "colregs-19",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 18
+   },
+   "ru": {
+    "q": "Вы слышите туманный сигнал другого судна впереди траверза. Что требует Правило 19(e), если не установлено отсутствие опасности столкновения?",
+    "options": [
+     "Уменьшить скорость до минимальной, позволяющей удерживать судно на курсе, а при необходимости остановиться",
+     "Сразу изменить курс вправо на 90°",
+     "Увеличить скорость, чтобы быстрее выйти из опасной зоны",
+     "Подать сигнал сомнения и сохранять курс и скорость"
+    ],
+    "explain": "Правило 19(e): судно, которое слышит, по-видимому, впереди траверза туманный сигнал другого судна, должно уменьшить скорость до минимальной, при которой оно может удерживаться на курсе, а при необходимости — остановиться, и в любом случае следовать с крайней осторожностью, пока не минует опасность столкновения.",
+    "ref_label": "Правило 19. Плавание судов при ограниченной видимости"
+   },
+   "en": {
+    "q": "You hear the fog signal of another vessel apparently forward of the beam. What does Rule 19(e) require unless it has been determined that no risk of collision exists?",
+    "options": [
+     "Reduce speed to the minimum at which she can be kept on course and, if necessary, take all way off",
+     "Immediately alter course 90° to starboard",
+     "Increase speed to clear the danger area quickly",
+     "Sound the doubt signal and keep course and speed"
+    ],
+    "explain": "Rule 19(e): a vessel which hears apparently forward of her beam the fog signal of another vessel shall reduce her speed to the minimum at which she can be kept on her course, shall if necessary take all her way off and in any event navigate with extreme caution until danger of collision is over.",
+    "ref_label": "Rule 19. Conduct of vessels in restricted visibility"
+   }
+  },
+  {
+   "id": "colregs-20",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 31
+   },
+   "ru": {
+    "q": "Какова продолжительность «короткого» и «продолжительного» звука по Правилу 32?",
+    "options": [
+     "Короткий — около 1 секунды, продолжительный — от 4 до 6 секунд",
+     "Короткий — 2 секунды, продолжительный — 10 секунд",
+     "Короткий — до 3 секунд, продолжительный — более 3 секунд",
+     "Короткий — 0,5 секунды, продолжительный — 2 секунды"
+    ],
+    "explain": "Правило 32: «короткий звук» — звук продолжительностью около одной секунды; «продолжительный звук» — продолжительностью от четырёх до шести секунд.",
+    "ref_label": "Правило 32. Определения"
+   },
+   "en": {
+    "q": "What is the duration of a «short blast» and a «prolonged blast» under Rule 32?",
+    "options": [
+     "Short — about 1 second; prolonged — from 4 to 6 seconds",
+     "Short — 2 seconds; prolonged — 10 seconds",
+     "Short — up to 3 seconds; prolonged — over 3 seconds",
+     "Short — 0.5 second; prolonged — 2 seconds"
+    ],
+    "explain": "Rule 32: «short blast» means a blast of about one second's duration; «prolonged blast» means a blast of from four to six seconds' duration.",
+    "ref_label": "Rule 32. Definitions"
+   }
+  },
+  {
+   "id": "colregs-21",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 33
+   },
+   "ru": {
+    "q": "Суда видят друг друга. Что означают три коротких звука судна с механическим двигателем (Правило 34(a))?",
+    "options": [
+     "Мои движители работают на задний ход",
+     "Изменяю курс влево",
+     "Не понимаю ваших намерений",
+     "Намерен обогнать вас по правому борту"
+    ],
+    "explain": "Правило 34(a): один короткий звук — «изменяю курс вправо», два — «изменяю курс влево», три — «мои движители работают на задний ход».",
+    "ref_label": "Правило 34. Сигналы маневроуказания и предупреждения"
+   },
+   "en": {
+    "q": "Vessels in sight of one another. What do three short blasts from a power-driven vessel mean (Rule 34(a))?",
+    "options": [
+     "I am operating astern propulsion",
+     "I am altering my course to port",
+     "I fail to understand your intentions",
+     "I intend to overtake you on your starboard side"
+    ],
+    "explain": "Rule 34(a): one short blast — «I am altering my course to starboard»; two — «I am altering my course to port»; three — «I am operating astern propulsion».",
+    "ref_label": "Rule 34. Manoeuvring and warning signals"
+   }
+  },
+  {
+   "id": "colregs-22",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 33
+   },
+   "ru": {
+    "q": "Каким сигналом судно выражает сомнение в намерениях или действиях другого судна (Правило 34(d))?",
+    "options": [
+     "Не менее чем пятью короткими и быстро следующими друг за другом звуками",
+     "Одним продолжительным звуком",
+     "Двумя продолжительными и одним коротким звуком",
+     "Одним коротким, одним продолжительным и одним коротким"
+    ],
+    "explain": "Правило 34(d): если судно не понимает намерений или действий другого или сомневается, что другое предпринимает достаточные действия, оно немедленно подаёт не менее пяти коротких и быстро следующих друг за другом звуков; сигнал можно дополнить световым.",
+    "ref_label": "Правило 34. Сигналы маневроуказания и предупреждения"
+   },
+   "en": {
+    "q": "Which signal expresses doubt about another vessel's intentions or actions (Rule 34(d))?",
+    "options": [
+     "At least five short and rapid blasts",
+     "One prolonged blast",
+     "Two prolonged blasts followed by one short blast",
+     "One short, one prolonged and one short blast"
+    ],
+    "explain": "Rule 34(d): a vessel in doubt shall immediately indicate it by giving at least five short and rapid blasts on the whistle, which may be supplemented by a light signal.",
+    "ref_label": "Rule 34. Manoeuvring and warning signals"
+   }
+  },
+  {
+   "id": "colregs-23",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 33
+   },
+   "ru": {
+    "q": "Что означают два продолжительных и один короткий звук в узкости (Правило 34(c))?",
+    "options": [
+     "Намерен обогнать вас по вашему правому борту",
+     "Намерен обогнать вас по вашему левому борту",
+     "Согласен на обгон",
+     "Мои движители работают на задний ход"
+    ],
+    "explain": "Правило 34(c)(i): в узкости два продолжительных звука и один короткий — «я намерен обогнать вас по вашему правому борту»; два продолжительных и два коротких — «по вашему левому борту». Согласие — продолжительный, короткий, продолжительный, короткий.",
+    "ref_label": "Правило 34. Сигналы маневроуказания и предупреждения"
+   },
+   "en": {
+    "q": "In a narrow channel, what do two prolonged blasts followed by one short blast mean (Rule 34(c))?",
+    "options": [
+     "I intend to overtake you on your starboard side",
+     "I intend to overtake you on your port side",
+     "I agree to be overtaken",
+     "I am operating astern propulsion"
+    ],
+    "explain": "Rule 34(c)(i): two prolonged blasts followed by one short — «I intend to overtake you on your starboard side»; two prolonged followed by two short — «on your port side». Agreement is prolonged, short, prolonged, short.",
+    "ref_label": "Rule 34. Manoeuvring and warning signals"
+   }
+  },
+  {
+   "id": "colregs-24",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 34
+   },
+   "ru": {
+    "q": "Какой сигнал подаёт судно с механическим двигателем на ходу и имеющее ход при ограниченной видимости (Правило 35(a))?",
+    "options": [
+     "Один продолжительный звук с интервалами не более 2 минут",
+     "Два продолжительных звука с интервалами не более 2 минут",
+     "Частые удары в колокол в течение 5 секунд каждую минуту",
+     "Один продолжительный и два коротких каждые 2 минуты"
+    ],
+    "explain": "Правило 35(a): судно с механическим двигателем, имеющее ход относительно воды, подаёт один продолжительный звук с интервалами не более 2 минут. Если хода нет — два продолжительных звука (Правило 35(b)).",
+    "ref_label": "Правило 35. Звуковые сигналы при ограниченной видимости"
+   },
+   "en": {
+    "q": "What signal does a power-driven vessel making way through the water give in restricted visibility (Rule 35(a))?",
+    "options": [
+     "One prolonged blast at intervals of not more than 2 minutes",
+     "Two prolonged blasts at intervals of not more than 2 minutes",
+     "Rapid ringing of the bell for 5 seconds every minute",
+     "One prolonged followed by two short blasts every 2 minutes"
+    ],
+    "explain": "Rule 35(a): a power-driven vessel making way through the water shall sound at intervals of not more than 2 minutes one prolonged blast. When underway but stopped — two prolonged blasts (Rule 35(b)).",
+    "ref_label": "Rule 35. Sound signals in restricted visibility"
+   }
+  },
+  {
+   "id": "colregs-25",
+   "topic": "colregs",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 44
+   },
+   "ru": {
+    "q": "Какой из сигналов НЕ является сигналом бедствия по Приложению IV МППСС?",
+    "options": [
+     "Один продолжительный звук каждые 2 минуты",
+     "Ракета с парашютом или фальшфейер, дающие красный свет",
+     "Сигнал SOS (· · · — — — · · ·), поданный любым способом",
+     "Медленное поднятие и опускание рук, вытянутых в стороны"
+    ],
+    "explain": "Приложение IV МППСС перечисляет сигналы бедствия: пушечные выстрелы с интервалом около минуты, непрерывный звук туманного сигнала, красные ракеты и звёздки, SOS, слово MAYDAY, флаги NC, квадратный флаг с шаром, пламя на судне, красный парашютный фальшфейер, оранжевый дым, движение руками, сигналы ЦИВ, Инмарсат, АРБ, САРТ. Один продолжительный звук — обычный туманный сигнал Правила 35.",
+    "ref_label": "Приложение IV. Сигналы бедствия"
+   },
+   "en": {
+    "q": "Which of these is NOT a distress signal under COLREGs Annex IV?",
+    "options": [
+     "One prolonged blast every 2 minutes",
+     "A rocket parachute flare or a hand flare showing a red light",
+     "The signal SOS (· · · — — — · · ·) made by any signalling method",
+     "Slowly and repeatedly raising and lowering arms outstretched to each side"
+    ],
+    "explain": "COLREGs Annex IV lists gun signals at intervals of about a minute, a continuous fog-signal sound, red rockets and stars, SOS, MAYDAY, flags NC, a square flag with a ball, flames on the vessel, red parachute or hand flares, orange smoke, arm signals, DSC, Inmarsat, EPIRB and SART alerts. One prolonged blast is the ordinary fog signal of Rule 35.",
+    "ref_label": "Annex IV. Distress signals"
+   }
+  },
+  {
+   "id": "lights-01",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 0
+   },
+   "ru": {
+    "q": "В каком секторе виден топовый огонь (Правило 21(a))?",
+    "options": [
+     "225° — от направления прямо по носу до 22,5° позади траверза каждого борта",
+     "360° — по всему горизонту",
+     "112,5° — от носа до 22,5° позади траверза одного борта",
+     "135° — по 67,5° от направления прямо за корму"
+    ],
+    "explain": "Правило 21(a): топовый огонь — белый огонь в диаметральной плоскости, освещающий непрерывным светом дугу горизонта в 225°, от направления прямо по носу до 22,5° позади траверза каждого борта.",
+    "ref_label": "Виды огней и дуги видимости"
+   },
+   "en": {
+    "q": "Over what arc is a masthead light visible (Rule 21(a))?",
+    "options": [
+     "225° — from right ahead to 22.5° abaft the beam on either side",
+     "360° — all-round",
+     "112.5° — from right ahead to 22.5° abaft the beam on one side",
+     "135° — 67.5° on each side from right aft"
+    ],
+    "explain": "Rule 21(a): a masthead light is a white light placed over the fore and aft centreline showing an unbroken light over an arc of the horizon of 225 degrees, from right ahead to 22.5 degrees abaft the beam on either side.",
+    "ref_label": "Types of lights and arcs of visibility"
+   }
+  },
+  {
+   "id": "lights-02",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 0
+   },
+   "ru": {
+    "q": "В каком секторе виден кормовой огонь (Правило 21(c))?",
+    "options": [
+     "135° — по 67,5° в каждую сторону от направления прямо за корму",
+     "225° — от кормы до траверза каждого борта",
+     "112,5° — с правого борта",
+     "180° — вся кормовая полусфера"
+    ],
+    "explain": "Правило 21(c): кормовой огонь — белый огонь, освещающий дугу горизонта в 135°, по 67,5° в каждую сторону от направления прямо за корму.",
+    "ref_label": "Виды огней и дуги видимости"
+   },
+   "en": {
+    "q": "Over what arc is a sternlight visible (Rule 21(c))?",
+    "options": [
+     "135° — 67.5° on each side from right aft",
+     "225° — from astern to abeam on either side",
+     "112.5° — on the starboard side",
+     "180° — the whole after half"
+    ],
+    "explain": "Rule 21(c): a sternlight is a white light placed as nearly as practicable at the stern showing an unbroken light over an arc of the horizon of 135 degrees, 67.5 degrees from right aft on each side.",
+    "ref_label": "Types of lights and arcs of visibility"
+   }
+  },
+  {
+   "id": "lights-03",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 0
+   },
+   "ru": {
+    "q": "Какой сектор освещает каждый бортовой огонь (Правило 21(b))?",
+    "options": [
+     "112,5° — от направления прямо по носу до 22,5° позади траверза своего борта",
+     "90° — от носа до траверза",
+     "135° — от носа до 45° позади траверза",
+     "225° — по обоим бортам"
+    ],
+    "explain": "Правило 21(b): бортовые огни — зелёный на правом и красный на левом борту, каждый освещает дугу горизонта в 112,5°, от направления прямо по носу до 22,5° позади траверза своего борта.",
+    "ref_label": "Виды огней и дуги видимости"
+   },
+   "en": {
+    "q": "What arc does each sidelight cover (Rule 21(b))?",
+    "options": [
+     "112.5° — from right ahead to 22.5° abaft the beam on its own side",
+     "90° — from ahead to abeam",
+     "135° — from ahead to 45° abaft the beam",
+     "225° — on both sides"
+    ],
+    "explain": "Rule 21(b): sidelights are a green light on the starboard side and a red light on the port side, each showing an unbroken light over an arc of 112.5 degrees from right ahead to 22.5 degrees abaft the beam on its respective side.",
+    "ref_label": "Types of lights and arcs of visibility"
+   }
+  },
+  {
+   "id": "lights-04",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "colregs",
+    "entry": 21
+   },
+   "ru": {
+    "q": "Какова минимальная дальность видимости топового огня и бортовых огней судна длиной 50 м и более (Правило 22)?",
+    "options": [
+     "Топовый — 6 миль, бортовые — 3 мили",
+     "Топовый — 3 мили, бортовые — 2 мили",
+     "Топовый — 5 миль, бортовые — 5 миль",
+     "Топовый — 10 миль, бортовые — 6 миль"
+    ],
+    "explain": "Правило 22(a): на судах длиной 50 м и более топовый огонь виден на 6 миль, бортовые, кормовой, буксировочный и круговые огни — на 3 мили.",
+    "ref_label": "Правило 22. Видимость огней"
+   },
+   "en": {
+    "q": "What is the minimum range of the masthead light and sidelights of a vessel of 50 m or more (Rule 22)?",
+    "options": [
+     "Masthead light 6 miles, sidelights 3 miles",
+     "Masthead light 3 miles, sidelights 2 miles",
+     "Masthead light 5 miles, sidelights 5 miles",
+     "Masthead light 10 miles, sidelights 6 miles"
+    ],
+    "explain": "Rule 22(a): in vessels of 50 metres or more in length the masthead light is visible at 6 miles; sidelights, sternlight, towing light and all-round lights at 3 miles.",
+    "ref_label": "Rule 22. Visibility of lights"
+   }
+  },
+  {
+   "id": "lights-05",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Какие огни несёт на ходу судно с механическим двигателем длиной 50 м и более?",
+    "options": [
+     "Два топовых огня (задний выше переднего), бортовые огни и кормовой огонь",
+     "Один топовый огонь, бортовые и кормовой огни",
+     "Два круговых белых огня и бортовые огни",
+     "Топовый огонь, бортовые огни и круговой жёлтый огонь"
+    ],
+    "explain": "Правило 23(a): судно с механическим двигателем на ходу несёт передний топовый огонь, второй топовый огонь позади и выше переднего (для судов менее 50 м второй не обязателен), бортовые огни и кормовой огонь.",
+    "ref_label": "Судно с механическим двигателем на ходу, 50 м и более"
+   },
+   "en": {
+    "q": "What lights does a power-driven vessel of 50 m or more show when underway?",
+    "options": [
+     "Two masthead lights (the after one higher), sidelights and a sternlight",
+     "One masthead light, sidelights and a sternlight",
+     "Two all-round white lights and sidelights",
+     "A masthead light, sidelights and an all-round yellow light"
+    ],
+    "explain": "Rule 23(a): a power-driven vessel underway shall exhibit a masthead light forward, a second masthead light abaft of and higher than the forward one (not obligatory under 50 m), sidelights and a sternlight.",
+    "ref_label": "Power-driven vessel underway, 50 m or more"
+   }
+  },
+  {
+   "id": "lights-06",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 11
+   },
+   "ru": {
+    "q": "Какой знак несёт днём судно на якоре (Правило 30(a))?",
+    "options": [
+     "Один шар в носовой части, где его лучше всего видно",
+     "Два шара в вертикальной линии",
+     "Конус вершиной вниз",
+     "Цилиндр"
+    ],
+    "explain": "Правило 30(a)(i): судно на якоре несёт в носовой части, где лучше всего видно, один шар; ночью — круговой белый огонь в носовой части и второй, ниже, на корме (у судна менее 50 м достаточно одного).",
+    "ref_label": "Судно на якоре"
+   },
+   "en": {
+    "q": "What shape does a vessel at anchor show by day (Rule 30(a))?",
+    "options": [
+     "One ball in the fore part where it can best be seen",
+     "Two balls in a vertical line",
+     "A cone apex downwards",
+     "A cylinder"
+    ],
+    "explain": "Rule 30(a)(i): a vessel at anchor shall exhibit where it can best be seen in the fore part one ball; at night an all-round white light forward and a lower one at the stern (one light suffices under 50 m).",
+    "ref_label": "Vessel at anchor"
+   }
+  },
+  {
+   "id": "lights-07",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 12
+   },
+   "ru": {
+    "q": "Какие огни несёт ночью судно на мели (Правило 30(d))?",
+    "options": [
+     "Якорные огни и два круговых красных огня в вертикальной линии",
+     "Три круговых красных огня в вертикальной линии",
+     "Красный, белый, красный круговые огни в вертикальной линии",
+     "Только якорные огни"
+    ],
+    "explain": "Правило 30(d): судно на мели несёт огни судна на якоре и, кроме того, два круговых красных огня в вертикальной линии; днём — три шара в вертикальной линии.",
+    "ref_label": "Судно на мели"
+   },
+   "en": {
+    "q": "What lights does a vessel aground show at night (Rule 30(d))?",
+    "options": [
+     "Anchor lights plus two all-round red lights in a vertical line",
+     "Three all-round red lights in a vertical line",
+     "All-round red, white, red lights in a vertical line",
+     "Anchor lights only"
+    ],
+    "explain": "Rule 30(d): a vessel aground shall exhibit the anchor lights and in addition two all-round red lights in a vertical line; by day three balls in a vertical line.",
+    "ref_label": "Vessel aground"
+   }
+  },
+  {
+   "id": "lights-08",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 7
+   },
+   "ru": {
+    "q": "Как обозначает себя судно, лишённое возможности управляться (Правило 27(a))?",
+    "options": [
+     "Ночью — два круговых красных огня в вертикальной линии, днём — два шара в вертикальной линии",
+     "Ночью — красный, белый, красный круговые огни, днём — шар, ромб, шар",
+     "Ночью — три круговых красных огня, днём — цилиндр",
+     "Ночью — белый над красным, днём — флаг H"
+    ],
+    "explain": "Правило 27(a): судно, лишённое возможности управляться, несёт два круговых красных огня в вертикальной линии и два шара в вертикальной линии; при наличии хода — также бортовые и кормовой огни.",
+    "ref_label": "Судно, лишённое возможности управляться (NUC)"
+   },
+   "en": {
+    "q": "How does a vessel not under command identify herself (Rule 27(a))?",
+    "options": [
+     "At night two all-round red lights in a vertical line; by day two balls in a vertical line",
+     "At night red, white, red all-round lights; by day ball, diamond, ball",
+     "At night three all-round red lights; by day a cylinder",
+     "At night white over red; by day flag H"
+    ],
+    "explain": "Rule 27(a): a vessel not under command shall exhibit two all-round red lights and two balls in a vertical line; when making way, also sidelights and a sternlight.",
+    "ref_label": "Vessel not under command (NUC)"
+   }
+  },
+  {
+   "id": "lights-09",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Какие знаки несёт днём судно, ограниченное в возможности маневрировать (Правило 27(b))?",
+    "options": [
+     "Шар, ромб, шар в вертикальной линии",
+     "Два шара в вертикальной линии",
+     "Два конуса, соединённые вершинами",
+     "Цилиндр"
+    ],
+    "explain": "Правило 27(b): судно, ограниченное в возможности маневрировать, несёт три круговых огня в вертикальной линии — красный, белый, красный — и днём три знака: шар, ромб, шар.",
+    "ref_label": "Судно, ограниченное в возможности манёвренности (RAM)"
+   },
+   "en": {
+    "q": "What shapes does a vessel restricted in her ability to manoeuvre show by day (Rule 27(b))?",
+    "options": [
+     "Ball, diamond, ball in a vertical line",
+     "Two balls in a vertical line",
+     "Two cones with apexes together",
+     "A cylinder"
+    ],
+    "explain": "Rule 27(b): a vessel restricted in her ability to manoeuvre shall exhibit three all-round lights in a vertical line — red, white, red — and by day three shapes: ball, diamond, ball.",
+    "ref_label": "Vessel restricted in her ability to manoeuvre (RAM)"
+   }
+  },
+  {
+   "id": "lights-10",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 9
+   },
+   "ru": {
+    "q": "Как может обозначить себя судно, стеснённое своей осадкой (Правило 28)?",
+    "options": [
+     "Три круговых красных огня в вертикальной линии или цилиндр",
+     "Два круговых красных огня или два шара",
+     "Зелёный над белым круговые огни",
+     "Синий проблесковый огонь"
+    ],
+    "explain": "Правило 28: судно, стеснённое своей осадкой, может в дополнение к огням судна с механическим двигателем нести там, где их лучше всего видно, три круговых красных огня в вертикальной линии или цилиндр.",
+    "ref_label": "Судно, стеснённое своей осадкой"
+   },
+   "en": {
+    "q": "How may a vessel constrained by her draught identify herself (Rule 28)?",
+    "options": [
+     "Three all-round red lights in a vertical line, or a cylinder",
+     "Two all-round red lights or two balls",
+     "Green over white all-round lights",
+     "A blue flashing light"
+    ],
+    "explain": "Rule 28: a vessel constrained by her draught may, in addition to the lights for power-driven vessels, exhibit where they can best be seen three all-round red lights in a vertical line, or a cylinder.",
+    "ref_label": "Vessel constrained by her draught"
+   }
+  },
+  {
+   "id": "lights-11",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 10
+   },
+   "ru": {
+    "q": "Какие огни несёт лоцманское судно при исполнении обязанностей (Правило 29)?",
+    "options": [
+     "Белый над красным круговые огни на топе мачты или вблизи него",
+     "Красный над белым круговые огни",
+     "Зелёный над белым круговые огни",
+     "Два белых круговых огня в вертикальной линии"
+    ],
+    "explain": "Правило 29(a): лоцманское судно при исполнении обязанностей несёт на топе мачты или вблизи него два круговых огня в вертикальной линии — верхний белый, нижний красный; на ходу — также бортовые и кормовой огни, на якоре — якорные.",
+    "ref_label": "Лоцманское судно"
+   },
+   "en": {
+    "q": "What lights does a pilot vessel on pilotage duty show (Rule 29)?",
+    "options": [
+     "White over red all-round lights at or near the masthead",
+     "Red over white all-round lights",
+     "Green over white all-round lights",
+     "Two white all-round lights in a vertical line"
+    ],
+    "explain": "Rule 29(a): a vessel engaged on pilotage duty shall exhibit at or near the masthead two all-round lights in a vertical line, the upper white and the lower red; when underway also sidelights and a sternlight, at anchor the anchor lights.",
+    "ref_label": "Pilot vessel"
+   }
+  },
+  {
+   "id": "lights-12",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Какие круговые огни несёт судно, занятое тралением (Правило 26(b))?",
+    "options": [
+     "Зелёный над белым",
+     "Красный над белым",
+     "Белый над красным",
+     "Красный над зелёным"
+    ],
+    "explain": "Правило 26(b): судно, занятое тралением, несёт два круговых огня в вертикальной линии — верхний зелёный, нижний белый. Судно, занятое ловом рыбы иначе, чем тралением, — красный над белым (Правило 26(c)).",
+    "ref_label": "Судно, занятое ловом рыбы"
+   },
+   "en": {
+    "q": "What all-round lights does a vessel engaged in trawling show (Rule 26(b))?",
+    "options": [
+     "Green over white",
+     "Red over white",
+     "White over red",
+     "Red over green"
+    ],
+    "explain": "Rule 26(b): a vessel engaged in trawling shall exhibit two all-round lights in a vertical line, the upper green and the lower white. A vessel fishing other than trawling shows red over white (Rule 26(c)).",
+    "ref_label": "Vessel engaged in fishing"
+   }
+  },
+  {
+   "id": "lights-13",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Какой знак несёт днём судно, занятое ловом рыбы (Правило 26)?",
+    "options": [
+     "Два конуса, соединённые вершинами, в вертикальной линии",
+     "Два шара в вертикальной линии",
+     "Конус вершиной вверх",
+     "Шар, ромб, шар"
+    ],
+    "explain": "Правило 26(b)(i) и (c)(i): судно, занятое ловом рыбы (тралением или иначе), несёт фигуру из двух конусов, соединённых вершинами; у судна менее 20 м вместо неё может быть корзина. При выметанных снастях более 150 м по горизонтали — ещё конус вершиной вверх в их сторону.",
+    "ref_label": "Судно, занятое ловом рыбы"
+   },
+   "en": {
+    "q": "What shape does a vessel engaged in fishing show by day (Rule 26)?",
+    "options": [
+     "Two cones with their apexes together in a vertical line",
+     "Two balls in a vertical line",
+     "A cone apex upwards",
+     "Ball, diamond, ball"
+    ],
+    "explain": "Rule 26(b)(i) and (c)(i): a vessel engaged in fishing shows a shape consisting of two cones with their apexes together; a vessel under 20 m may show a basket instead. With gear extending more than 150 m horizontally, also a cone apex upwards in that direction.",
+    "ref_label": "Vessel engaged in fishing"
+   }
+  },
+  {
+   "id": "lights-14",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Какие дополнительные огни может нести парусное судно на ходу на топе мачты (Правило 25(c))?",
+    "options": [
+     "Два круговых огня: верхний красный, нижний зелёный",
+     "Два круговых огня: верхний зелёный, нижний красный",
+     "Один круговой белый огонь",
+     "Красный, белый, красный"
+    ],
+    "explain": "Правило 25(c): парусное судно на ходу может в дополнение к бортовым и кормовому огням нести на топе мачты или вблизи него два круговых огня в вертикальной линии — верхний красный, нижний зелёный (но не вместе с комбинированным фонарём).",
+    "ref_label": "Парусное судно на ходу"
+   },
+   "en": {
+    "q": "What additional lights may a sailing vessel underway show at the masthead (Rule 25(c))?",
+    "options": [
+     "Two all-round lights: red over green",
+     "Two all-round lights: green over red",
+     "One all-round white light",
+     "Red, white, red"
+    ],
+    "explain": "Rule 25(c): a sailing vessel underway may, in addition to sidelights and sternlight, exhibit at or near the top of the mast two all-round lights in a vertical line, the upper red and the lower green (but not together with a combined lantern).",
+    "ref_label": "Sailing vessel underway"
+   }
+  },
+  {
+   "id": "lights-15",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Какой знак несёт днём судно, идущее под парусами и одновременно с работающим двигателем (Правило 25(e))?",
+    "options": [
+     "Конус вершиной вниз в носовой части",
+     "Конус вершиной вверх",
+     "Шар в носовой части",
+     "Два конуса, соединённые вершинами"
+    ],
+    "explain": "Правило 25(e): судно, идущее под парусами и одновременно приводимое в движение механической установкой, несёт в носовой части, где его лучше всего видно, конус вершиной вниз. По Правилам оно считается судном с механическим двигателем.",
+    "ref_label": "Парусное судно на ходу"
+   },
+   "en": {
+    "q": "What shape does a vessel under sail and also propelled by machinery show by day (Rule 25(e))?",
+    "options": [
+     "A cone apex downwards forward",
+     "A cone apex upwards",
+     "A ball forward",
+     "Two cones with apexes together"
+    ],
+    "explain": "Rule 25(e): a vessel proceeding under sail when also being propelled by machinery shall exhibit forward, where it can best be seen, a conical shape, apex downwards. Under the Rules she is a power-driven vessel.",
+    "ref_label": "Sailing vessel underway"
+   }
+  },
+  {
+   "id": "lights-16",
+   "topic": "lights",
+   "answer": 0,
+   "ref": {
+    "topic": "light_shapes",
+    "entry": 4
+   },
+   "ru": {
+    "q": "Какой знак несёт днём буксирующее судно, если длина буксира превышает 200 м (Правило 24(a))?",
+    "options": [
+     "Ромб там, где его лучше всего видно",
+     "Шар на мачте",
+     "Два шара в вертикальной линии",
+     "Цилиндр"
+    ],
+    "explain": "Правило 24(a)(v): при длине буксира более 200 м (от кормы буксирующего до кормы буксируемого) и буксирующее, и буксируемое суда несут ромб там, где его лучше всего видно; ночью у буксирующего — три топовых огня в вертикальной линии.",
+    "ref_label": "Судно, занятое буксировкой"
+   },
+   "en": {
+    "q": "What shape does a towing vessel show by day if the length of tow exceeds 200 m (Rule 24(a))?",
+    "options": [
+     "A diamond shape where it can best be seen",
+     "A ball at the masthead",
+     "Two balls in a vertical line",
+     "A cylinder"
+    ],
+    "explain": "Rule 24(a)(v): when the length of the tow exceeds 200 metres, a diamond shape where it can best be seen (on both towing and towed vessels); at night the towing vessel shows three masthead lights in a vertical line.",
+    "ref_label": "Vessel engaged in towing"
+   }
+  },
+  {
+   "id": "iala-01",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 0
+   },
+   "ru": {
+    "q": "В каком регионе МАМС находятся Северная и Южная Америка, Япония, Корея и Филиппины?",
+    "options": [
+     "В Регионе Б",
+     "В Регионе А",
+     "В Регионе С",
+     "Единой системы там нет"
+    ],
+    "explain": "МАМС делит мир на два региона. Регион Б — Северная и Южная Америка, Япония, Республика Корея и Филиппины; остальной мир (Европа, Африка, Австралия, большая часть Азии) — Регион А.",
+    "ref_label": "Два региона — А и Б"
+   },
+   "en": {
+    "q": "Which IALA region covers North and South America, Japan, Korea and the Philippines?",
+    "options": [
+     "Region B",
+     "Region A",
+     "Region C",
+     "There is no common system there"
+    ],
+    "explain": "IALA divides the world into two regions. Region B covers North and South America, Japan, the Republic of Korea and the Philippines; the rest of the world (Europe, Africa, Australia, most of Asia) is Region A.",
+    "ref_label": "Two Regions — A and B"
+   }
+  },
+  {
+   "id": "iala-02",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Как выглядит латеральный знак левой стороны (Port hand) в Регионе А?",
+    "options": [
+     "Красный, цилиндрической формы или веха, топовая фигура — красный цилиндр",
+     "Зелёный, конической формы, топовая фигура — зелёный конус",
+     "Красный, конической формы, топовая фигура — красный конус",
+     "Чёрно-жёлтый столб с двумя конусами"
+    ],
+    "explain": "Регион А: знак левой стороны — красный, цилиндрической формы (can), столб или веха; топовая фигура — красный цилиндр; огонь (если есть) красный. Направление — по общепринятому направлению ограждения, при входе с моря.",
+    "ref_label": "Левая кромка канала (Регион А, Port hand)"
+   },
+   "en": {
+    "q": "What does a port hand lateral mark look like in Region A?",
+    "options": [
+     "Red, can-shaped or a spar, with a red can topmark",
+     "Green, conical, with a green cone topmark",
+     "Red, conical, with a red cone topmark",
+     "A black and yellow pillar with two cones"
+    ],
+    "explain": "Region A: the port hand mark is red, can-shaped, pillar or spar; topmark a single red can; light (if any) red. Sides are reckoned along the conventional direction of buoyage, approaching from seaward.",
+    "ref_label": "Port Hand Mark (Region A)"
+   }
+  },
+  {
+   "id": "iala-03",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Как выглядит латеральный знак правой стороны (Starboard hand) в Регионе А?",
+    "options": [
+     "Зелёный, конической формы, топовая фигура — зелёный конус вершиной вверх",
+     "Красный, цилиндрической формы, топовая фигура — красный цилиндр",
+     "Зелёный, цилиндрической формы, без топовой фигуры",
+     "Жёлтый с крестом X"
+    ],
+    "explain": "Регион А: знак правой стороны — зелёный, конический (conical), столб или веха; топовая фигура — зелёный конус вершиной вверх; огонь зелёный.",
+    "ref_label": "Правая кромка канала (Регион А, Starboard hand)"
+   },
+   "en": {
+    "q": "What does a starboard hand lateral mark look like in Region A?",
+    "options": [
+     "Green, conical, with a green cone topmark point upwards",
+     "Red, can-shaped, with a red can topmark",
+     "Green, can-shaped, without a topmark",
+     "Yellow with an X topmark"
+    ],
+    "explain": "Region A: the starboard hand mark is green, conical, pillar or spar; topmark a single green cone point upwards; light green.",
+    "ref_label": "Starboard Hand Mark (Region A)"
+   }
+  },
+  {
+   "id": "iala-04",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 3
+   },
+   "ru": {
+    "q": "Какого цвета знак левой стороны в Регионе Б?",
+    "options": [
+     "Зелёного",
+     "Красного",
+     "Жёлтого",
+     "Чёрного с красной полосой"
+    ],
+    "explain": "В Регионе Б цвета латеральных знаков обратные Региону А: левая сторона — зелёная (форма — цилиндр), правая — красная (форма — конус). Формы и топовые фигуры у сторон те же, что в Регионе А.",
+    "ref_label": "Левая кромка канала (Регион Б, Port hand)"
+   },
+   "en": {
+    "q": "What colour is a port hand mark in Region B?",
+    "options": [
+     "Green",
+     "Red",
+     "Yellow",
+     "Black with a red band"
+    ],
+    "explain": "In Region B the lateral colours are reversed: port hand marks are green (can shape) and starboard hand marks red (cone shape). Shapes and topmarks per side are the same as in Region A.",
+    "ref_label": "Port Hand Mark (Region B)"
+   }
+  },
+  {
+   "id": "iala-05",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Относительно какого направления определяются стороны латеральных знаков?",
+    "options": [
+     "По общепринятому направлению ограждения — как правило, при входе с моря в порт, реку или эстуарий",
+     "Относительно севера",
+     "По направлению течения в момент прохода",
+     "По направлению движения своего судна"
+    ],
+    "explain": "Латеральные знаки обозначают стороны прохода по «общепринятому направлению ограждения»: при подходе с моря к гавани, реке, эстуарию; в других районах его устанавливает администрация (обычно по часовой стрелке вокруг материков), указывается на картах.",
+    "ref_label": "Левая кромка канала (Регион А, Port hand)"
+   },
+   "en": {
+    "q": "Relative to which direction are the sides of lateral marks defined?",
+    "options": [
+     "The conventional direction of buoyage — generally approaching a harbour, river or estuary from seaward",
+     "Relative to north",
+     "The direction of the current at the time of passage",
+     "The direction of one's own ship"
+    ],
+    "explain": "Lateral marks indicate the sides of the channel along the «conventional direction of buoyage»: approaching a harbour, river or estuary from seaward; elsewhere it is set by the authority (usually clockwise around continents) and shown on charts.",
+    "ref_label": "Port Hand Mark (Region A)"
+   }
+  },
+  {
+   "id": "iala-06",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 5
+   },
+   "ru": {
+    "q": "С какой стороны следует проходить северный кардинальный знак?",
+    "options": [
+     "К северу от него",
+     "К югу от него",
+     "С любой стороны",
+     "Его нужно оставлять слева по ходу"
+    ],
+    "explain": "Кардинальный знак показывает, с какой стороны от него находится безопасная вода: северный знак обходят к северу, южный — к югу, восточный — к востоку, западный — к западу.",
+    "ref_label": "Смысл и общая раскраска"
+   },
+   "en": {
+    "q": "On which side should a north cardinal mark be passed?",
+    "options": [
+     "To the north of it",
+     "To the south of it",
+     "On either side",
+     "It must be left on the port hand"
+    ],
+    "explain": "A cardinal mark shows on which side of it the safe water lies: pass a north mark to the north, a south mark to the south, an east mark to the east and a west mark to the west.",
+    "ref_label": "Purpose and General Colouring"
+   }
+  },
+  {
+   "id": "iala-07",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Какая топовая фигура у северного кардинального знака?",
+    "options": [
+     "Два чёрных конуса вершинами вверх",
+     "Два чёрных конуса вершинами вниз",
+     "Два конуса, соединённые основаниями",
+     "Два конуса, соединённые вершинами"
+    ],
+    "explain": "Северный кардинальный знак: два чёрных конуса вершинами вверх; окраска — чёрный над жёлтым; огонь белый VQ или Q (непрерывный).",
+    "ref_label": "North (N) — Север"
+   },
+   "en": {
+    "q": "What is the topmark of a north cardinal mark?",
+    "options": [
+     "Two black cones, points upward",
+     "Two black cones, points downward",
+     "Two cones base to base",
+     "Two cones point to point"
+    ],
+    "explain": "North cardinal mark: two black cones points upward; colour black above yellow; light white VQ or Q (continuous).",
+    "ref_label": "North (N) Cardinal Mark"
+   }
+  },
+  {
+   "id": "iala-08",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 9
+   },
+   "ru": {
+    "q": "Какая топовая фигура у западного кардинального знака?",
+    "options": [
+     "Два конуса, соединённые вершинами",
+     "Два конуса, соединённые основаниями",
+     "Два конуса вершинами вверх",
+     "Два шара"
+    ],
+    "explain": "Западный кардинальный знак: два чёрных конуса, соединённые вершинами (фигура «рюмка»); окраска — жёлтый с чёрной горизонтальной полосой; огонь VQ(9) 10 с или Q(9) 15 с.",
+    "ref_label": "West (W) — Запад"
+   },
+   "en": {
+    "q": "What is the topmark of a west cardinal mark?",
+    "options": [
+     "Two cones point to point",
+     "Two cones base to base",
+     "Two cones points upward",
+     "Two balls"
+    ],
+    "explain": "West cardinal mark: two black cones point to point («wineglass»); yellow with a black horizontal band; light VQ(9) 10 s or Q(9) 15 s.",
+    "ref_label": "West (W) Cardinal Mark"
+   }
+  },
+  {
+   "id": "iala-09",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Какой огонь у восточного кардинального знака?",
+    "options": [
+     "Белый, VQ(3) каждые 5 с или Q(3) каждые 10 с",
+     "Белый, VQ(9) каждые 10 с или Q(9) каждые 15 с",
+     "Белый, Q(6)+LFl каждые 15 с",
+     "Белый, Fl(2)"
+    ],
+    "explain": "Номер группы проблесков соответствует положению на циферблате: восток — 3 часа: VQ(3) 5 с или Q(3) 10 с; юг — 6 часов: Q(6)+LFl 15 с; запад — 9 часов: Q(9) 15 с; север — непрерывный Q или VQ.",
+    "ref_label": "East (E) — Восток"
+   },
+   "en": {
+    "q": "What light does an east cardinal mark show?",
+    "options": [
+     "White, VQ(3) every 5 s or Q(3) every 10 s",
+     "White, VQ(9) every 10 s or Q(9) every 15 s",
+     "White, Q(6)+LFl every 15 s",
+     "White, Fl(2)"
+    ],
+    "explain": "The flash group matches a clock face: east — 3 o'clock: VQ(3) 5 s or Q(3) 10 s; south — 6 o'clock: Q(6)+LFl 15 s; west — 9 o'clock: Q(9) 15 s; north — continuous Q or VQ.",
+    "ref_label": "East (E) Cardinal Mark"
+   }
+  },
+  {
+   "id": "iala-10",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 7
+   },
+   "ru": {
+    "q": "Зачем в огне южного кардинального знака добавлен длинный проблеск (LFl) после шести частых?",
+    "options": [
+     "Чтобы группу из 6 проблесков нельзя было спутать с группой из 3 или 9",
+     "Чтобы обозначить затонувшее судно",
+     "Это огонь знака отдельной опасности",
+     "Чтобы показать, что знак светящийся только ночью"
+    ],
+    "explain": "Огонь южного знака — Q(6)+LFl 15 с или VQ(6)+LFl 10 с. Длинный проблеск отмечает конец группы, чтобы при подсчёте 6 проблесков не перепутать её с группами 3 (восток) или 9 (запад).",
+    "ref_label": "South (S) — Юг"
+   },
+   "en": {
+    "q": "Why is a long flash (LFl) added after the six quick flashes of a south cardinal mark?",
+    "options": [
+     "So that the group of 6 cannot be confused with a group of 3 or 9",
+     "To mark a wreck",
+     "It is the light of an isolated danger mark",
+     "To show that the mark is lit only at night"
+    ],
+    "explain": "A south mark shows Q(6)+LFl 15 s or VQ(6)+LFl 10 s. The long flash marks the end of the group so that a count of 6 is not confused with 3 (east) or 9 (west).",
+    "ref_label": "South (S) Cardinal Mark"
+   }
+  },
+  {
+   "id": "iala-11",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 10
+   },
+   "ru": {
+    "q": "Как выглядит знак отдельной опасности?",
+    "options": [
+     "Чёрный с одной или несколькими красными полосами, топовая фигура — два чёрных шара, огонь белый Fl(2)",
+     "Красные и белые вертикальные полосы, топовая фигура — красный шар",
+     "Жёлтый, топовая фигура — жёлтый крест",
+     "Синие и жёлтые вертикальные полосы"
+    ],
+    "explain": "Знак отдельной опасности ставится на опасности ограниченного размера с безопасной водой вокруг: чёрный с красными горизонтальными полосами, два чёрных шара, огонь белый Fl(2).",
+    "ref_label": "Знак отдельной опасности (Isolated Danger Mark)"
+   },
+   "en": {
+    "q": "What does an isolated danger mark look like?",
+    "options": [
+     "Black with one or more red bands, two black spheres, white light Fl(2)",
+     "Red and white vertical stripes, a red sphere topmark",
+     "Yellow with a yellow cross topmark",
+     "Blue and yellow vertical stripes"
+    ],
+    "explain": "An isolated danger mark is placed on a danger of limited extent with navigable water all around: black with red horizontal bands, two black spheres, white light Fl(2).",
+    "ref_label": "Isolated Danger Mark"
+   }
+  },
+  {
+   "id": "iala-12",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 11
+   },
+   "ru": {
+    "q": "Что означает знак с красными и белыми вертикальными полосами и одним красным шаром?",
+    "options": [
+     "Знак чистой воды: вокруг него судоходные воды (осевая линия, подход с моря)",
+     "Знак отдельной опасности",
+     "Специальный знак",
+     "Знак левой стороны в Регионе Б"
+    ],
+    "explain": "Знак чистой воды: красные и белые вертикальные полосы, топовая фигура — один красный шар, огонь белый изофазный, затмевающийся, длиннопроблесковый 10 с или Mo(A).",
+    "ref_label": "Знак чистой воды (Safe Water Mark)"
+   },
+   "en": {
+    "q": "What does a mark with red and white vertical stripes and a single red sphere mean?",
+    "options": [
+     "Safe water mark: navigable water all around it (mid-channel or landfall)",
+     "Isolated danger mark",
+     "Special mark",
+     "Port hand mark in Region B"
+    ],
+    "explain": "Safe water mark: red and white vertical stripes, single red sphere topmark, white light isophase, occulting, one long flash every 10 s or Mo(A).",
+    "ref_label": "Safe Water Mark"
+   }
+  },
+  {
+   "id": "iala-13",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 12
+   },
+   "ru": {
+    "q": "Как выглядит специальный знак МАМС?",
+    "options": [
+     "Жёлтый, топовая фигура — жёлтый косой крест (X), огонь жёлтый",
+     "Чёрно-жёлтый, два конуса",
+     "Белый с синей полосой",
+     "Красный с зелёной полосой"
+    ],
+    "explain": "Специальный знак обозначает особый район или объект (ODAS, кабель, зона учений, свалка грунта и т. п.), указанный в навигационных документах: жёлтый, топовая фигура — жёлтый крест X, огонь жёлтый.",
+    "ref_label": "Специальный знак (Special Mark)"
+   },
+   "en": {
+    "q": "What does an IALA special mark look like?",
+    "options": [
+     "Yellow, with a yellow X-shaped topmark and a yellow light",
+     "Black and yellow with two cones",
+     "White with a blue band",
+     "Red with a green band"
+    ],
+    "explain": "A special mark indicates a special area or feature (ODAS, cable, exercise area, spoil ground etc.) shown in nautical documents: yellow, yellow X topmark, yellow light.",
+    "ref_label": "Special Mark"
+   }
+  },
+  {
+   "id": "iala-14",
+   "topic": "iala",
+   "answer": 0,
+   "ref": {
+    "topic": "iala",
+    "entry": 13
+   },
+   "ru": {
+    "q": "Как выглядит аварийный знак затонувшего судна (Emergency Wreck Marking Buoy)?",
+    "options": [
+     "Синие и жёлтые вертикальные полосы (от 4 до 8), топовая фигура — жёлтый прямой крест, огонь попеременный синий/жёлтый",
+     "Жёлтый с косым крестом X и жёлтым огнём",
+     "Чёрный с красными полосами и двумя шарами",
+     "Красные и белые вертикальные полосы"
+    ],
+    "explain": "Аварийный знак ставится временно на новое кораблекрушение: синие и жёлтые вертикальные полосы (от 4 до 8), топовая фигура — жёлтый вертикальный (прямой) крест, огонь Al.BY — попеременно синий и жёлтый.",
+    "ref_label": "Аварийный знак затонувшего судна (Emergency Wreck Marking Buoy)"
+   },
+   "en": {
+    "q": "What does an emergency wreck marking buoy look like?",
+    "options": [
+     "Blue and yellow vertical stripes (4 to 8), yellow upright cross topmark, alternating blue/yellow light",
+     "Yellow with an X topmark and a yellow light",
+     "Black with red bands and two spheres",
+     "Red and white vertical stripes"
+    ],
+    "explain": "The emergency wreck mark is placed temporarily on a new wreck: blue and yellow vertical stripes (4 to 8), a yellow upright cross topmark, light Al.BY — alternating blue and yellow.",
+    "ref_label": "Emergency Wreck Marking Buoy"
+   }
+  },
+  {
+   "id": "gmdss-01",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Что такое морской район A1?",
+    "options": [
+     "Район в зоне действия хотя бы одной береговой УКВ-станции с непрерывным ЦИВ",
+     "Район в зоне действия береговой ПВ-станции с ЦИВ",
+     "Район между 70° с.ш. и 70° ю.ш., покрытый спутниковой связью",
+     "Любой район за пределами территориальных вод"
+    ],
+    "explain": "СОЛАС гл. IV, правило 2: A1 — район в пределах зоны действия радиотелефонной связи хотя бы одной береговой УКВ-станции, обеспечивающей непрерывное оповещение с помощью ЦИВ (обычно 20–30 миль).",
+    "ref_label": "Морские районы A1–A4"
+   },
+   "en": {
+    "q": "What is sea area A1?",
+    "options": [
+     "An area within radiotelephone coverage of at least one VHF coast station with continuous DSC alerting",
+     "An area within coverage of an MF coast station with DSC",
+     "The area between 70°N and 70°S covered by satellite",
+     "Any area outside territorial waters"
+    ],
+    "explain": "SOLAS IV/2: A1 is an area within the radiotelephone coverage of at least one VHF coast station in which continuous DSC alerting is available (typically 20–30 miles).",
+    "ref_label": "Sea Areas A1–A4"
+   }
+  },
+  {
+   "id": "gmdss-02",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Какой морской район ГМССБ охватывает полярные области за пределами районов A1–A3?",
+    "options": [
+     "A4",
+     "A3",
+     "A2",
+     "A0"
+    ],
+    "explain": "Район A4 — всё, что вне районов A1, A2 и A3; на практике это полярные районы, где нет покрытия признанной спутниковой системой на геостационарных спутниках.",
+    "ref_label": "Морские районы A1–A4"
+   },
+   "en": {
+    "q": "Which GMDSS sea area covers the polar regions outside areas A1–A3?",
+    "options": [
+     "A4",
+     "A3",
+     "A2",
+     "A0"
+    ],
+    "explain": "Sea area A4 is everything outside A1, A2 and A3 — in practice the polar regions without coverage by a recognized geostationary satellite service.",
+    "ref_label": "Sea Areas A1–A4"
+   }
+  },
+  {
+   "id": "gmdss-03",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 5
+   },
+   "ru": {
+    "q": "На каком канале УКВ передаётся сигнал бедствия ЦИВ (DSC)?",
+    "options": [
+     "Канал 70",
+     "Канал 16",
+     "Канал 13",
+     "Канал 6"
+    ],
+    "explain": "Канал 70 (156,525 МГц) отведён только для цифрового избирательного вызова; голосовой обмен бедствия после вызова ЦИВ идёт на канале 16.",
+    "ref_label": "Что такое DSC и на каких частотах он работает"
+   },
+   "en": {
+    "q": "On which VHF channel is a DSC distress alert transmitted?",
+    "options": [
+     "Channel 70",
+     "Channel 16",
+     "Channel 13",
+     "Channel 6"
+    ],
+    "explain": "Channel 70 (156.525 MHz) is reserved for digital selective calling only; distress voice traffic after the DSC alert takes place on channel 16.",
+    "ref_label": "What DSC Is and What Frequencies It Uses"
+   }
+  },
+  {
+   "id": "gmdss-04",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Какая частота используется для ЦИВ бедствия в ПВ-диапазоне (MF)?",
+    "options": [
+     "2187,5 кГц",
+     "2182 кГц",
+     "518 кГц",
+     "8414,5 кГц"
+    ],
+    "explain": "ПВ: 2187,5 кГц — ЦИВ бедствия и безопасности; 2182 кГц — радиотелефонный обмен бедствия; 518 кГц — NAVTEX; 8414,5 кГц — ЦИВ в КВ-диапазоне.",
+    "ref_label": "Что такое DSC и на каких частотах он работает"
+   },
+   "en": {
+    "q": "Which frequency is used for MF DSC distress alerts?",
+    "options": [
+     "2187.5 kHz",
+     "2182 kHz",
+     "518 kHz",
+     "8414.5 kHz"
+    ],
+    "explain": "MF: 2187.5 kHz — DSC distress and safety; 2182 kHz — radiotelephony distress traffic; 518 kHz — NAVTEX; 8414.5 kHz — HF DSC.",
+    "ref_label": "What DSC Is and What Frequencies It Uses"
+   }
+  },
+  {
+   "id": "gmdss-05",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 3
+   },
+   "ru": {
+    "q": "Из скольких цифр состоит MMSI судовой станции и с чего он начинается?",
+    "options": [
+     "Из 9 цифр, начинается с трёхзначного кода страны MID",
+     "Из 7 цифр, начинается с 00",
+     "Из 9 цифр, начинается с 111",
+     "Из 10 цифр, начинается с номера ИМО"
+    ],
+    "explain": "MMSI судовой станции — 9 цифр, первые три — MID (Maritime Identification Digits, код страны флага), например 273 — Россия.",
+    "ref_label": "Что такое MMSI и его структура"
+   },
+   "en": {
+    "q": "How many digits does a ship station MMSI have and how does it start?",
+    "options": [
+     "9 digits, starting with the three-digit country code MID",
+     "7 digits, starting with 00",
+     "9 digits, starting with 111",
+     "10 digits, starting with the IMO number"
+    ],
+    "explain": "A ship station MMSI has 9 digits; the first three are the MID (Maritime Identification Digits, the flag-state code), e.g. 273 for Russia.",
+    "ref_label": "What MMSI Is and Its Structure"
+   }
+  },
+  {
+   "id": "gmdss-06",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 4
+   },
+   "ru": {
+    "q": "С каких цифр начинается MMSI береговой станции?",
+    "options": [
+     "С 00",
+     "С одного 0",
+     "С 111",
+     "С 99"
+    ],
+    "explain": "Береговая станция: 00 + MID + 4 цифры. Групповой вызов начинается с одного 0, воздушное судно SAR — с 111, средство навигационного ограждения с AIS — с 99.",
+    "ref_label": "Форматы MMSI для разных типов станций"
+   },
+   "en": {
+    "q": "Which digits does a coast station MMSI begin with?",
+    "options": [
+     "00",
+     "A single 0",
+     "111",
+     "99"
+    ],
+    "explain": "Coast station: 00 + MID + 4 digits. A group call starts with a single 0, an SAR aircraft with 111 and an AIS aid to navigation with 99.",
+    "ref_label": "MMSI Formats for Different Station Types"
+   }
+  },
+  {
+   "id": "gmdss-07",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 9
+   },
+   "ru": {
+    "q": "Как САРТ (SART) выглядит на экране радара ищущего судна?",
+    "options": [
+     "Как линия из 12 точек вдоль пеленга на САРТ",
+     "Как треугольник AIS с подписью SART",
+     "Как концентрические кольца вокруг своего судна",
+     "САРТ на радаре не виден, только на ECDIS"
+    ],
+    "explain": "Радиолокационный ответчик САРТ работает в X-диапазоне (9 ГГц): при облучении радаром он отвечает серией импульсов, которая отображается линией из 12 точек вдоль пеленга, ближняя точка — место САРТ.",
+    "ref_label": "САРТ и AIS-SART (радиолокационные ответчики)"
+   },
+   "en": {
+    "q": "How does a SART appear on the radar screen of a searching ship?",
+    "options": [
+     "As a line of 12 dots along the bearing of the SART",
+     "As an AIS triangle labelled SART",
+     "As concentric rings around own ship",
+     "A SART is not visible on radar, only on ECDIS"
+    ],
+    "explain": "A radar SART works in the X-band (9 GHz): when interrogated by radar it replies with a pulse train displayed as a line of 12 dots along its bearing, the nearest dot marking the SART position.",
+    "ref_label": "SART and AIS-SART (Radar Transponders)"
+   }
+  },
+  {
+   "id": "gmdss-08",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 10
+   },
+   "ru": {
+    "q": "На какой частоте передаются международные сообщения NAVTEX на английском языке?",
+    "options": [
+     "518 кГц",
+     "490 кГц",
+     "2187,5 кГц",
+     "156,525 МГц"
+    ],
+    "explain": "NAVTEX: 518 кГц — международная служба на английском языке; 490 кГц (и 4209,5 кГц) — национальные передачи, в том числе на местных языках.",
+    "ref_label": "NAVTEX"
+   },
+   "en": {
+    "q": "On which frequency are international NAVTEX messages in English broadcast?",
+    "options": [
+     "518 kHz",
+     "490 kHz",
+     "2187.5 kHz",
+     "156.525 MHz"
+    ],
+    "explain": "NAVTEX: 518 kHz — international service in English; 490 kHz (and 4209.5 kHz) — national transmissions, including local languages.",
+    "ref_label": "NAVTEX"
+   }
+  },
+  {
+   "id": "gmdss-09",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 8
+   },
+   "ru": {
+    "q": "На какой частоте работает спутниковая АРБ (EPIRB) системы КОСПАС-САРСАТ?",
+    "options": [
+     "406 МГц",
+     "121,5 МГц как основная",
+     "1,6 ГГц Inmarsat",
+     "9 ГГц"
+    ],
+    "explain": "АРБ КОСПАС-САРСАТ передаёт сигнал бедствия с кодом опознавания на 406 МГц; маломощный сигнал 121,5 МГц используется для приводения на буй на месте.",
+    "ref_label": "АРБ / EPIRB (аварийный радиобуй)"
+   },
+   "en": {
+    "q": "On which frequency does a COSPAS-SARSAT EPIRB operate?",
+    "options": [
+     "406 MHz",
+     "121.5 MHz as the main frequency",
+     "1.6 GHz Inmarsat",
+     "9 GHz"
+    ],
+    "explain": "A COSPAS-SARSAT EPIRB transmits its coded distress alert on 406 MHz; a low-power 121.5 MHz signal is used for homing on scene.",
+    "ref_label": "EPIRB (Emergency Position-Indicating Radio Beacon)"
+   }
+  },
+  {
+   "id": "gmdss-10",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "distress_signals",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Сигнал бедствия по УКВ ЦИВ подан по ошибке. Что делать после сброса аппаратуры?",
+    "options": [
+     "Голосом на канале 16 передать отмену всем станциям: «ALL STATIONS … CANCEL MY DISTRESS ALERT OF (дата, время) UTC»",
+     "Ничего — береговая станция сама поймёт, что тревога ложная",
+     "Выключить УКВ и не выходить в эфир до прихода в порт",
+     "Повторно нажать кнопку DISTRESS, чтобы отменить первую посылку"
+    ],
+    "explain": "МСЭ RR ст. 32 (п. 32.53A–32.53E) и практика ИМО: прекратить передачу, затем голосом на связанной частоте (УКВ — канал 16) объявить всем станциям название, позывной, MMSI и «CANCEL MY DISTRESS ALERT OF [дата/время] UTC», и продолжать слушать канал.",
+    "ref_label": "VHF DSC — отмена ложного сигнала"
+   },
+   "en": {
+    "q": "A VHF DSC distress alert was sent by mistake. What should be done after resetting the equipment?",
+    "options": [
+     "Cancel by voice on channel 16 to all stations: «ALL STATIONS … CANCEL MY DISTRESS ALERT OF (date, time) UTC»",
+     "Nothing — the coast station will realise the alert is false",
+     "Switch off the VHF and stay off the air until arrival in port",
+     "Press the DISTRESS button again to cancel the first alert"
+    ],
+    "explain": "ITU RR Art. 32 (Nos. 32.53A–32.53E) and IMO practice: stop the transmission, then by voice on the associated frequency (VHF channel 16) announce to all stations the ship's name, call sign, MMSI and «CANCEL MY DISTRESS ALERT OF [date/time] UTC», and keep listening on the channel.",
+    "ref_label": "VHF DSC — Cancelling a False Alert"
+   }
+  },
+  {
+   "id": "gmdss-11",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "distress_signals",
+    "entry": 9
+   },
+   "ru": {
+    "q": "АРБ сработала случайно. Каков правильный первый шаг?",
+    "options": [
+     "Связаться с ближайшим спасательно-координационным центром (MRCC) и сообщить о ложной тревоге",
+     "Просто выключить АРБ — тревога отменится автоматически",
+     "Передать отмену голосом на канале 16",
+     "Отправить отмену через NAVTEX"
+    ],
+    "explain": "Рекомендации USCG NAVCEN и практика КОСПАС-САРСАТ: выключение буя само по себе тревогу не отменяет — сигнал уже мог быть принят и обработан. Нужно сообщить в ближайший MRCC/RCC (любым средством связи), после чего выключить АРБ.",
+    "ref_label": "АРБ (EPIRB) — отмена при случайном срабатывании"
+   },
+   "en": {
+    "q": "An EPIRB has been activated accidentally. What is the correct first step?",
+    "options": [
+     "Contact the nearest rescue coordination centre (MRCC) and report the false alert",
+     "Simply switch off the EPIRB — the alert cancels automatically",
+     "Cancel by voice on channel 16",
+     "Send a cancellation via NAVTEX"
+    ],
+    "explain": "USCG NAVCEN guidance and COSPAS-SARSAT practice: switching the beacon off does not cancel the alert, which may already have been received and processed. Report to the nearest MRCC/RCC by any means, then switch the EPIRB off.",
+    "ref_label": "EPIRB — Cancelling an Accidental Activation"
+   }
+  },
+  {
+   "id": "gmdss-12",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "distress_signals",
+    "entry": 10
+   },
+   "ru": {
+    "q": "Почему отмена ложной тревоги через Inmarsat-C или АРБ отличается от отмены по УКВ ЦИВ?",
+    "options": [
+     "Это точечные системы: тревога уходит в конкретный центр, поэтому отмену нужно передать именно этому центру (RCC), эфирного «отбоя» для них нет",
+     "Потому что их сигналы слышат все суда поблизости",
+     "Потому что они вообще не требуют отмены",
+     "Потому что отмену по ним даёт только капитан порта"
+    ],
+    "explain": "УКВ/ПВ/КВ ЦИВ — широковещательные: вызов слышат все станции, отмена объявляется всем в эфир. Inmarsat-C (через LES) и АРБ (через КОСПАС-САРСАТ) — точечные: тревогу получает конкретный RCC, и отменять её нужно прямым обращением к нему.",
+    "ref_label": "Широковещательные и точечные системы — почему отмена разная"
+   },
+   "en": {
+    "q": "Why is cancelling a false alert sent via Inmarsat-C or an EPIRB different from VHF DSC?",
+    "options": [
+     "They are point-to-point systems: the alert goes to a specific centre, so the cancellation must go to that RCC; there is no broadcast «all clear» for them",
+     "Because all nearby ships hear their signals",
+     "Because they need no cancellation at all",
+     "Because only the harbour master can cancel them"
+    ],
+    "explain": "VHF/MF/HF DSC are broadcast systems: every station hears the alert, so the cancellation is announced to all on the air. Inmarsat-C (via the LES) and EPIRBs (via COSPAS-SARSAT) are point-to-point: a specific RCC receives the alert and must be contacted directly to cancel it.",
+    "ref_label": "Broadcast vs. Point-to-Point Systems — Why Cancellation Differs"
+   }
+  },
+  {
+   "id": "gmdss-13",
+   "topic": "gmdss",
+   "answer": 0,
+   "ref": {
+    "topic": "gmdss",
+    "entry": 6
+   },
+   "ru": {
+    "q": "После передачи ЦИВ бедствия по УКВ, где ведётся голосовое сообщение MAYDAY?",
+    "options": [
+     "На канале 16",
+     "На канале 70",
+     "На канале 13",
+     "На любом свободном рабочем канале"
+    ],
+    "explain": "Порядок: вызов ЦИВ бедствия на канале 70 → ожидание подтверждения → голосовое сообщение бедствия MAYDAY на канале 16 (156,8 МГц).",
+    "ref_label": "Порядок подачи сигнала бедствия через DSC"
+   },
+   "en": {
+    "q": "After a VHF DSC distress alert, where is the MAYDAY voice message sent?",
+    "options": [
+     "On channel 16",
+     "On channel 70",
+     "On channel 13",
+     "On any free working channel"
+    ],
+    "explain": "Sequence: DSC distress alert on channel 70 → wait for acknowledgement → MAYDAY distress voice message on channel 16 (156.8 MHz).",
+    "ref_label": "Procedure for Sending a Distress Alert via DSC"
+   }
+  },
+  {
+   "id": "smcp-01",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 0
+   },
+   "ru": {
+    "q": "Какое из слов НЕ является маркером сообщения SMCP?",
+    "options": [
+     "ORDER",
+     "INSTRUCTION",
+     "WARNING",
+     "INTENTION"
+    ],
+    "explain": "SMCP (резолюция A.918(22)) устанавливает 8 маркеров: INSTRUCTION, ADVICE, WARNING, INFORMATION, QUESTION, ANSWER, REQUEST, INTENTION. Слова ORDER среди них нет.",
+    "ref_label": "Маркеры сообщений (Message Markers)"
+   },
+   "en": {
+    "q": "Which word is NOT an SMCP message marker?",
+    "options": [
+     "ORDER",
+     "INSTRUCTION",
+     "WARNING",
+     "INTENTION"
+    ],
+    "explain": "SMCP (Resolution A.918(22)) sets eight markers: INSTRUCTION, ADVICE, WARNING, INFORMATION, QUESTION, ANSWER, REQUEST, INTENTION. ORDER is not one of them.",
+    "ref_label": "Message Markers"
+   }
+  },
+  {
+   "id": "smcp-02",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 0
+   },
+   "ru": {
+    "q": "Каким маркером SMCP судно сообщает о собственных намеченных действиях?",
+    "options": [
+     "INTENTION",
+     "INSTRUCTION",
+     "ADVICE",
+     "REQUEST"
+    ],
+    "explain": "INTENTION — сообщение о собственных намеченных действиях судна («INTENTION: I will alter course to starboard»). INSTRUCTION — указание другому (обычно от уполномоченного: СУДС, военный корабль), ADVICE — совет, REQUEST — просьба.",
+    "ref_label": "Маркеры сообщений (Message Markers)"
+   },
+   "en": {
+    "q": "Which SMCP marker does a ship use to announce her own planned action?",
+    "options": [
+     "INTENTION",
+     "INSTRUCTION",
+     "ADVICE",
+     "REQUEST"
+    ],
+    "explain": "INTENTION announces the ship's own intended action («INTENTION: I will alter course to starboard»). INSTRUCTION is a directive to another (usually from an authority such as VTS or a warship), ADVICE is a recommendation, REQUEST asks for action.",
+    "ref_label": "Message Markers"
+   }
+  },
+  {
+   "id": "smcp-03",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Что означает команда на руль «Hard-a-starboard»?",
+    "options": [
+     "Переложить руль на максимальный угол вправо",
+     "Привести судно на курс 090°",
+     "Вернуть руль в диаметральную плоскость",
+     "Не допускать ухода носа вправо"
+    ],
+    "explain": "SMCP, Standard Wheel Orders: Hard-a-port / Hard-a-starboard — руль на максимальный угол в сторону указанного борта.",
+    "ref_label": "Стандартные команды на руль (Wheel Orders)"
+   },
+   "en": {
+    "q": "What does the wheel order «Hard-a-starboard» mean?",
+    "options": [
+     "Put the rudder hard over to starboard",
+     "Bring the ship onto 090°",
+     "Return the rudder to amidships",
+     "Do not let her head go to starboard"
+    ],
+    "explain": "SMCP Standard Wheel Orders: Hard-a-port / Hard-a-starboard — rudder hard over to the side indicated.",
+    "ref_label": "Standard Wheel Orders"
+   }
+  },
+  {
+   "id": "smcp-04",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Что означает команда «Steady as she goes»?",
+    "options": [
+     "Удерживать курс, на котором судно находится в момент команды",
+     "Вернуть руль прямо",
+     "Лечь на ранее заданный курс",
+     "Уменьшить ход до самого малого"
+    ],
+    "explain": "SMCP: «Steady as she goes» — держать курс по компасу, на котором судно было в момент подачи команды; рулевой отвечает и докладывает курс.",
+    "ref_label": "Стандартные команды на руль (Wheel Orders)"
+   },
+   "en": {
+    "q": "What does «Steady as she goes» mean?",
+    "options": [
+     "Steer the course the ship is heading at the moment of the order",
+     "Put the rudder amidships",
+     "Return to the previously ordered course",
+     "Reduce to dead slow"
+    ],
+    "explain": "SMCP: «Steady as she goes» — steer on the compass heading at the moment the order was given; the helmsman acknowledges and reports the course.",
+    "ref_label": "Standard Wheel Orders"
+   }
+  },
+  {
+   "id": "smcp-05",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Как рулевой должен отвечать на команду на руль по SMCP?",
+    "options": [
+     "Дословно повторить команду, исполнить её и доложить об исполнении",
+     "Ответить «Yes» и исполнить",
+     "Исполнить молча, чтобы не занимать эфир",
+     "Повторить только если команда неясна"
+    ],
+    "explain": "SMCP: все команды на руль рулевой повторяет дословно; вахтенный помощник убеждается, что команда понята и выполнена верно; рулевой докладывает об исполнении («Starboard ten» → «Starboard ten» → «Ten of starboard wheel on»).",
+    "ref_label": "Стандартные команды на руль (Wheel Orders)"
+   },
+   "en": {
+    "q": "How must the helmsman respond to a wheel order under SMCP?",
+    "options": [
+     "Repeat the order word for word, carry it out and report when executed",
+     "Answer «Yes» and carry it out",
+     "Carry it out silently to keep the bridge quiet",
+     "Repeat only if the order is unclear"
+    ],
+    "explain": "SMCP: all wheel orders are repeated verbatim by the helmsman; the officer of the watch ensures they are carried out correctly; the helmsman reports execution («Starboard ten» → «Starboard ten» → «Ten of starboard wheel on»).",
+    "ref_label": "Standard Wheel Orders"
+   }
+  },
+  {
+   "id": "smcp-06",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Что означает команда «Midships»?",
+    "options": [
+     "Руль прямо, в диаметральную плоскость (0°)",
+     "Остановить машину",
+     "Держать на середине фарватера",
+     "Половина хода вперёд"
+    ],
+    "explain": "SMCP: «Midships» — переложить руль в положение «прямо» (0°).",
+    "ref_label": "Стандартные команды на руль (Wheel Orders)"
+   },
+   "en": {
+    "q": "What does the order «Midships» mean?",
+    "options": [
+     "Rudder to the amidships position (0°)",
+     "Stop the engine",
+     "Keep to the middle of the fairway",
+     "Half ahead"
+    ],
+    "explain": "SMCP: «Midships» — put the rudder to the amidships position (0°).",
+    "ref_label": "Standard Wheel Orders"
+   }
+  },
+  {
+   "id": "smcp-07",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 3
+   },
+   "ru": {
+    "q": "Что означает команда в машину «Finished with engine(s)»?",
+    "options": [
+     "Машина больше не нужна, немедленных команд с мостика не будет",
+     "Самый малый ход вперёд",
+     "Аварийная остановка",
+     "Проверить готовность машины к выходу"
+    ],
+    "explain": "SMCP Standard Engine Orders: «Finished with engine(s)» — главный двигатель больше не требуется; подаётся по окончании манёвров.",
+    "ref_label": "Стандартные команды в машину (Engine Orders)"
+   },
+   "en": {
+    "q": "What does the engine order «Finished with engine(s)» mean?",
+    "options": [
+     "The engines are no longer required; no further immediate orders from the bridge",
+     "Dead slow ahead",
+     "Emergency stop",
+     "Test the engines before departure"
+    ],
+    "explain": "SMCP Standard Engine Orders: «Finished with engine(s)» — main engines are no longer required; given at the end of manoeuvring.",
+    "ref_label": "Standard Engine Orders"
+   }
+  },
+  {
+   "id": "smcp-08",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Какое кодовое слово радиотелефонного алфавита соответствует букве Q?",
+    "options": [
+     "Quebec",
+     "Queen",
+     "Quintal",
+     "Quarter"
+    ],
+    "explain": "Фонетический алфавит ИКАО/ИМО (SMCP, раздел General): Q — Quebec.",
+    "ref_label": "Структура SMCP и радиотелефонный алфавит"
+   },
+   "en": {
+    "q": "Which phonetic alphabet code word stands for the letter Q?",
+    "options": [
+     "Quebec",
+     "Queen",
+     "Quintal",
+     "Quarter"
+    ],
+    "explain": "ICAO/IMO phonetic alphabet (SMCP General section): Q — Quebec.",
+    "ref_label": "Structure of SMCP and the Radiotelephone Alphabet"
+   }
+  },
+  {
+   "id": "smcp-09",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Как по SMCP произносится курс 015°?",
+    "options": [
+     "По цифрам: «zero-one-five degrees»",
+     "«Fifteen degrees»",
+     "«One-five»",
+     "«Zero-fifteen»"
+    ],
+    "explain": "SMCP: числа передаются по цифрам; курс — тремя цифрами со словом degrees: «zero-one-five degrees». Это защищает от ослышки (fifteen/fifty).",
+    "ref_label": "Структура SMCP и радиотелефонный алфавит"
+   },
+   "en": {
+    "q": "How is a course of 015° spoken in SMCP?",
+    "options": [
+     "Digit by digit: «zero-one-five degrees»",
+     "«Fifteen degrees»",
+     "«One-five»",
+     "«Zero-fifteen»"
+    ],
+    "explain": "SMCP: numbers are spoken digit by digit; courses use three figures followed by «degrees»: «zero-one-five degrees». This prevents mishearing (fifteen/fifty).",
+    "ref_label": "Structure of SMCP and the Radiotelephone Alphabet"
+   }
+  },
+  {
+   "id": "smcp-10",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Что означает сигнал PAN-PAN?",
+    "options": [
+     "Сообщение срочности: угроза безопасности судна или людей, но без непосредственной опасности гибели",
+     "Сообщение бедствия: судну грозит серьёзная и непосредственная опасность",
+     "Сообщение по безопасности мореплавания",
+     "Окончание радиообмена"
+    ],
+    "explain": "MAYDAY — бедствие (серьёзная и непосредственная опасность, нужна немедленная помощь); PAN-PAN — срочность; SÉCURITÉ — безопасность (навигационные и метеопредупреждения).",
+    "ref_label": "Соотношение с сигналами бедствия/срочности/безопасности"
+   },
+   "en": {
+    "q": "What does PAN-PAN signify?",
+    "options": [
+     "An urgency message: safety of a ship or person is at risk, without grave and imminent danger",
+     "A distress message: grave and imminent danger",
+     "A navigational safety message",
+     "End of communication"
+    ],
+    "explain": "MAYDAY — distress (grave and imminent danger, immediate assistance required); PAN-PAN — urgency; SÉCURITÉ — safety (navigational and meteorological warnings).",
+    "ref_label": "Relationship to Distress/Urgency/Safety Signals"
+   }
+  },
+  {
+   "id": "smcp-11",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 6
+   },
+   "ru": {
+    "q": "Каким словом начинается сообщение по безопасности, например навигационное предупреждение?",
+    "options": [
+     "SÉCURITÉ",
+     "MAYDAY",
+     "PAN-PAN",
+     "WARNING"
+    ],
+    "explain": "SÉCURITÉ (произносится «сэй-кюр-ри-тэй») — сигнал безопасности: важные навигационные и метеорологические предупреждения.",
+    "ref_label": "Соотношение с сигналами бедствия/срочности/безопасности"
+   },
+   "en": {
+    "q": "Which word begins a safety message such as a navigational warning?",
+    "options": [
+     "SÉCURITÉ",
+     "MAYDAY",
+     "PAN-PAN",
+     "WARNING"
+    ],
+    "explain": "SÉCURITÉ (pronounced «say-cure-ee-tay») is the safety signal for important navigational and meteorological warnings.",
+    "ref_label": "Relationship to Distress/Urgency/Safety Signals"
+   }
+  },
+  {
+   "id": "smcp-12",
+   "topic": "smcp",
+   "answer": 0,
+   "ref": {
+    "topic": "smcp",
+    "entry": 7
+   },
+   "ru": {
+    "q": "Что по SMCP должно передаваться при сдаче вахты на мостике?",
+    "options": [
+     "Положение, курс и скорость судна, навигационная обстановка, движение судов вокруг, погода, состояние оборудования и полученные распоряжения",
+     "Только время сдачи вахты",
+     "Только последнее место в судовом журнале",
+     "Ничего — принимающий изучает всё сам"
+    ],
+    "explain": "SMCP Part B «Handing over the watch»: передаются место, курс и скорость, особенности плавания, окружающее движение, погода, состояние навигационного оборудования, распоряжения капитана; вахту принимают, только убедившись, что всё понятно.",
+    "ref_label": "Передача вахты (Handing over the watch)"
+   },
+   "en": {
+    "q": "Under SMCP, what should be passed on when handing over the bridge watch?",
+    "options": [
+     "Position, course and speed, the navigational situation, surrounding traffic, weather, equipment status and standing orders",
+     "Only the time of handover",
+     "Only the last logbook position",
+     "Nothing — the relieving officer checks everything himself"
+    ],
+    "explain": "SMCP Part B «Handing over the watch»: position, course and speed, navigational particulars, surrounding traffic, weather, status of navigational equipment and the master's orders; the watch is taken over only when everything is understood.",
+    "ref_label": "Handing Over the Watch"
+   }
+  },
+  {
+   "id": "flags-01",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Что означает однофлажный сигнал «O» по МСС?",
+    "options": [
+     "Человек за бортом",
+     "Мне нужна медицинская помощь",
+     "Лоцман на борту",
+     "Мне нужен буксир"
+    ],
+    "explain": "МСС, однофлажные сигналы: O — «Человек за бортом». Флаг — красно-жёлтый, разделён по диагонали.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "What does the single-letter ICS signal «O» mean?",
+    "options": [
+     "Man overboard",
+     "I require medical assistance",
+     "I have a pilot on board",
+     "I require a tug"
+    ],
+    "explain": "International Code of Signals: O — «Man overboard». The flag is red and yellow, divided diagonally.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-02",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Каким флагом судно сообщает «Лоцман на борту»?",
+    "options": [
+     "H",
+     "G",
+     "P",
+     "Q"
+    ],
+    "explain": "МСС: H — «У меня на борту лоцман»; G — «Мне нужен лоцман»; P — в порту «Судно готово к отходу»; Q — «Прошу свободную практику».",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "Which flag means «I have a pilot on board»?",
+    "options": [
+     "H",
+     "G",
+     "P",
+     "Q"
+    ],
+    "explain": "ICS: H — «I have a pilot on board»; G — «I require a pilot»; P — in harbour «All persons should report on board as the vessel is about to proceed to sea»; Q — «My vessel is healthy and I request free pratique».",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-03",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Что означает однофлажный сигнал «A»?",
+    "options": [
+     "У меня спущен водолаз, держитесь в стороне малым ходом",
+     "Гружу или везу опасный груз",
+     "Изменяю курс вправо",
+     "Да (утвердительно)"
+    ],
+    "explain": "МСС: A — «У меня спущен водолаз; держитесь в стороне от меня малым ходом». B — опасный груз, E — изменяю курс вправо, C — да.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "What does the single-letter signal «A» mean?",
+    "options": [
+     "I have a diver down; keep well clear at slow speed",
+     "I am loading or carrying dangerous goods",
+     "I am altering my course to starboard",
+     "Yes (affirmative)"
+    ],
+    "explain": "ICS: A — «I have a diver down; keep well clear at slow speed». B — dangerous goods, E — altering course to starboard, C — affirmative.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-04",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Каким флагом судно сообщает о погрузке, выгрузке или перевозке опасного груза?",
+    "options": [
+     "B",
+     "J",
+     "D",
+     "U"
+    ],
+    "explain": "МСС: B — «Я гружу, выгружаю или везу опасный груз». J — «У меня пожар и опасный груз на борту», D — «Держитесь в стороне, я маневрирую с трудом», U — «Вы идёте к опасности».",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "Which flag indicates that a vessel is loading, unloading or carrying dangerous goods?",
+    "options": [
+     "B",
+     "J",
+     "D",
+     "U"
+    ],
+    "explain": "ICS: B — «I am taking in, discharging or carrying dangerous goods». J — «I am on fire and have dangerous cargo on board», D — «Keep clear of me; I am manoeuvring with difficulty», U — «You are running into danger».",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-05",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Что означает однофлажный сигнал «U»?",
+    "options": [
+     "Вы идёте к опасности",
+     "Мне нужна помощь",
+     "Остановите судно немедленно",
+     "Я не управляюсь"
+    ],
+    "explain": "МСС: U — «Вы идёте к опасности». V — мне нужна помощь, L — остановите своё судно немедленно, F — я не управляюсь, свяжитесь со мной.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "What does the single-letter signal «U» mean?",
+    "options": [
+     "You are running into danger",
+     "I require assistance",
+     "Stop your vessel instantly",
+     "I am disabled"
+    ],
+    "explain": "ICS: U — «You are running into danger». V — I require assistance, L — stop your vessel instantly, F — I am disabled; communicate with me.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-06",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Какой флаг означает «Мне нужна медицинская помощь»?",
+    "options": [
+     "W",
+     "V",
+     "Q",
+     "O"
+    ],
+    "explain": "МСС: W — «Мне нужна медицинская помощь»; V — «Мне нужна помощь»; Q — свободная практика; O — человек за бортом.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "Which flag means «I require medical assistance»?",
+    "options": [
+     "W",
+     "V",
+     "Q",
+     "O"
+    ],
+    "explain": "ICS: W — «I require medical assistance»; V — «I require assistance»; Q — free pratique; O — man overboard.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-07",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Что означает однофлажный сигнал «Q»?",
+    "options": [
+     "Моё судно здорово, прошу свободную практику",
+     "Держитесь в стороне от меня",
+     "Мне нужен буксир",
+     "Я дрейфую"
+    ],
+    "explain": "МСС: Q — «Моё судно здорово, и я прошу предоставить мне свободную практику». Флаг полностью жёлтый.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "What does the single-letter signal «Q» mean?",
+    "options": [
+     "My vessel is healthy and I request free pratique",
+     "Keep clear of me",
+     "I require a tug",
+     "I am dragging my anchor"
+    ],
+    "explain": "ICS: Q — «My vessel is healthy and I request free pratique». The flag is plain yellow.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-08",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Каким флагом судно сообщает «Мой якорь не держит (я дрейфую)»?",
+    "options": [
+     "Y",
+     "Z",
+     "M",
+     "S"
+    ],
+    "explain": "МСС: Y — «Я дрейфую на якоре»; Z — «Мне нужен буксир»; M — «Моё судно остановлено и не имеет хода относительно воды»; S — «Мои движители работают на задний ход».",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "Which flag means «I am dragging my anchor»?",
+    "options": [
+     "Y",
+     "Z",
+     "M",
+     "S"
+    ],
+    "explain": "ICS: Y — «I am dragging my anchor»; Z — «I require a tug»; M — «My vessel is stopped and making no way through the water»; S — «I am operating astern propulsion».",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-09",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Что означает однофлажный сигнал «D»?",
+    "options": [
+     "Держитесь в стороне от меня, я маневрирую с трудом",
+     "Изменяю курс влево",
+     "Нет (отрицательно)",
+     "Хочу установить с вами связь"
+    ],
+    "explain": "МСС: D — «Держитесь в стороне от меня — я маневрирую с трудом». I — изменяю курс влево, N — нет, K — хочу установить с вами связь.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "What does the single-letter signal «D» mean?",
+    "options": [
+     "Keep clear of me; I am manoeuvring with difficulty",
+     "I am altering my course to port",
+     "No (negative)",
+     "I wish to communicate with you"
+    ],
+    "explain": "ICS: D — «Keep clear of me; I am manoeuvring with difficulty». I — altering course to port, N — negative, K — I wish to communicate with you.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-10",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Какой флаг означает «Изменяю курс влево»?",
+    "options": [
+     "I",
+     "E",
+     "K",
+     "L"
+    ],
+    "explain": "МСС: I — «Изменяю курс влево»; E — «Изменяю курс вправо». Тот же смысл, что у одного и двух коротких звуков Правила 34.",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "Which flag means «I am altering my course to port»?",
+    "options": [
+     "I",
+     "E",
+     "K",
+     "L"
+    ],
+    "explain": "ICS: I — «I am altering my course to port»; E — «I am altering my course to starboard». The same meaning as two and one short blasts under Rule 34.",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-11",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Что означает флаг «P» («Синий Питер»), поднятый на судне в порту?",
+    "options": [
+     "Всем вернуться на судно — судно готовится к выходу в море",
+     "Лоцман на борту",
+     "Судно под карантином",
+     "Прошу свободную практику"
+    ],
+    "explain": "МСС: P в гавани — «Всем лицам прибыть на судно, так как судно готовится к выходу в море»; в море может означать «Мои сети зацепились за препятствие» (у рыболовных судов).",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "What does flag «P» (Blue Peter) mean when hoisted by a ship in harbour?",
+    "options": [
+     "All persons should report on board as the vessel is about to proceed to sea",
+     "Pilot on board",
+     "Ship is in quarantine",
+     "I request free pratique"
+    ],
+    "explain": "ICS: P in harbour — «All persons should report on board as the vessel is about to proceed to sea»; at sea it may be used by fishing vessels to mean «My nets have come fast upon an obstruction».",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "flags-12",
+   "topic": "flags",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Каким флагом можно потребовать «Немедленно остановите своё судно»?",
+    "options": [
+     "L",
+     "X",
+     "K",
+     "N"
+    ],
+    "explain": "МСС: L — «Немедленно остановите своё судно»; X — «Прекратите выполнение ваших намерений и следите за моими сигналами»; K — «Хочу установить с вами связь»; N — «Нет».",
+    "ref_label": "Однофлажные сигналы МСС (наиболее употребительные)"
+   },
+   "en": {
+    "q": "Which flag means «You should stop your vessel instantly»?",
+    "options": [
+     "L",
+     "X",
+     "K",
+     "N"
+    ],
+    "explain": "ICS: L — «You should stop your vessel instantly»; X — «Stop carrying out your intentions and watch for my signals»; K — «I wish to communicate with you»; N — «No».",
+    "ref_label": "Single-letter flag signals (most commonly used)"
+   }
+  },
+  {
+   "id": "meteo-01",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 0
+   },
+   "ru": {
+    "q": "Какой скорости ветра соответствуют 7 баллов по шкале Бофорта?",
+    "options": [
+     "28–33 узла",
+     "17–21 узел",
+     "34–40 узлов",
+     "41–47 узлов"
+    ],
+    "explain": "Шкала Бофорта (ВМО/NOAA): 5 баллов — 17–21 уз, 7 — 28–33 уз, 8 — 34–40 уз, 9 — 41–47 уз.",
+    "ref_label": "Шкала Бофорта — сжатая таблица (0-12 баллов)"
+   },
+   "en": {
+    "q": "What wind speed corresponds to Beaufort force 7?",
+    "options": [
+     "28–33 knots",
+     "17–21 knots",
+     "34–40 knots",
+     "41–47 knots"
+    ],
+    "explain": "Beaufort scale (WMO/NOAA): force 5 — 17–21 kn, 7 — 28–33 kn, 8 — 34–40 kn, 9 — 41–47 kn.",
+    "ref_label": "Beaufort scale — condensed table (Force 0-12)"
+   }
+  },
+  {
+   "id": "meteo-02",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 0
+   },
+   "ru": {
+    "q": "Сколько баллов по Бофорту соответствует ветру 34–40 узлов (gale)?",
+    "options": [
+     "8",
+     "6",
+     "7",
+     "10"
+    ],
+    "explain": "Шкала Бофорта: 34–40 уз — 8 баллов (Gale); 6 баллов — 22–27 уз, 7 — 28–33 уз, 10 — 48–55 уз.",
+    "ref_label": "Шкала Бофорта — сжатая таблица (0-12 баллов)"
+   },
+   "en": {
+    "q": "Which Beaufort force corresponds to 34–40 knots (gale)?",
+    "options": [
+     "8",
+     "6",
+     "7",
+     "10"
+    ],
+    "explain": "Beaufort scale: 34–40 kn is force 8 (Gale); force 6 is 22–27 kn, 7 is 28–33 kn, 10 is 48–55 kn.",
+    "ref_label": "Beaufort scale — condensed table (Force 0-12)"
+   }
+  },
+  {
+   "id": "meteo-03",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 0
+   },
+   "ru": {
+    "q": "С какой скорости ветра начинается 12 баллов (ураган)?",
+    "options": [
+     "64 узла и более",
+     "48 узлов",
+     "56 узлов",
+     "80 узлов"
+    ],
+    "explain": "12 баллов по Бофорту — ураган, 64 узла и более; 11 баллов — 56–63 уз, 10 баллов — 48–55 уз.",
+    "ref_label": "Шкала Бофорта — сжатая таблица (0-12 баллов)"
+   },
+   "en": {
+    "q": "From what wind speed does force 12 (hurricane) start?",
+    "options": [
+     "64 knots and above",
+     "48 knots",
+     "56 knots",
+     "80 knots"
+    ],
+    "explain": "Beaufort force 12 — hurricane, 64 knots and above; force 11 — 56–63 kn, force 10 — 48–55 kn.",
+    "ref_label": "Beaufort scale — condensed table (Force 0-12)"
+   }
+  },
+  {
+   "id": "meteo-04",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Сколько узлов обозначает одно целое перо на ветровой стрелке синоптической карты?",
+    "options": [
+     "Около 10 узлов",
+     "Около 5 узлов",
+     "Около 50 узлов",
+     "1 балл Бофорта"
+    ],
+    "explain": "Условные обозначения ветра: половина пера ≈ 5 уз, целое перо ≈ 10 уз, треугольный флажок ≈ 50 уз; значения складываются.",
+    "ref_label": "Ветровые перья (wind barbs)"
+   },
+   "en": {
+    "q": "How many knots does one full barb on a wind arrow represent?",
+    "options": [
+     "About 10 knots",
+     "About 5 knots",
+     "About 50 knots",
+     "1 Beaufort force"
+    ],
+    "explain": "Wind symbols: half barb ≈ 5 kn, full barb ≈ 10 kn, triangular pennant ≈ 50 kn; values add up.",
+    "ref_label": "Wind barbs"
+   }
+  },
+  {
+   "id": "meteo-05",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 5
+   },
+   "ru": {
+    "q": "Куда направлено древко ветровой стрелки на синоптической карте?",
+    "options": [
+     "От станции туда, откуда дует ветер",
+     "Туда, куда дует ветер",
+     "Всегда на север",
+     "К центру ближайшего циклона"
+    ],
+    "explain": "Древко ветрового пера направлено от кружка станции в сторону, откуда дует ветер; кружок без пера означает штиль.",
+    "ref_label": "Ветровые перья (wind barbs)"
+   },
+   "en": {
+    "q": "Which way does the shaft of a wind arrow on a weather map point?",
+    "options": [
+     "From the station towards where the wind is blowing from",
+     "Towards where the wind is blowing to",
+     "Always north",
+     "Towards the centre of the nearest low"
+    ],
+    "explain": "The barb shaft points from the station circle towards the direction the wind is blowing from; a circle without a shaft means calm.",
+    "ref_label": "Wind barbs"
+   }
+  },
+  {
+   "id": "meteo-06",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 6
+   },
+   "ru": {
+    "q": "В каких единицах указывается общая облачность на синоптической карте?",
+    "options": [
+     "В октантах (восьмых долях неба)",
+     "В процентах",
+     "В баллах от 0 до 12",
+     "В десятых долях неба, как на суше"
+    ],
+    "explain": "Облачность на картах станций указывается в октантах: 0 — ясно, 8 — сплошная облачность; 9 — небо не видно (туман и т. п.).",
+    "ref_label": "Облачность в октантах и модель станции"
+   },
+   "en": {
+    "q": "In what units is total cloud cover shown on a synoptic chart?",
+    "options": [
+     "Oktas (eighths of the sky)",
+     "Percent",
+     "A 0–12 scale",
+     "Tenths of the sky"
+    ],
+    "explain": "Cloud cover on station plots is given in oktas: 0 — clear, 8 — overcast; 9 — sky obscured (fog etc.).",
+    "ref_label": "Cloud cover in oktas and the station model"
+   }
+  },
+  {
+   "id": "meteo-07",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 7
+   },
+   "ru": {
+    "q": "Как изображается холодный фронт на синоптической карте?",
+    "options": [
+     "Синяя линия с треугольниками, направленными в сторону движения фронта",
+     "Красная линия с полукругами",
+     "Фиолетовая линия с чередованием треугольников и полукругов",
+     "Пунктирная чёрная линия"
+    ],
+    "explain": "Холодный фронт — синяя линия с треугольниками; тёплый — красная с полукругами; окклюзия — фиолетовая с чередованием; знаки обращены в сторону движения фронта.",
+    "ref_label": "Атмосферные фронты — условные обозначения"
+   },
+   "en": {
+    "q": "How is a cold front drawn on a synoptic chart?",
+    "options": [
+     "A blue line with triangles pointing in the direction of movement",
+     "A red line with semicircles",
+     "A purple line with alternating triangles and semicircles",
+     "A dashed black line"
+    ],
+    "explain": "Cold front — blue line with triangles; warm front — red line with semicircles; occlusion — purple with both alternating; symbols point in the direction of movement.",
+    "ref_label": "Weather front symbols"
+   }
+  },
+  {
+   "id": "meteo-08",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 7
+   },
+   "ru": {
+    "q": "Как изображается тёплый фронт?",
+    "options": [
+     "Красная линия с полукругами",
+     "Синяя линия с треугольниками",
+     "Линия с треугольниками и полукругами по разные стороны",
+     "Двойная коричневая линия"
+    ],
+    "explain": "Тёплый фронт — красная линия с полукруглыми знаками в сторону движения. Треугольники и полукруги по разные стороны линии означают стационарный фронт.",
+    "ref_label": "Атмосферные фронты — условные обозначения"
+   },
+   "en": {
+    "q": "How is a warm front drawn?",
+    "options": [
+     "A red line with semicircles",
+     "A blue line with triangles",
+     "A line with triangles and semicircles on opposite sides",
+     "A double brown line"
+    ],
+    "explain": "Warm front — red line with semicircles pointing in the direction of movement. Triangles and semicircles on opposite sides denote a stationary front.",
+    "ref_label": "Weather front symbols"
+   }
+  },
+  {
+   "id": "meteo-09",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Как вращается ветер вокруг циклона в Северном полушарии?",
+    "options": [
+     "Против часовой стрелки, с отклонением к центру",
+     "По часовой стрелке, от центра",
+     "По часовой стрелке, к центру",
+     "Ветер дует прямо к центру без вращения"
+    ],
+    "explain": "В Северном полушарии вокруг циклона (L) ветер закручивается против часовой стрелки и направлен внутрь, вокруг антициклона (H) — по часовой стрелке и наружу; в Южном — наоборот.",
+    "ref_label": "Центры давления (H/L) и изобары"
+   },
+   "en": {
+    "q": "How does the wind circulate around a low in the Northern Hemisphere?",
+    "options": [
+     "Anticlockwise, spiralling inwards",
+     "Clockwise, outwards",
+     "Clockwise, inwards",
+     "Straight towards the centre without rotation"
+    ],
+    "explain": "In the Northern Hemisphere wind circulates anticlockwise and inwards around a low (L), clockwise and outwards around a high (H); the reverse in the Southern Hemisphere.",
+    "ref_label": "Pressure centres (H/L) and isobars"
+   }
+  },
+  {
+   "id": "meteo-10",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Что означает сгущение изобар на карте?",
+    "options": [
+     "Большой барический градиент и сильный ветер",
+     "Штиль",
+     "Приближение антициклона с ясной погодой",
+     "Туман"
+    ],
+    "explain": "Чем ближе изобары друг к другу, тем больше барический градиент и тем сильнее ветер в этом районе.",
+    "ref_label": "Центры давления (H/L) и изобары"
+   },
+   "en": {
+    "q": "What do closely spaced isobars on a chart indicate?",
+    "options": [
+     "A steep pressure gradient and strong winds",
+     "Calm",
+     "An approaching high with fair weather",
+     "Fog"
+    ],
+    "explain": "The closer the isobars, the steeper the pressure gradient and the stronger the wind in that area.",
+    "ref_label": "Pressure centres (H/L) and isobars"
+   }
+  },
+  {
+   "id": "meteo-11",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 4
+   },
+   "ru": {
+    "q": "Какой высоте волн соответствует степень волнения 4 («умеренное»)?",
+    "options": [
+     "1,25–2,5 м",
+     "0,5–1,25 м",
+     "2,5–4 м",
+     "4–6 м"
+    ],
+    "explain": "Шкала состояния моря ВМО: 3 — 0,5–1,25 м, 4 — 1,25–2,5 м, 5 — 2,5–4 м, 6 — 4–6 м. Это шкала волнения, а не силы ветра.",
+    "ref_label": "Шкала состояния поверхности моря (степень волнения, 0-9)"
+   },
+   "en": {
+    "q": "What wave height corresponds to sea state 4 («moderate»)?",
+    "options": [
+     "1.25–2.5 m",
+     "0.5–1.25 m",
+     "2.5–4 m",
+     "4–6 m"
+    ],
+    "explain": "WMO sea state code: 3 — 0.5–1.25 m, 4 — 1.25–2.5 m, 5 — 2.5–4 m, 6 — 4–6 m. It describes waves, not wind force.",
+    "ref_label": "Sea state scale (state of the sea surface, 0-9)"
+   }
+  },
+  {
+   "id": "meteo-12",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "reference_tables",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Чему равен 1 гектопаскаль (гПа)?",
+    "options": [
+     "1 миллибару",
+     "1 мм рт. ст.",
+     "10 миллибарам",
+     "1 дюйму рт. ст."
+    ],
+    "explain": "1 гПа = 1 мбар; 1 мм рт. ст. ≈ 1,333 гПа; 1 дюйм рт. ст. ≈ 33,86 гПа. Стандартное давление 1013,25 гПа.",
+    "ref_label": "Таблица перевода единиц измерения"
+   },
+   "en": {
+    "q": "What is 1 hectopascal (hPa) equal to?",
+    "options": [
+     "1 millibar",
+     "1 mm of mercury",
+     "10 millibars",
+     "1 inch of mercury"
+    ],
+    "explain": "1 hPa = 1 mbar; 1 mmHg ≈ 1.333 hPa; 1 inHg ≈ 33.86 hPa. Standard pressure is 1013.25 hPa.",
+    "ref_label": "Unit conversion table"
+   }
+  },
+  {
+   "id": "meteo-13",
+   "topic": "meteo",
+   "answer": 0,
+   "ref": {
+    "topic": "meteorology",
+    "entry": 10
+   },
+   "ru": {
+    "q": "Что обычно записывается о погоде в судовой журнал каждую вахту?",
+    "options": [
+     "Направление и сила ветра, состояние моря, видимость, давление и температура воздуха",
+     "Только температура забортной воды",
+     "Только прогноз на следующие сутки",
+     "Погода записывается лишь при шторме"
+    ],
+    "explain": "В журнал регулярно вносятся направление и сила ветра (баллы Бофорта), волнение, видимость, давление и его тенденция, температура воздуха (и воды), облачность и явления погоды.",
+    "ref_label": "Запись погоды в судовом журнале"
+   },
+   "en": {
+    "q": "What weather information is normally logged each watch?",
+    "options": [
+     "Wind direction and force, sea state, visibility, pressure and air temperature",
+     "Only sea water temperature",
+     "Only the forecast for the next day",
+     "Weather is logged only in a storm"
+    ],
+    "explain": "The log regularly records wind direction and force (Beaufort), sea state, visibility, pressure and tendency, air (and sea) temperature, cloud and weather phenomena.",
+    "ref_label": "Recording weather in the ship's log"
+   }
+  },
+  {
+   "id": "isps-01",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 0
+   },
+   "ru": {
+    "q": "В каком документе закреплён Кодекс ОСПС и когда он вступил в силу?",
+    "options": [
+     "Глава XI-2 СОЛАС, 1 июля 2004 г.",
+     "Глава V СОЛАС, 1 января 2002 г.",
+     "МАРПОЛ, Приложение VI, 2005 г.",
+     "Конвенция ПДНВ, 2010 г."
+    ],
+    "explain": "Кодекс ОСПС принят в декабре 2002 г. вместе с новой главой XI-2 СОЛАС после событий 11 сентября 2001 г. и вступил в силу 1 июля 2004 г.",
+    "ref_label": "Почему появился Кодекс ОСПС"
+   },
+   "en": {
+    "q": "In which instrument is the ISPS Code made mandatory and when did it enter into force?",
+    "options": [
+     "SOLAS chapter XI-2, 1 July 2004",
+     "SOLAS chapter V, 1 January 2002",
+     "MARPOL Annex VI, 2005",
+     "STCW Convention, 2010"
+    ],
+    "explain": "The ISPS Code was adopted in December 2002 together with the new SOLAS chapter XI-2 after the events of 11 September 2001 and entered into force on 1 July 2004.",
+    "ref_label": "Why the ISPS Code came about"
+   }
+  },
+  {
+   "id": "isps-02",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 1
+   },
+   "ru": {
+    "q": "Какая часть Кодекса ОСПС обязательна?",
+    "options": [
+     "Часть A",
+     "Часть B",
+     "Обе части рекомендательные",
+     "Только приложения"
+    ],
+    "explain": "Часть A содержит обязательные требования; часть B — рекомендации по их выполнению (хотя некоторые государства придают отдельным её положениям обязательный характер).",
+    "ref_label": "Структура Кодекса: часть A и часть B"
+   },
+   "en": {
+    "q": "Which part of the ISPS Code is mandatory?",
+    "options": [
+     "Part A",
+     "Part B",
+     "Both parts are recommendatory",
+     "Only the appendices"
+    ],
+    "explain": "Part A contains mandatory requirements; Part B gives guidance on implementing them (although some states make parts of it mandatory).",
+    "ref_label": "Structure of the Code: Part A and Part B"
+   }
+  },
+  {
+   "id": "isps-03",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Сколько уровней охраны устанавливает Кодекс ОСПС?",
+    "options": [
+     "Три: 1 — нормальный, 2 — повышенный, 3 — исключительный",
+     "Два: обычный и тревожный",
+     "Четыре",
+     "Пять, по цветам"
+    ],
+    "explain": "Кодекс ОСПС, часть A, раздел 2: уровень охраны 1 — минимальные меры поддерживаются всегда; 2 — дополнительные меры на период повышенного риска; 3 — особые меры на ограниченный период, когда инцидент вероятен или неизбежен.",
+    "ref_label": "Общий принцип трёх уровней охраны"
+   },
+   "en": {
+    "q": "How many security levels does the ISPS Code set?",
+    "options": [
+     "Three: 1 — normal, 2 — heightened, 3 — exceptional",
+     "Two: normal and alarm",
+     "Four",
+     "Five, colour-coded"
+    ],
+    "explain": "ISPS Code Part A, section 2: security level 1 — minimum measures maintained at all times; 2 — additional measures for a period of heightened risk; 3 — further specific measures for a limited period when an incident is probable or imminent.",
+    "ref_label": "The general principle of the three security levels"
+   }
+  },
+  {
+   "id": "isps-04",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 11
+   },
+   "ru": {
+    "q": "Когда вводится уровень охраны 3?",
+    "options": [
+     "Когда инцидент охраны вероятен или неизбежен, на ограниченный период времени",
+     "Постоянно в любом иностранном порту",
+     "При каждой смене экипажа",
+     "При стоянке на якоре ночью"
+    ],
+    "explain": "Уровень охраны 3 — уровень, при котором на ограниченный период времени поддерживаются особые меры охраны, когда инцидент вероятен или неизбежен, даже если конкретная цель не установлена.",
+    "ref_label": "Уровень охраны 3 — исключительный"
+   },
+   "en": {
+    "q": "When is security level 3 set?",
+    "options": [
+     "When a security incident is probable or imminent, for a limited period of time",
+     "Permanently in any foreign port",
+     "At every crew change",
+     "When at anchor at night"
+    ],
+    "explain": "Security level 3 means further specific protective measures maintained for a limited period of time when a security incident is probable or imminent, although it may not be possible to identify the specific target.",
+    "ref_label": "Security Level 3 — exceptional"
+   }
+  },
+  {
+   "id": "isps-05",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 3
+   },
+   "ru": {
+    "q": "Кто такой офицер охраны судна (SSO)?",
+    "options": [
+     "Лицо на борту, назначенное компанией, ответственное перед капитаном за охрану судна и выполнение плана охраны",
+     "Сотрудник портовой администрации",
+     "Сотрудник компании на берегу, отвечающий за оценку охраны всех судов",
+     "Представитель классификационного общества"
+    ],
+    "explain": "Кодекс ОСПС A/2.1.6, A/12: SSO — лицо на борту, подотчётное капитану, назначенное компанией ответственным за охрану судна, включая выполнение и поддержание плана охраны и связь с CSO и PFSO.",
+    "ref_label": "Офицер охраны судна (SSO)"
+   },
+   "en": {
+    "q": "Who is the Ship Security Officer (SSO)?",
+    "options": [
+     "The person on board, accountable to the master, designated by the company as responsible for ship security and the security plan",
+     "An official of the port administration",
+     "A company shore employee responsible for assessing security of all ships",
+     "A classification society surveyor"
+    ],
+    "explain": "ISPS Code A/2.1.6, A/12: the SSO is the person on board the ship, accountable to the master, designated by the company as responsible for the security of the ship, including implementation and maintenance of the SSP and liaison with the CSO and PFSOs.",
+    "ref_label": "Ship Security Officer (SSO)"
+   }
+  },
+  {
+   "id": "isps-06",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 2
+   },
+   "ru": {
+    "q": "Кто отвечает за проведение оценки охраны судна (SSA) и разработку плана охраны (SSP)?",
+    "options": [
+     "Офицер охраны компании (CSO)",
+     "Капитан порта",
+     "Офицер охраны портового средства (PFSO)",
+     "Старший механик"
+    ],
+    "explain": "Кодекс ОСПС A/11: CSO обеспечивает проведение оценки охраны судна, разработку, представление на одобрение, выполнение и поддержание плана охраны судна.",
+    "ref_label": "Офицер охраны компании (CSO)"
+   },
+   "en": {
+    "q": "Who is responsible for having the Ship Security Assessment (SSA) carried out and the Ship Security Plan (SSP) developed?",
+    "options": [
+     "The Company Security Officer (CSO)",
+     "The harbour master",
+     "The Port Facility Security Officer (PFSO)",
+     "The chief engineer"
+    ],
+    "explain": "ISPS Code A/11: the CSO ensures that the ship security assessment is carried out and that the ship security plan is developed, submitted for approval, implemented and maintained.",
+    "ref_label": "Company Security Officer (CSO)"
+   }
+  },
+  {
+   "id": "isps-07",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 4
+   },
+   "ru": {
+    "q": "Кто отвечает за план охраны портового средства?",
+    "options": [
+     "Офицер охраны портового средства (PFSO)",
+     "Офицер охраны судна (SSO)",
+     "Капитан судна",
+     "Агент судна"
+    ],
+    "explain": "PFSO — лицо, назначенное ответственным за разработку, выполнение, пересмотр и поддержание плана охраны портового средства и за связь с SSO и CSO.",
+    "ref_label": "Офицер охраны портового средства (PFSO)"
+   },
+   "en": {
+    "q": "Who is responsible for the port facility security plan?",
+    "options": [
+     "The Port Facility Security Officer (PFSO)",
+     "The Ship Security Officer (SSO)",
+     "The ship's master",
+     "The ship's agent"
+    ],
+    "explain": "The PFSO is the person designated as responsible for the development, implementation, revision and maintenance of the port facility security plan and for liaison with SSOs and CSOs.",
+    "ref_label": "Port Facility Security Officer (PFSO)"
+   }
+  },
+  {
+   "id": "isps-08",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 13
+   },
+   "ru": {
+    "q": "На какой срок выдаётся Международное свидетельство об охране судна (ISSC)?",
+    "options": [
+     "Не более 5 лет, с промежуточной проверкой между 2-й и 3-й годовщинами",
+     "1 год без проверок",
+     "10 лет",
+     "Бессрочно"
+    ],
+    "explain": "Кодекс ОСПС A/19: ISSC выдаётся на срок не более 5 лет; проводится как минимум одна промежуточная проверка между второй и третьей годовщиной.",
+    "ref_label": "Международное свидетельство об охране судна (ISSC)"
+   },
+   "en": {
+    "q": "For how long is an International Ship Security Certificate (ISSC) issued?",
+    "options": [
+     "Not more than 5 years, with an intermediate verification between the 2nd and 3rd anniversaries",
+     "1 year without verification",
+     "10 years",
+     "Indefinitely"
+    ],
+    "explain": "ISPS Code A/19: the ISSC is issued for a period not exceeding 5 years, with at least one intermediate verification between the second and third anniversary dates.",
+    "ref_label": "International Ship Security Certificate (ISSC)"
+   }
+  },
+  {
+   "id": "isps-09",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 13
+   },
+   "ru": {
+    "q": "На какой срок выдаётся временное ISSC (Interim ISSC)?",
+    "options": [
+     "До 6 месяцев, без продления",
+     "До 12 месяцев с правом продления",
+     "До 3 месяцев",
+     "До 5 лет"
+    ],
+    "explain": "Кодекс ОСПС A/19.4: временное свидетельство выдаётся новому судну, при смене флага или компании, на срок не более 6 месяцев и не может быть продлено.",
+    "ref_label": "Международное свидетельство об охране судна (ISSC)"
+   },
+   "en": {
+    "q": "For how long is an Interim ISSC issued?",
+    "options": [
+     "Up to 6 months, not extendable",
+     "Up to 12 months, extendable",
+     "Up to 3 months",
+     "Up to 5 years"
+    ],
+    "explain": "ISPS Code A/19.4: an interim certificate is issued to a new ship, on change of flag or of company, valid for not more than 6 months and may not be extended.",
+    "ref_label": "International Ship Security Certificate (ISSC)"
+   }
+  },
+  {
+   "id": "isps-10",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 14
+   },
+   "ru": {
+    "q": "Что такое Декларация об охране (DoS)?",
+    "options": [
+     "Соглашение между судном и портовым средством (или другим судном) о мерах охраны, которые каждая сторона будет выполнять",
+     "Справка о количестве экипажа",
+     "Таможенная декларация на груз",
+     "Свидетельство о прохождении учений по охране"
+    ],
+    "explain": "Кодекс ОСПС A/5: DoS — соглашение между судном и портовым средством или другим судном, с которым оно взаимодействует, устанавливающее меры охраны, которые будет выполнять каждая сторона.",
+    "ref_label": "Декларация об охране (DoS)"
+   },
+   "en": {
+    "q": "What is a Declaration of Security (DoS)?",
+    "options": [
+     "An agreement between a ship and a port facility (or another ship) on the security measures each will implement",
+     "A crew list",
+     "A customs cargo declaration",
+     "A certificate of security drills completed"
+    ],
+    "explain": "ISPS Code A/5: a DoS is an agreement reached between a ship and either a port facility or other ship with which it interfaces, specifying the security measures each will implement.",
+    "ref_label": "Declaration of Security (DoS)"
+   }
+  },
+  {
+   "id": "isps-11",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 16
+   },
+   "ru": {
+    "q": "Что Кодекс ОСПС требует в отношении зон ограниченного доступа на судне?",
+    "options": [
+     "Определить их в плане охраны и контролировать доступ в них (мостик, машинное отделение, посты управления и т. п.)",
+     "Закрывать их только при уровне охраны 3",
+     "Пускать в них только лоцмана",
+     "Такого понятия в Кодексе нет"
+    ],
+    "explain": "План охраны судна определяет зоны ограниченного доступа (мостик, машинное отделение, посты управления, помещения с оборудованием охраны и т. п.) и меры по предотвращению несанкционированного доступа в них на каждом уровне охраны.",
+    "ref_label": "Контроль доступа и зоны ограниченного доступа"
+   },
+   "en": {
+    "q": "What does the ISPS Code require regarding restricted areas on board?",
+    "options": [
+     "Identify them in the ship security plan and control access to them (bridge, machinery spaces, control stations etc.)",
+     "Lock them only at security level 3",
+     "Allow only the pilot in",
+     "There is no such concept in the Code"
+    ],
+    "explain": "The ship security plan identifies restricted areas (bridge, machinery spaces, control stations, spaces with security equipment etc.) and the measures to prevent unauthorised access at each security level.",
+    "ref_label": "Access control and restricted areas"
+   }
+  },
+  {
+   "id": "isps-12",
+   "topic": "isps",
+   "answer": 0,
+   "ref": {
+    "topic": "isps",
+    "entry": 8
+   },
+   "ru": {
+    "q": "Судно у портового средства, где установлен уровень охраны 2, а государство флага установило для судна уровень 1. Какой уровень должно выдерживать судно?",
+    "options": [
+     "Не ниже уровня 2 — действует более строгий",
+     "Уровень 1 — по флагу",
+     "Любой по решению капитана",
+     "Уровень 3"
+    ],
+    "explain": "Судно должно выполнять меры не ниже уровня, установленного для портового средства, в котором оно находится, — действует более строгий из двух уровней (правило XI-2/4 СОЛАС, Кодекс ОСПС, часть A, раздел 7).",
+    "ref_label": "Общий принцип трёх уровней охраны"
+   },
+   "en": {
+    "q": "A ship is at a port facility set at security level 2, while her flag state has set level 1. Which level must she maintain?",
+    "options": [
+     "At least level 2 — the higher level applies",
+     "Level 1 — the flag level",
+     "Any level at the master's discretion",
+     "Level 3"
+    ],
+    "explain": "A ship shall not operate at a lower level than that set for the port facility she is at — the higher of the two applies (SOLAS regulation XI-2/4, ISPS Code Part A section 7).",
+    "ref_label": "The general principle of the three security levels"
+   }
+  }
+ ]
+}

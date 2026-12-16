@@ -1,11 +1,11 @@
 {
-  "name": "AZIMUTH",
-  "short_name": "AZIMUTH",
+  "name": "AZIMUTH Navigator",
+  "short_name": "AZIMUTH Navigator",
   "description": "Штурманские калькуляторы и теория для судоводителей — офлайн-первое приложение",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#0a0f1c",
+  "theme_color": "#06080d",
   "orientation": "any",
   "icons": [
     {

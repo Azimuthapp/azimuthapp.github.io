@@ -69,6 +69,13 @@ const PYTHON_MODULES = [
   "ship_profile.py",
   "wheel_over.py",
   "air_draft.py",
+  "mob.py",
+  "collision_avoidance.py",
+  "parallel_index.py",
+  "roll_risk.py",
+  "wind_load.py",
+  "tide_window.py",
+  "anchorage.py",
   // Добавлять сюда по мере переноса следующих калькуляторов.
 ];
 
