@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Спасибо за покупку — AZIMUTH</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1324">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<div class="wrap">
+  <header><a href="/" class="brand">AZIMUTH</a><a href="mailto:azimuthseahelp@yandex.ru" class="mail">azimuthseahelp@yandex.ru</a></header>
+  <h1>Спасибо за покупку!</h1>
+  <div id="wait" class="card">Проверяем оплату… Обычно это занимает несколько секунд.</div>
+  <div id="done" class="card" hidden>
+    <p id="what"></p>
+    <div id="key" class="key"></div>
+    <button id="copy" class="btn p" type="button">Скопировать ключ</button>
+    <p class="hint" style="margin-top:14px" id="how"></p>
+    <p class="hint">Ключ и инструкция отправлены на <b id="email"></b>. Если письма нет, проверьте «Спам». Чек «Мой налог» пришлёт Робокасса.</p>
+  </div>
+  <div id="slow" class="card warn" hidden>Оплата ещё обрабатывается. Ключ придёт на почту в течение нескольких минут. Если не пришёл за час — напишите нам на <a href="mailto:azimuthseahelp@yandex.ru">azimuthseahelp@yandex.ru</a> и укажите номер заказа <b id="inv"></b>.</div>
+</div>
+<script src="/js/shop.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search), tries = 0;
+  $("inv").textContent = q.get("InvId") || "";
+  var url = window.AZ_SHOP_URL + "?action=order&InvId=" + encodeURIComponent(q.get("InvId") || "") +
+    "&OutSum=" + encodeURIComponent(q.get("OutSum") || "") + "&SignatureValue=" + encodeURIComponent(q.get("SignatureValue") || "");
+  function slow() { $("wait").hidden = true; $("slow").hidden = false; }
+  function poll() {
+    if (!window.AZ_SHOP_URL || !q.get("InvId")) return slow();
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.status !== "paid") { if (++tries < 15) return setTimeout(poll, 3000); return slow(); }
+      $("wait").hidden = true; $("done").hidden = false;
+      $("what").textContent = d.item + ", лицензия № " + d.serial + (d.until ? ", действует по " + d.until : "") +
+        ". Устройства: " + [d.pc, d.phone].filter(Boolean).join(", ") + ".";
+      $("key").textContent = d.key; $("email").textContent = d.email;
+      $("how").textContent = d.product === "inspect"
+        ? "Откройте AZIMUTH Inspect → «Настройки» → «Полная версия» → «Вставить» → согласие с договором → «Активировать»."
+        : "Откройте AZIMUTH → «Активация» внизу бокового меню → вставьте ключ → согласие с договором → «Активировать». На каждом устройстве.";
+      $("copy").onclick = function () { navigator.clipboard && navigator.clipboard.writeText(d.key); $("copy").textContent = "Скопировано"; };
+    }).catch(function () { if (++tries < 15) setTimeout(poll, 3000); else slow(); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>

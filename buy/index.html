@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Покупка ключа AZIMUTH</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A1324">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<div class="wrap">
+  <header><a href="/" class="brand">AZIMUTH</a><a href="mailto:azimuthseahelp@yandex.ru" class="mail">azimuthseahelp@yandex.ru</a></header>
+  <h1>Покупка ключа</h1>
+  <p class="lead">Оплата картой или СБП через Робокассу. Ключ появится на этой странице сразу после оплаты и придёт на почту. Чек «Мой налог» пришлёт Робокасса.</p>
+
+  <div id="off" class="card warn" hidden>Онлайн-оплата пока не подключена. Напишите нам на <a href="mailto:azimuthseahelp@yandex.ru">azimuthseahelp@yandex.ru</a> — пришлём реквизиты.</div>
+
+  <form id="f" class="card" novalidate>
+    <label>Программа
+      <select id="product">
+        <option value="navigator">AZIMUTH Navigator</option>
+        <option value="inspect">AZIMUTH Inspect</option>
+      </select>
+    </label>
+    <div id="plans" class="plans" role="radiogroup"></div>
+
+    <div data-for="navigator">
+      <label>Код компьютера <small>в программе: «Активация» — PC-XXXX-XXXX</small>
+        <input id="pc" autocomplete="off" spellcheck="false" placeholder="PC-XXXX-XXXX"></label>
+    </div>
+    <label><span id="phone-label">Код телефона</span> <small>Android — AN-XXXX-XXXX, iPhone/iPad — IP-XXXX-XXXX</small>
+      <input id="phone" autocomplete="off" spellcheck="false" placeholder="AN-XXXX-XXXX или IP-XXXX-XXXX"></label>
+    <p class="hint" data-for="navigator">Один ключ Navigator — на компьютер и телефон. Можно указать одно устройство.</p>
+    <p class="hint" data-for="inspect">Код телефона: в приложении «Настройки» → «Полная версия».</p>
+
+    <div data-for="club">
+      <label>Ваш ключ AZIMUTH Navigator <small>на 6 или 12 месяцев, действующий</small>
+        <textarea id="nav_key" rows="3" spellcheck="false" placeholder="AZ2-…"></textarea></label>
+    </div>
+
+    <label>E-mail для ключа и чека
+      <input id="email" type="email" autocomplete="email" placeholder="you@mail.ru"></label>
+
+    <label class="check"><input id="consent" type="checkbox"><span>Принимаю условия <a id="offer" href="/docs/oferta.pdf" target="_blank">договора-оферты</a> и даю согласие на обработку e-mail и кода устройства для выдачи ключа</span></label>
+
+    <p id="err" class="err" hidden></p>
+    <p class="hint warnline">Проверьте коды устройств: ключ выпускается именно на них. Если ошиблись — ответьте на письмо с ключом, перевыпустим.</p>
+    <button id="pay" class="btn p" type="submit">Перейти к оплате</button>
+  </form>
+</div>
+<script src="/js/shop.js"></script>
+<script src="buy.js"></script>
+</body>
+</html>
