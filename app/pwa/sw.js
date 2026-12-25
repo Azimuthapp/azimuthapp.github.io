@@ -117,7 +117,7 @@
 // v52: 1.7.1 — согласованный порядок покупки и обработки данных.
 // v53: курсы и пеленги, судовые огни и офлайн-переводчик.
 // v55: таблица девиации, дальность, перевод румбов и планирование перехода.
-const CACHE_NAME = "shiphelper-v57";
+const CACHE_NAME = "shiphelper-v66";
 
 // Стабильное имя — НЕ зависит от CACHE_NAME и не чистится при его
 // бампе (см. activate ниже). Версия в имени — на случай, если сама
@@ -176,10 +176,19 @@ const APP_SHELL = [
   "./js/ship-light-view.js",
   "./js/lights-360.js",
   "./js/home.js",
+  "./js/search.js",
+  "./js/favorites.js",
+  "./js/backup.js",
+  "./js/input-ux.js",
+  "./js/tour.js",
   "./js/scroll-ui.js",
   "./js/navigator2.js",
+  "./js/navigator21.js",
+  "./js/ship-construction.js",
+  "./ship/construction.json",
   "./js/exam.js",
   "./css/navigator2.css",
+  "./css/navigator21.css",
   "./exam/questions.json",
   "./img/colregs/NRHB_23_Intl_dii.webp",
   "./img/colregs/NRHB_23_a.webp",
@@ -239,6 +248,11 @@ const APP_SHELL = [
 const CORE_FILES = [
   "../core/__init__.py",
   "../core/compass.py",
+  "../core/astronomy.py",
+  "../core/nav_stars.py",
+  "../core/star_sight.py",
+  "../core/twilight.py",
+  "../core/running_fix.py",
   "../core/compass_diagram.py",
   "../core/navigation_aids.py",
   "../core/speed_time_distance.py",
@@ -417,6 +431,8 @@ self.addEventListener("fetch", (event) => {
   // ignoreSearch это было бы постоянным промахом кэша (запрос и ключ
   // кэша — формально разные URL), и офлайн-режим для этих файлов
   // переставал бы работать молча.
+  // Запрос точного времени (license.js, ?azt=) — только в сеть, мимо кэша.
+  if (url.includes("?azt=")) return;
   if (url.startsWith(self.location.origin)) {
     event.respondWith(
       caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || fetch(event.request))

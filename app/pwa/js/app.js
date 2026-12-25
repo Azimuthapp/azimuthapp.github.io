@@ -17,7 +17,7 @@ const THEME_STORAGE_KEY = "shiphelper-theme";
 
 let currentLang = "ru";
 let currentDirection = "compass_to_true"; // | "true_to_compass"
-let currentTheme = "dark"; // | "light"
+let currentTheme = "dark"; // | "light" | "night"
 
 function applyStrings() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -26,7 +26,7 @@ function applyStrings() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.placeholder = t(el.dataset.i18nPlaceholder, currentLang);
   });
-  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+  document.querySelectorAll(".lang-switch button[data-lang]").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
   document.documentElement.lang = currentLang;
@@ -34,15 +34,11 @@ function applyStrings() {
 }
 
 function renderThemeToggleLabel() {
-  const btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  // Кнопка называет действие (в какую тему переключит), а не текущее
-  // состояние — так понятнее, что произойдёт по клику.
-  const icon = currentTheme === "dark" ? "☀️" : "🌙";
-  const label = currentTheme === "dark"
-    ? t("app.theme.switch_to_light", currentLang)
-    : t("app.theme.switch_to_dark", currentLang);
-  btn.innerHTML = `<span class="nav-icon">${icon}</span><span>${label}</span>`;
+  // Три положения: тёмная, светлая, ночь (красный свет). Активное — подсвечено.
+  document.querySelectorAll("#theme-toggle [data-theme-set]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.themeSet === currentTheme);
+    if (b.dataset.themeSet === "night") b.title = t("app.theme.night_hint", currentLang);
+  });
 }
 
 function setLoadingText(text) {
@@ -231,7 +227,7 @@ function setupStepsToggle() {
 }
 
 function setupLangSwitch() {
-  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+  document.querySelectorAll(".lang-switch button[data-lang]").forEach((btn) => {
     btn.addEventListener("click", () => {
       currentLang = btn.dataset.lang;
       applyStrings();
@@ -482,7 +478,7 @@ function setupSidebarNav() {
 }
 
 function applyTheme(theme) {
-  currentTheme = theme === "light" ? "light" : "dark";
+  currentTheme = theme === "light" || theme === "night" ? theme : "dark";
   document.documentElement.dataset.theme = currentTheme;
   renderThemeToggleLabel();
 }
@@ -493,8 +489,8 @@ function applyTheme(theme) {
 // версии сборки). Синхронизируется вручную с CACHE_NAME в sw.js при
 // каждом релизе — единой автоматической привязки пока нет, при
 // расхождении ориентироваться на дату последнего релиза ниже.
-const APP_VERSION = "2.0.0";
-const APP_BUILD_DATE = "2026-12-16";
+const APP_VERSION = "2.1.0";
+const APP_BUILD_DATE = "2026-12-25";
 window.ShipHelperAppVersion = APP_VERSION;
 
 /**
@@ -508,7 +504,7 @@ window.ShipHelperAppVersion = APP_VERSION;
  * (app.about.changelog.N) — ключи переведены на оба языка, число
  * пунктов задаётся ABOUT_CHANGELOG_COUNT ниже.
  */
-const ABOUT_CHANGELOG_COUNT = 5;
+const ABOUT_CHANGELOG_COUNT = 8;
 
 function renderAboutContent() {
   const l = currentLang;
@@ -789,6 +785,54 @@ function setupLicenseModal() {
   renderLicenseSidebarBadge();
 }
 
+/* Напоминание об окончании лицензии: за день до последнего дня и в сам последний день.
+ * Показывается один раз в день (shiphelper-license-remind), после заставки и знакомства. */
+const LICENSE_REMIND_KEY = "shiphelper-license-remind";
+function maybeShowLicenseReminder() {
+  const L = window.ShipHelperLicense;
+  if (!L || !window.__azReady) return;
+  const st = L.status();
+  if (st.state !== "active" || st.perpetual || st.daysLeft == null || st.daysLeft > 1) return;
+  const d = new Date();
+  const mark = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}:${st.daysLeft}`;
+  try { if (localStorage.getItem(LICENSE_REMIND_KEY) === mark) return; } catch (e) { /* ничего */ }
+  // не поверх другого окна
+  const busy = [...document.querySelectorAll(".about-modal-backdrop")].some((el) => !el.hidden && el.id !== "license-remind-backdrop")
+    || !!document.querySelector(".calc-picker.open");
+  if (busy) { setTimeout(maybeShowLicenseReminder, 4000); return; }
+  try { localStorage.setItem(LICENSE_REMIND_KEY, mark); } catch (e) { /* ничего */ }
+  let bd = document.getElementById("license-remind-backdrop");
+  if (!bd) {
+    bd = document.createElement("div");
+    bd.className = "about-modal-backdrop";
+    bd.id = "license-remind-backdrop";
+    bd.innerHTML = `<div class="about-modal lic-remind" role="dialog" aria-modal="true">
+      <div class="about-modal-header"><span class="about-modal-title" id="lic-remind-title"></span>
+        <button class="calc-picker-modal-close" id="lic-remind-close" aria-label="Close"></button></div>
+      <div class="about-modal-body"><p class="lic-remind-text" id="lic-remind-text"></p>
+        <div class="lic-remind-actions"><button class="btn-primary" id="lic-remind-renew"></button>
+        <button class="btn-secondary" id="lic-remind-later"></button></div></div></div>`;
+    document.body.appendChild(bd);
+    bd.querySelector("#lic-remind-close").innerHTML = CALC_PICKER_CLOSE_ICON;
+    const close = () => { bd.hidden = true; };
+    bd.addEventListener("click", (e) => { if (e.target === bd) close(); });
+    bd.querySelector("#lic-remind-close").addEventListener("click", close);
+    bd.querySelector("#lic-remind-later").addEventListener("click", close);
+    bd.querySelector("#lic-remind-renew").addEventListener("click", () => { close(); document.getElementById("license-btn")?.click(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !bd.hidden) close(); });
+  }
+  const last = st.daysLeft <= 0;
+  bd.querySelector("#lic-remind-title").textContent = t(last ? "app.license.remind.title_today" : "app.license.remind.title_tomorrow", currentLang);
+  bd.querySelector("#lic-remind-text").textContent = t(last ? "app.license.remind.text_today" : "app.license.remind.text_tomorrow", currentLang, { date: fmtDate(st.expiry) });
+  bd.querySelector("#lic-remind-renew").textContent = t("app.license.remind.renew", currentLang);
+  bd.querySelector("#lic-remind-later").textContent = t("app.license.remind.later", currentLang);
+  bd.hidden = false;
+}
+document.addEventListener("shiphelper:ready", () => setTimeout(maybeShowLicenseReminder, 1500));
+document.addEventListener("shiphelper:licensechange", () => setTimeout(maybeShowLicenseReminder, 500));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(maybeShowLicenseReminder, 1500); });
+setInterval(maybeShowLicenseReminder, 30 * 60 * 1000);
+
 function setupThemeToggle() {
   // Тёмная тема — по умолчанию (обоснование — ночное зрение на
   // мостике, см. theme.css), но пользователь явно попросил светлую
@@ -801,17 +845,17 @@ function setupThemeToggle() {
   } catch (e) {
     // тихо игнорируем — localStorage может быть недоступен
   }
-  applyTheme(saved === "light" ? "light" : "dark");
+  applyTheme(saved);
 
-  document.getElementById("theme-toggle").addEventListener("click", () => {
-    const next = currentTheme === "dark" ? "light" : "dark";
+  document.querySelectorAll("#theme-toggle [data-theme-set]").forEach((b) => b.addEventListener("click", () => {
+    const next = b.dataset.themeSet;
     applyTheme(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch (e) {
       // тихо игнорируем
     }
-  });
+  }));
 }
 
 /**

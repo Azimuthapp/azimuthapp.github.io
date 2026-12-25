@@ -18,11 +18,13 @@
        обычной перезагрузки страницы — см. CLAUDE.md, разделы про
        повторяющийся баг кэширования. При каждом бампе CACHE_NAME нужно
        поднять и это число у всех локальных <script>/<link> ниже. -->
-  <link rel="stylesheet" href="css/theme.css?v=57">
-  <link rel="stylesheet" href="css/learning-tools.css?v=57">
-  <link rel="stylesheet" href="css/navigator2.css?v=57">
+  <link rel="stylesheet" href="css/theme.css?v=66">
+  <link rel="stylesheet" href="css/learning-tools.css?v=66">
+  <link rel="stylesheet" href="css/navigator2.css?v=66">
+  <link rel="stylesheet" href="css/navigator21.css?v=66">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="az-night-filter" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.42 0.5 0.13 0 0  0.03 0.05 0.01 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>
 
   <!-- Заставка при запуске (js/splash.js): шкала-лимб доворачивается на N, прорисовывается
        секстант, проявляется AZIMUTH. Скрывается классом .hidden из app.js (не раньше
@@ -65,8 +67,8 @@
     <div class="splash-progress" aria-hidden="true"><span></span></div>
     <div class="loading-text" id="loading-text">Загружаю…</div>
   </div>
-  <script src="js/durable-store.js?v=57"></script>
-  <script src="js/splash.js?v=57"></script>
+  <script src="js/durable-store.js?v=66"></script>
+  <script src="js/splash.js?v=66"></script>
 
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
@@ -86,6 +88,11 @@
           </div>
         </div>
 
+        <button type="button" class="search-trigger" data-open-search>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <span data-i18n="search.button">Поиск</span>
+        </button>
+
         <nav class="sidebar-nav">
           <button class="active" data-group="home">
             <span class="nav-icon">
@@ -96,6 +103,15 @@
               </svg>
             </span>
             <span data-i18n="app.groups.home">Главная</span>
+          </button>
+          <button data-group="favorites">
+            <span class="nav-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.8 L14.45 8.8 L19.9 9.55 L15.95 13.4 L16.9 18.85 L12 16.25 L7.1 18.85 L8.05 13.4 L4.1 9.55 L9.55 8.8 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="nav-count" id="fav-nav-count" hidden></span>
+            <span data-i18n="app.groups.favorites">Избранное</span>
           </button>
           <button data-group="ship">
             <span class="nav-icon">
@@ -178,17 +194,21 @@
       </div>
 
       <div class="sidebar-bottom">
-        <button class="sidebar-link" id="theme-toggle"></button>
+        <div class="lang-switch theme-switch" id="theme-toggle" role="group">
+          <button data-theme-set="dark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span data-i18n="app.theme.dark">Тёмная</span></button>
+          <button data-theme-set="light"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span data-i18n="app.theme.light">Светлая</span></button>
+          <button data-theme-set="night"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span data-i18n="app.theme.night">Ночь</span></button>
+        </div>
         <div class="lang-switch">
           <button data-lang="ru" class="active">RU</button>
           <button data-lang="en">EN</button>
         </div>
         <button class="sidebar-link" id="license-btn">
-          <span class="nav-icon">🔑</span>
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span>
           <span data-i18n="app.license_btn">Активация</span>
           <span class="license-status-badge" id="license-status-badge"></span>
         </button>
-        <button class="sidebar-link" id="about-btn"><span class="nav-icon">ℹ️</span><span data-i18n="app.about_btn">О программе</span></button>
+        <button class="sidebar-link" id="about-btn"><span class="nav-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="0.6" fill="currentColor"/></svg></span><span data-i18n="app.about_btn">О программе</span></button>
       </div>
     </aside>
 
@@ -311,6 +331,15 @@
           </div>
           <p class="about-description" data-i18n="app.about.description">Штурманские калькуляторы и теория для судоводителей — офлайн-первое приложение.</p>
 
+          <p class="section-header" data-i18n="backup.header">Резервная копия</p>
+          <p class="field-hint backup-hint" data-i18n="backup.hint">Журналы, профили судна, введённые значения, избранное и результаты экзаменов — в одном файле. Из него данные восстанавливаются на этом или другом устройстве.</p>
+          <div class="backup-actions">
+            <button type="button" class="btn-secondary" data-backup-save data-i18n="backup.save_btn">Сохранить копию</button>
+            <button type="button" class="btn-secondary" data-backup-restore data-i18n="backup.restore_btn">Восстановить из файла</button>
+          </div>
+          <p class="field-hint" id="backup-last"></p>
+          <p class="field-hint" id="backup-status" role="status"></p>
+
           <p class="section-header" data-i18n="app.about.changelog_header">Последние изменения</p>
           <ul class="about-changelog" id="about-changelog-list"></ul>
 
@@ -363,14 +392,20 @@
             </div>
           </section>
 
-          <h3 class="home-h" data-i18n="home.whatsnew">Новое в версии 2.0</h3>
+          <h3 class="home-h" data-i18n="home.whatsnew">Новое в версии 2.1</h3>
           <div class="home-whatsnew" id="home-whatsnew"></div>
 
           <h3 class="home-h" data-i18n="home.sections">Разделы</h3>
           <div class="home-tiles" id="home-tiles"></div>
 
-          <h3 class="home-h" data-i18n="home.quick">Быстрый доступ</h3>
+          <h3 class="home-h" data-i18n="home.my_tools">Мои инструменты</h3>
           <div class="home-quick" id="home-quick"></div>
+          <div class="home-recent" id="home-recent"></div>
+          <div class="home-backup" id="home-backup" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M4 15v4.5h16V15"/></svg>
+            <span class="home-backup-text"></span>
+            <button type="button" class="btn-secondary" data-backup-save data-i18n="backup.save_btn">Сохранить копию</button>
+          </div>
 
           <div class="home-row">
             <article class="home-card home-rule" id="home-rule">
@@ -397,6 +432,26 @@
             <span class="home-foot-sep">·</span>
             <span id="home-version"></span>
           </footer>
+        </div>
+
+        <!-- ===================== «Избранное» (js/favorites.js, 2.1) ===================== -->
+        <div class="group-content" data-group="favorites" hidden>
+          <section class="card fav-page">
+            <div class="fav-head">
+              <div>
+                <h2 class="card-title" data-i18n="app.groups.favorites">Избранное</h2>
+                <p class="card-subtitle" data-i18n="fav.subtitle">Ваши расчёты в одном месте. Порядок меняется стрелками, тот же порядок — на главной.</p>
+              </div>
+              <span class="fav-head-count" id="fav-count"></span>
+            </div>
+            <div class="fav-list" id="fav-list"></div>
+            <div class="fav-empty" id="fav-empty" hidden>
+              <svg class="fav-empty-star" viewBox="0 0 24 24" width="44" height="44" fill="none" aria-hidden="true"><path d="M12 3.8 L14.45 8.8 L19.9 9.55 L15.95 13.4 L16.9 18.85 L12 16.25 L7.1 18.85 L8.05 13.4 L4.1 9.55 L9.55 8.8 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              <h3 data-i18n="fav.empty_title">Здесь пока пусто</h3>
+              <p data-i18n="fav.empty_text">Откройте любой расчёт и нажмите звёздочку ☆ в правом верхнем углу карточки — расчёт появится здесь и на главной.</p>
+              <button type="button" class="btn-secondary" data-fav-search data-i18n="fav.find">Найти расчёт</button>
+            </div>
+          </section>
         </div>
 
         <!-- ================================================================
@@ -462,6 +517,10 @@
                них, а не рядом с конвертерами. -->
           <button data-calc="sextant" data-i18n="app.tabs.sextant">Поправки секстана</button>
           <button data-calc="astro" data-i18n="app.tabs.astro">Место по Солнцу</button>
+          <button class="is-new" data-calc="star-fix" data-i18n="app.tabs.star_fix">Место по звёздам и планетам</button>
+          <button class="is-new" data-calc="sextant-guide" data-i18n="app.tabs.sextant_guide">Как пользоваться секстаном</button>
+          <button class="is-new" data-calc="twilight" data-i18n="app.tabs.twilight">Сумерки и восход</button>
+          <button class="is-new" data-calc="running-fix" data-i18n="app.tabs.running_fix">Крюйс-пеленг</button>
           <button data-calc="sun-compass" data-i18n="app.tabs.sun_compass">Поправка компаса по Солнцу</button>
         </nav>
 
@@ -1674,6 +1733,205 @@
         </div>
         </section>
 
+        <!-- ===================== AZIMUTH Navigator 2.1: место по светилам (js/navigator21.js) ===================== -->
+        <section class="calc-page n2-page n21-page" data-calc="star-fix" data-own-persistence hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n21.sf.title">Место по звёздам и планетам</h2>
+          <p class="card-subtitle" data-i18n="n21.sf.caption">Обсервованное место по 2–6 светилам: звёзды, планеты, Солнце и Луна. Координаты светил программа считает сама, ежегодник не нужен.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <p class="section-header" data-i18n="n21.sf.section_dr">Счислимое место и ход судна</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="sf-lat-d" data-i18n="n21.common.lat">Широта</label>
+              <div class="n21-coord"><input type="number" id="sf-lat-d" value="43" min="0" max="89" step="1" inputmode="numeric"><span>°</span><input type="number" id="sf-lat-m" value="30.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="sf-lat-h"><option value="N">N</option><option value="S">S</option></select></div>
+            </div>
+            <div class="field">
+              <label for="sf-lon-d" data-i18n="n21.common.lon">Долгота</label>
+              <div class="n21-coord"><input type="number" id="sf-lon-d" value="30" min="0" max="180" step="1" inputmode="numeric"><span>°</span><input type="number" id="sf-lon-m" value="15.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="sf-lon-h"><option value="W">W</option><option value="E">E</option></select></div>
+            </div>
+            <div class="field">
+              <label for="sf-course" data-i18n="n21.common.course">Истинный курс, °</label>
+              <input type="number" id="sf-course" value="90" min="0" max="360" step="1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="sf-speed" data-i18n="n21.common.speed">Скорость, уз</label>
+              <input type="number" id="sf-speed" value="12" min="0" max="60" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="sf-date" data-i18n="n21.sf.date">Дата наблюдений (UTC)</label>
+              <input type="date" id="sf-date" value="2026-12-24">
+            </div>
+            <div class="field">
+              <label for="sf-fix-time" data-i18n="n21.sf.fix_time">Момент обсервации (UTC)</label>
+              <input type="time" id="sf-fix-time" step="1" value="19:25:00">
+            </div>
+          </div>
+          <p class="section-header" data-i18n="n21.sf.section_instr">Секстан и условия</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="sf-eye" data-i18n="n21.sf.eye">Высота глаза, м</label>
+              <input type="number" id="sf-eye" value="15" min="0" max="100" step="0.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="sf-ic" data-i18n="n21.sf.ic">Поправка индекса i, ′</label>
+              <input type="number" id="sf-ic" value="-1.5" step="0.1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="sf-temp" data-i18n="n21.sf.temp">Температура воздуха, °C</label>
+              <input type="number" id="sf-temp" value="10" step="1" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="sf-press" data-i18n="n21.sf.press">Давление, гПа</label>
+              <input type="number" id="sf-press" value="1010" step="1" inputmode="decimal">
+            </div>
+          </div>
+          <details class="expander n2-expander" id="sf-finder">
+            <summary data-i18n="n21.sf.finder">Какие звёзды будут видны (подбор)</summary>
+            <p class="section-caption" data-i18n="n21.sf.finder_hint">Перед сумерками: программа покажет яркие звёзды и планеты на высоте 15–70° от счислимого места на момент обсервации и подберёт тройку с разносом по азимуту около 120°.</p>
+            <button class="btn-secondary" id="sf-finder-btn" type="button" data-i18n="n21.sf.finder_btn">Показать звёзды</button>
+            <div id="sf-finder-out"></div>
+          </details>
+          <p class="section-header" data-i18n="n21.sf.section_sights">Наблюдения</p>
+          <p class="section-caption" data-i18n="n21.sf.sights_hint">Для каждого светила: время по хронометру (UTC) и отсчёт секстана. Край — только для Солнца и Луны.</p>
+          <div class="n21-sights" id="sf-sights"></div>
+          <div class="n21-row-actions"><button class="btn-secondary n21-add" id="sf-add" type="button" data-i18n="n21.sf.add">+ Добавить светило</button>
+          <button class="btn-secondary" id="sf-reset" type="button" data-i18n="n21.sf.reset">Вернуть пример</button></div>
+          <button class="btn-primary" id="sf-calc-btn" data-i18n="n21.sf.calc_btn">Рассчитать место</button>
+          <div class="result-row n2-results">
+            <div class="result" id="sf-box1"><div class="result-label" id="sf-label1">—</div><div class="result-value" id="sf-value1">—</div><div class="field-hint" id="sf-detail1"></div></div>
+            <div class="result" id="sf-box2"><div class="result-label" id="sf-label2">—</div><div class="result-value" id="sf-value2">—</div><div class="field-hint" id="sf-detail2"></div></div>
+          </div>
+          <div class="n2-status" id="sf-status" hidden></div>
+          <div class="n21-table-wrap" id="sf-table" hidden></div>
+          <p class="n2-note" data-i18n="n21.sf.note">Координаты светил: Солнце, Луна и планеты — теория VSOP87 и ELP (библиотека Astronomy Engine), звёзды — каталог Hipparcos с собственным движением. Точность лучше 0,1′.</p>
+          <div class="result n2-steps" id="sf-steps-box">
+            <button class="steps-toggle" id="sf-steps-toggle"><span class="chevron">›</span><span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span></button>
+            <div class="steps-list" id="sf-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="sf-figure" hidden></div><p class="n2-figcap" data-i18n="n21.sf.figcap">Линии положения на сетке: в центре счислимое место, точка — обсервованное.</p>
+            <button class="btn-secondary n21-guide-link" type="button" data-open-calc="sextant-guide" data-i18n="n21.sf.open_guide">Как пользоваться секстаном →</button></div>
+          </div>
+          <div class="disclaimer"><span class="dot"></span><span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span></div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.1: сумерки и восход ===================== -->
+        <section class="calc-page n2-page n21-page" data-calc="twilight" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n21.tl.title">Сумерки, восход и заход</h2>
+          <p class="card-subtitle" data-i18n="n21.tl.caption">Восход и заход Солнца и Луны, гражданские, навигационные и астрономические сумерки, фаза Луны и время для наблюдения звёзд — на любую дату и точку.</p>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div class="field-grid">
+            <div class="field">
+              <label for="tl-date" data-i18n="n21.tl.date">Дата (судовое время)</label>
+              <input type="date" id="tl-date" value="2026-12-24">
+            </div>
+            <div class="field">
+              <label for="tl-zone" data-i18n="n21.tl.zone">Часовой пояс судна, ч</label>
+              <input type="number" id="tl-zone" value="3" min="-12" max="14" step="0.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="tl-lat-d" data-i18n="n21.common.lat">Широта</label>
+              <div class="n21-coord"><input type="number" id="tl-lat-d" value="59" min="0" max="89" step="1" inputmode="numeric"><span>°</span><input type="number" id="tl-lat-m" value="56.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="tl-lat-h"><option value="N">N</option><option value="S">S</option></select></div>
+            </div>
+            <div class="field">
+              <label for="tl-lon-d" data-i18n="n21.common.lon">Долгота</label>
+              <div class="n21-coord"><input type="number" id="tl-lon-d" value="30" min="0" max="180" step="1" inputmode="numeric"><span>°</span><input type="number" id="tl-lon-m" value="18.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="tl-lon-h"><option value="E">E</option><option value="W">W</option></select></div>
+            </div>
+          </div>
+          <button class="btn-primary" id="tl-calc-btn" data-i18n="n21.tl.calc_btn">Рассчитать</button>
+          <div class="result-row n2-results">
+            <div class="result" id="tl-box1"><div class="result-label" id="tl-label1">—</div><div class="result-value" id="tl-value1">—</div><div class="field-hint" id="tl-detail1"></div></div>
+            <div class="result" id="tl-box2"><div class="result-label" id="tl-label2">—</div><div class="result-value" id="tl-value2">—</div><div class="field-hint" id="tl-detail2"></div></div>
+          </div>
+          <div class="n2-status" id="tl-status" hidden></div>
+          <div class="n21-table-wrap" id="tl-table" hidden></div>
+          <p class="n2-note" data-i18n="n21.tl.note">Восход и заход — верхний край на видимом горизонте при обычной рефракции. Сумерки — центр Солнца на 6°, 12° и 18° под горизонтом. Звёзды лучше всего брать в навигационные сумерки: горизонт ещё виден, а яркие звёзды уже видны.</p>
+          <div class="result n2-steps" id="tl-steps-box">
+            <button class="steps-toggle" id="tl-steps-toggle"><span class="chevron">›</span><span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span></button>
+            <div class="steps-list" id="tl-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="tl-figure" hidden></div><p class="n2-figcap" data-i18n="n21.tl.figcap">Сутки по судовому времени: ночь, сумерки и день.</p></div>
+          </div>
+          <div class="disclaimer"><span class="dot"></span><span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span></div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.1: крюйс-пеленг ===================== -->
+        <section class="calc-page n2-page n21-page" data-calc="running-fix" hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="n21.rf.title">Крюйс-пеленг</h2>
+          <p class="card-subtitle" data-i18n="n21.rf.caption">Расстояние до ориентира по двум его пеленгам с плаванием между ними, расстояние на траверзе. Или место по пеленгам двух ориентиров.</p>
+          <div class="segmented" id="rf-mode">
+            <button class="active" data-mode="one" data-i18n="n21.rf.mode_one">Один ориентир</button>
+            <button data-mode="two" data-i18n="n21.rf.mode_two">Два ориентира</button>
+          </div>
+          <div class="n2-grid">
+          <div class="n2-col">
+          <div data-rf-only="one">
+          <div class="field-grid">
+            <div class="field"><label for="rf-course" data-i18n="n21.common.course">Истинный курс, °</label><input type="number" id="rf-course" value="0" min="0" max="360" step="0.5" inputmode="decimal"></div>
+            <div class="field"><label for="rf-b1" data-i18n="n21.rf.b1">Первый пеленг П1, °</label><input type="number" id="rf-b1" value="30" min="0" max="360" step="0.5" inputmode="decimal"></div>
+            <div class="field"><label for="rf-b2" data-i18n="n21.rf.b2">Второй пеленг П2, °</label><input type="number" id="rf-b2" value="60" min="0" max="360" step="0.5" inputmode="decimal"></div>
+            <div class="field"><label for="rf-speed" data-i18n="n21.common.speed">Скорость, уз</label><input type="number" id="rf-speed" value="12" min="0" max="60" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label for="rf-minutes" data-i18n="n21.rf.minutes">Время между пеленгами, мин</label><input type="number" id="rf-minutes" value="15" min="0" step="0.5" inputmode="decimal"></div>
+            <div class="field"><label for="rf-run" data-i18n="n21.rf.run">Или плавание по лагу S, мили</label><input type="number" id="rf-run" placeholder="—" min="0" step="0.01" inputmode="decimal"></div>
+          </div>
+          <details class="expander n2-expander" id="rf-obj">
+            <summary data-i18n="n21.rf.obj">Координаты ориентира (необязательно)</summary>
+            <p class="section-caption" data-i18n="n21.rf.obj_hint">Если знаете координаты ориентира по карте, программа даст и место судна в момент второго пеленга.</p>
+            <div class="field-grid">
+              <div class="field"><label for="rf-olat-d" data-i18n="n21.common.lat">Широта</label><div class="n21-coord"><input type="number" id="rf-olat-d" min="0" max="89" step="1" placeholder="—" inputmode="numeric"><span>°</span><input type="number" id="rf-olat-m" min="0" max="59.9" step="0.1" placeholder="—" inputmode="decimal"><span>′</span><select id="rf-olat-h"><option value="N">N</option><option value="S">S</option></select></div></div>
+              <div class="field"><label for="rf-olon-d" data-i18n="n21.common.lon">Долгота</label><div class="n21-coord"><input type="number" id="rf-olon-d" min="0" max="180" step="1" placeholder="—" inputmode="numeric"><span>°</span><input type="number" id="rf-olon-m" min="0" max="59.9" step="0.1" placeholder="—" inputmode="decimal"><span>′</span><select id="rf-olon-h"><option value="E">E</option><option value="W">W</option></select></div></div>
+            </div>
+          </details>
+          </div>
+          <div data-rf-only="two" hidden>
+          <p class="section-header" data-i18n="n21.rf.obj1">Ориентир 1</p>
+          <div class="field-grid">
+            <div class="field"><label for="rf-alat-d" data-i18n="n21.common.lat">Широта</label><div class="n21-coord"><input type="number" id="rf-alat-d" value="44" min="0" max="89" step="1" inputmode="numeric"><span>°</span><input type="number" id="rf-alat-m" value="36.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="rf-alat-h"><option value="N">N</option><option value="S">S</option></select></div></div>
+            <div class="field"><label for="rf-alon-d" data-i18n="n21.common.lon">Долгота</label><div class="n21-coord"><input type="number" id="rf-alon-d" value="33" min="0" max="180" step="1" inputmode="numeric"><span>°</span><input type="number" id="rf-alon-m" value="24.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="rf-alon-h"><option value="E">E</option><option value="W">W</option></select></div></div>
+            <div class="field"><label for="rf-ab" data-i18n="n21.rf.bearing">Пеленг, °</label><input type="number" id="rf-ab" value="20" min="0" max="360" step="0.5" inputmode="decimal"></div>
+          </div>
+          <p class="section-header" data-i18n="n21.rf.obj2">Ориентир 2</p>
+          <div class="field-grid">
+            <div class="field"><label for="rf-blat-d" data-i18n="n21.common.lat">Широта</label><div class="n21-coord"><input type="number" id="rf-blat-d" value="44" min="0" max="89" step="1" inputmode="numeric"><span>°</span><input type="number" id="rf-blat-m" value="30.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="rf-blat-h"><option value="N">N</option><option value="S">S</option></select></div></div>
+            <div class="field"><label for="rf-blon-d" data-i18n="n21.common.lon">Долгота</label><div class="n21-coord"><input type="number" id="rf-blon-d" value="33" min="0" max="180" step="1" inputmode="numeric"><span>°</span><input type="number" id="rf-blon-m" value="34.0" min="0" max="59.9" step="0.1" inputmode="decimal"><span>′</span><select id="rf-blon-h"><option value="E">E</option><option value="W">W</option></select></div></div>
+            <div class="field"><label for="rf-bb" data-i18n="n21.rf.bearing">Пеленг, °</label><input type="number" id="rf-bb" value="105" min="0" max="360" step="0.5" inputmode="decimal"></div>
+          </div>
+          </div>
+          <button class="btn-primary" id="rf-calc-btn" data-i18n="n21.rf.calc_btn">Рассчитать</button>
+          <div class="result-row n2-results">
+            <div class="result" id="rf-box1"><div class="result-label" id="rf-label1">—</div><div class="result-value" id="rf-value1">—</div><div class="field-hint" id="rf-detail1"></div></div>
+            <div class="result" id="rf-box2"><div class="result-label" id="rf-label2">—</div><div class="result-value" id="rf-value2">—</div><div class="field-hint" id="rf-detail2"></div></div>
+          </div>
+          <div class="n2-status" id="rf-status" hidden></div>
+          <p class="n2-note" data-i18n="n21.rf.note">Течение и дрейф не учитываются: при сносе берите путь и плавание по грунту. Удобные пары углов: 45° и 90° («четыре румба»), 30° и 60°, удвоение угла — тогда расстояние равно плаванию.</p>
+          <div class="result n2-steps" id="rf-steps-box">
+            <button class="steps-toggle" id="rf-steps-toggle"><span class="chevron">›</span><span class="toggle-label" data-i18n="calc.common.show_steps">Показать, как считалось</span></button>
+            <div class="steps-list" id="rf-steps-list"></div>
+          </div>
+          </div>
+          <div class="n2-col n2-figcol"><div class="n2-figure" id="rf-figure" hidden></div><p class="n2-figcap" data-i18n="n2.common.figure_note">Схема для наглядности, построена по расчёту.</p></div>
+          </div>
+          <div class="disclaimer"><span class="dot"></span><span data-i18n="calc.common.disclaimer">Вспомогательный расчёт. Результаты не заменяют официальные расчёты, таблицы судна и решение судоводителя.</span></div>
+        </div>
+        </section>
+
+        <!-- ===================== AZIMUTH Navigator 2.1: гайд по секстану ===================== -->
+        <section class="calc-page n2-page n21-page" data-calc="sextant-guide" data-own-persistence hidden>
+        <div class="card n21-guide" id="sg-root">
+          <h2 class="card-title" data-i18n="n21.sg.title">Как пользоваться секстаном</h2>
+          <p class="card-subtitle" data-i18n="n21.sg.caption">Короткий гайд от устройства прибора до цифр, которые вводятся в расчёт места.</p>
+          <div id="sg-content"></div>
+        </div>
+        </section>
+
+
         </div>
         <!-- ===================== /Группа "Судовождение" =================== -->
 
@@ -1693,6 +1951,7 @@
           <button data-calc="coords-converter" data-i18n="app.tabs.coords_converter">Конвертер координат</button>
           <button data-calc="drill-log" data-i18n="app.tabs.drill_log">Журнал судовых тревог</button>
           <button data-calc="notices-log" data-i18n="app.tabs.notices_log">Журнал корректуры (ИМ, NAVAREA)</button>
+          <button class="is-new" data-calc="ship-construction" data-i18n="app.tabs.ship_construction">Устройство судна</button>
         </nav>
 
         <!-- ===================== Конвертер единиц ===================== -->
@@ -1922,6 +2181,25 @@
             <span class="dot"></span>
             <span data-i18n="calc.notices.disclaimer">Помощник для самоконтроля: он сверяет только нумерацию того, что вы внесли. Официальный учёт — Журнал учёта корректуры карт и пособий и порядок, установленный СУБ вашей компании. Данные хранятся только в этом браузере на этом устройстве.</span>
           </div>
+        </div>
+        </section>
+
+        <!-- ===================== Устройство судна (js/ship-construction.js) ===================== -->
+        <section class="calc-page n2-page n21-page" data-calc="ship-construction" data-own-persistence hidden>
+        <div class="card">
+          <h2 class="card-title" data-i18n="sc.title">Устройство судна</h2>
+          <p class="card-subtitle" data-i18n="sc.subtitle">Основные элементы корпуса и палубного оборудования на трёх чертежах. Нажмите номер на чертеже или строку в списке.</p>
+          <div class="segmented sc-tabs" id="sc-tabs"></div>
+          <div id="sc-body">
+            <div class="sc-head"><h3 class="sc-caption" id="sc-caption"></h3>
+              <button class="btn-secondary sc-zoom" id="sc-zoom" type="button" aria-pressed="false">Крупнее</button></div>
+            <div class="sc-fig" id="sc-fig"></div>
+            <p class="sc-scroll-hint" data-i18n="sc.scroll_hint">Чертёж шире экрана — прокрутите его в сторону.</p>
+            <p class="sc-intro" id="sc-intro"></p>
+            <p class="sc-foot" id="sc-foot"></p>
+            <ol class="sc-list" id="sc-list"></ol>
+          </div>
+          <div class="disclaimer"><span class="dot"></span><span data-i18n="sc.disclaimer">Чертежи условные и показывают общие для большинства судов элементы. Устройство конкретного судна — по его чертежам и документации.</span></div>
         </div>
         </section>
 
@@ -3812,29 +4090,36 @@
        грузит остальные свои файлы (.wasm/.zip) через fetch(), и sw.js
        кэширует их все одинаково (см. PYODIDE_URL_PREFIX в sw.js). -->
   <script src="vendor/pyodide/pyodide.js"></script>
-  <script src="js/i18n.js?v=57"></script>
-  <script src="js/pyodide-bridge.js?v=57"></script>
-  <script src="js/docx-writer.js?v=57"></script>
-  <script src="js/colregs-scenes.js?v=57"></script>
-  <script src="js/theory-scenes.js?v=57"></script>
-  <script src="js/colregs-trainer.js?v=57"></script>
-  <script src="js/home.js?v=57"></script>
-  <script src="js/scroll-ui.js?v=57"></script>
-  <script src="vendor/tweetnacl/nacl-fast.min.js?v=57"></script>
-  <script src="js/license.js?v=57"></script>
-  <script src="js/ios.js?v=57"></script>
-  <script src="js/legal.js?v=57"></script>
-  <script src="js/app.js?v=57"></script>
-  <script src="js/steps-en.js?v=57"></script>
-  <script src="js/calculators.js?v=57"></script>
-  <script src="js/navigator2.js?v=57"></script>
-  <script src="js/exam.js?v=57"></script>
-  <script src="js/ship-profile.js?v=57"></script>
-  <script src="js/navigation-aids.js?v=57"></script>
-  <script src="js/compass-diagram.js?v=57"></script>
-  <script src="js/word-translator.js?v=57"></script>
-  <script src="js/light-configurations.js?v=57"></script>
-  <script src="js/ship-light-view.js?v=57"></script>
-  <script src="js/lights-360.js?v=57"></script>
+  <script src="js/i18n.js?v=66"></script>
+  <script src="js/pyodide-bridge.js?v=66"></script>
+  <script src="js/docx-writer.js?v=66"></script>
+  <script src="js/colregs-scenes.js?v=66"></script>
+  <script src="js/theory-scenes.js?v=66"></script>
+  <script src="js/colregs-trainer.js?v=66"></script>
+  <script src="js/home.js?v=66"></script>
+  <script src="js/search.js?v=66"></script>
+  <script src="js/favorites.js?v=66"></script>
+  <script src="js/backup.js?v=66"></script>
+  <script src="js/scroll-ui.js?v=66"></script>
+  <script src="vendor/tweetnacl/nacl-fast.min.js?v=66"></script>
+  <script src="js/license.js?v=66"></script>
+  <script src="js/ios.js?v=66"></script>
+  <script src="js/legal.js?v=66"></script>
+  <script src="js/app.js?v=66"></script>
+  <script src="js/steps-en.js?v=66"></script>
+  <script src="js/calculators.js?v=66"></script>
+  <script src="js/navigator2.js?v=66"></script>
+  <script src="js/navigator21.js?v=66"></script>
+  <script src="js/ship-construction.js?v=66"></script>
+  <script src="js/exam.js?v=66"></script>
+  <script src="js/ship-profile.js?v=66"></script>
+  <script src="js/navigation-aids.js?v=66"></script>
+  <script src="js/compass-diagram.js?v=66"></script>
+  <script src="js/word-translator.js?v=66"></script>
+  <script src="js/light-configurations.js?v=66"></script>
+  <script src="js/ship-light-view.js?v=66"></script>
+  <script src="js/lights-360.js?v=66"></script>
+  <script src="js/input-ux.js?v=66"></script>
+  <script src="js/tour.js?v=66"></script>
 </body>
 </html>

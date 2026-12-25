@@ -204,6 +204,31 @@
     "Суммарная эффективная осадка судна": "Total effective draft",
     "Чистый запас глубины под килем": "Net under-keel clearance",
     "Сравнение с минимально допустимым запасом": "Comparison with the required minimum",
+    // AZIMUTH Navigator 2.1: место по светилам, сумерки, крюйс-пеленг
+    "Истинная высота": "Observed altitude",
+    "Параллакс": "Parallax",
+    "Полудиаметр": "Semi-diameter",
+    "Обсервованное место (наименьшие квадраты, Bowditch)": "Fix (least squares, Bowditch)",
+    "Невязка": "Run from DR to fix",
+    "Поясная полночь в UTC": "Zone midnight in UTC",
+    "Восход и заход Солнца": "Sunrise and sunset",
+    "Гражданские сумерки": "Civil twilight",
+    "Навигационные сумерки": "Nautical twilight",
+    "Астрономические сумерки": "Astronomical twilight",
+    "Верхняя кульминация Солнца": "Meridian passage of the Sun",
+    "Восход и заход Луны": "Moonrise and moonset",
+    "Фаза Луны": "Moon phase",
+    "Плавание между пеленгами": "Run between bearings",
+    "Курсовые углы ориентира": "Relative bearings of the object",
+    "Расстояние в момент второго пеленга": "Distance at the second bearing",
+    "Расстояние в момент первого пеленга": "Distance at the first bearing",
+    "Расстояние на траверзе": "Distance abeam",
+    "До траверза": "Run to abeam",
+    "Ориентиры на плоскости (миля = 1′ широты)": "Objects on a plane (1 NM = 1\u2032 of latitude)",
+    "Расстояния до ориентиров": "Distances to the objects",
+    "Угол пересечения пеленгов": "Angle of cut of the bearings",
+    "Место судна": "Ship's position",
+    "Место судна в момент второго пеленга": "Ship's position at the second bearing",
   };
 
   // Описания с подставленными значениями (имя танка, схема и т.п.)
@@ -220,6 +245,11 @@
     [/^Следующая плановая дата — «(.*)»$/, "Next due date — «$1»"],
     [/^Новое КG после погрузки груза$/, "New KG after loading"],
     [/^Новое КG после выгрузки груза$/, "New KG after discharging"],
+    [/^(.+) · Координаты на (.+) UTC$/, (m, b, tm) => `${bodyEN(b)} · Coordinates at ${tm} UTC`],
+    [/^(.+) · Счислимое место на момент наблюдения$/, (m, b) => `${bodyEN(b)} · DR position at the time of the sight`],
+    [/^(.+) · Счислимая высота и азимут$/, (m, b) => `${bodyEN(b)} · Computed altitude and azimuth`],
+    [/^(.+) · Перенос$/, (m, b) => `${bodyEN(b)} · Intercept`],
+    [/^(.+) · (.+)$/, (m, b, rest) => `${bodyEN(b)} · ${DESC[rest] || rest}`],
   ];
 
   // Целые фразы внутри формул/результатов (длинные — раньше коротких)
@@ -421,6 +451,26 @@
     ["усл.ч", "tidal h"],
     ["морск. саж.", "fathoms"],
     ["знак по курсу (Ost/Vest)", "sign by course (E/W)"],
+    ["δ — видимое склонение на дату", "δ — apparent declination of date"],
+    ["SD: «+» нижний край, «−» верхний край", "SD: «+» lower limb, «−» upper limb"],
+    ["к светилу", "towards"], ["от светила", "away"],
+    ["от счислимого места к обсервованному", "from the DR to the fix"],
+    ["отшествие", "departure"], ["приближений", "iterations"], ["линий", "lines"],
+    ["φ, λ счислимые − переход по курсу и скорости до момента обсервации", "DR φ, λ moved back along the course to the time of the sight"],
+    ["верхний край на видимом горизонте: h = −50′ (рефракция 34′ + SD 16′)", "upper limb on the visible horizon: h = −50′ (refraction 34′ + SD 16′)"],
+    ["верхний край на видимом горизонте, с параллаксом Луны", "upper limb on the visible horizon, with lunar parallax"],
+    ["центр Солнца", "Sun's centre"], ["утро / вечер", "morning / evening"],
+    ["местный часовой угол t = 0°", "local hour angle t = 0°"],
+    ["угол фазы = λ_Луны − λ_Солнца;  освещённая доля диска", "phase angle = λ_Moon − λ_Sun;  illuminated fraction"],
+    ["новолуние", "new moon"], ["растущий серп", "waxing crescent"], ["первая четверть", "first quarter"],
+    ["растущая Луна", "waxing gibbous"], ["полнолуние", "full moon"], ["убывающая Луна", "waning gibbous"],
+    ["последняя четверть", "last quarter"], ["убывающий серп", "waning crescent"],
+    ["восход", "rise"], ["заход", "set"], ["высота", "altitude"], ["угол", "angle"],
+    ["(приведено к ±180°)", "(reduced to ±180°)"], ["правый борт", "starboard"], ["левый борт", "port"],
+    ["(траверз пройден)", "(abeam already passed)"], ["второй ориентир", "second object"],
+    ["место = О1", "position = O1"], ["О2", "O2"],
+    ["от ориентира по обратному пеленгу П2 + 180° на D2", "from the object along the reciprocal bearing B2 + 180° at D2"],
+    ["мили по", "NM on"], ["t_гр", "GHA"], ["S_гр", "GST"],
   ];
 
   // Отдельные русские «слова» в обозначениях, единицах и подписях
@@ -439,9 +489,13 @@
     "Плотность": "Density", "плотность": "density", "Балласт": "Ballast", "Груз": "Cargo",
     "Константа": "Constant", "Запасы": "Deductibles", "Расход": "Cons", "Автономность": "Endurance",
     "Направление": "Direction", "возд": "air", "груза": "cargo", "курс": "course", "Курс": "Course", "Дистанция": "Distance", "Корр": "Corr", "Корр1": "Corr1", "Корр2": "Corr2",
-    "ИП": "TB", "КП": "CB", "К": "C", "к": "c", "ИК": "TC", "КК": "CC", "ПУ": "Co", "Пел": "Brg",
+    "ИП": "TB", "гПа": "hPa", "пояс": "zone", "тр": "abm", "П": "B", "О": "O", "КП": "CB", "К": "C", "к": "c", "ИК": "TC", "КК": "CC", "ПУ": "Co", "Пел": "Brg",
     "РОЛ": "LD", "ч": "h", "с": "s", "D": "D", "Д": "R", "Пел": "Brg", "кбт": "cbl", "мили": "NM", "уз": "kn", "тс": "tf", "Тr": "Tr", "мин": "min", "Кл": "LF", "КУВ": "AWA", "судна": "ship", "Т": "T", "Л": "L",
   };
+
+  // Имена светил (core/star_sight.py: BODY_RU и NAV_STARS) — заполняются js/navigator21.js
+  const BODY_EN = { "Солнце": "Sun", "Луна": "Moon", "Венера": "Venus", "Марс": "Mars", "Юпитер": "Jupiter", "Сатурн": "Saturn" };
+  function bodyEN(ru) { return BODY_EN[ru] || (window.AzimuthBodyNamesEN && window.AzimuthBodyNamesEN[ru]) || ru; }
 
   const CYR_RUN = /[А-Яа-яЁё]+/g;
   const phrasesSorted = PHRASES.slice().sort((a, b) => b[0].length - a[0].length);

@@ -110,4 +110,9 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
+  // 2.1: пока фокус в поле ввода (на телефоне открыта клавиатура) — кнопку «наверх» прячем
+  document.addEventListener("focusin", (e) => {
+    if (e.target.matches("input:not([type=checkbox]):not([type=radio]), select, textarea")) document.body.classList.add("az-typing");
+  });
+  document.addEventListener("focusout", () => document.body.classList.remove("az-typing"));
 })();

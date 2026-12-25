@@ -13,11 +13,14 @@
   const LAST_KEY = "shiphelper-last-calc";
   const GROUPS = ["ship", "navigation", "tools", "maneuvering", "cargo", "theory", "exam"];
   // «Новое в версии 2.0»: [группа, калькулятор или null, заголовок, описание]
+  // Новое в 2.1: [иконка (селектор SVG на странице), атрибут действия, заголовок, описание]
   const WHATSNEW = [
-    ["maneuvering", "mob", "app.tabs.mob", "home.new.mob"],
-    ["navigation", "collision-avoid", "app.tabs.collision_avoid", "home.new.ca"],
-    ["maneuvering", "roll-risk", "app.tabs.roll_risk", "home.new.rr"],
-    ["exam", null, "app.groups.exam", "home.new.exam"],
+    ['.sidebar-nav button[data-group="navigation"] svg', 'data-home-calc="navigation/star-fix"', "home.new.star_t", "home.new.star"],
+    ['#theme-toggle [data-theme-set="light"] svg', 'data-home-calc="navigation/twilight"', "home.new.twilight_t", "home.new.twilight"],
+    ['.sidebar-nav button[data-group="tools"] svg', 'data-home-calc="tools/ship-construction"', "home.new.ship_t", "home.new.ship"],
+    [".search-trigger svg", "data-open-search", "home.new.search_t", "home.new.search"],
+    ['#theme-toggle [data-theme-set="night"] svg', 'data-home-night', "home.new.night_t", "home.new.night"],
+    ["#home-backup svg", 'data-home-backup', "home.new.backup_t", "home.new.backup"],
   ];
   const QUICK = [
     ["navigation", "compass"], ["navigation", "cpa"], ["navigation", "std"], ["navigation", "sailing"],
@@ -25,6 +28,8 @@
     ["tools", "unit-converter"], ["tools", "notices-log"],
   ];
 
+  // На телефоне вместо «Ctrl+K» — текст без клавиатуры (ключ с окончанием _touch)
+  const touchKey = (k) => (document.documentElement.classList.contains("is-touch") && window.ShipHelperI18n.t(k + "_touch", lang()).indexOf("[[") !== 0) ? k + "_touch" : k;
   const lang = () => document.documentElement.lang || "ru";
   const T = (k, p) => window.ShipHelperI18n.t(k, lang(), p);
   const $ = (id) => document.getElementById(id);
@@ -100,23 +105,35 @@
   function renderWhatsNew() {
     const wrap = $("home-whatsnew");
     if (!wrap) return;
-    wrap.innerHTML = WHATSNEW.map(([g, c, title, desc]) => {
-      const icon = document.querySelector(`.sidebar-nav button[data-group="${g}"] .nav-icon`);
-      const attr = c ? `data-home-calc="${g}/${c}"` : `data-home-open="${g}"`;
+    wrap.innerHTML = WHATSNEW.map(([iconSel, attr, title, desc]) => {
+      const icon = document.querySelector(iconSel);
       return `<button type="button" class="home-new-card" ${attr}>
-        <span class="home-new-top"><span class="home-tile-icon">${icon ? icon.innerHTML : ""}</span><span class="badge-new">${esc(T("app.badge_new"))}</span></span>
+        <span class="home-new-top"><span class="home-tile-icon">${icon ? icon.outerHTML : ""}</span><span class="badge-new">${esc(T("app.badge_new"))}</span></span>
         <span class="home-new-title">${esc(T(title))}</span>
-        <span class="home-new-desc">${esc(T(desc))}</span>
+        <span class="home-new-desc">${esc(T(touchKey(desc)))}</span>
       </button>`;
     }).join("");
   }
 
+  // «Мои инструменты»: избранное (звёздочка в карточке расчёта); пока его нет — набор по умолчанию
+  // и подсказка. Ниже — недавние расчёты.
   function renderQuick() {
     const wrap = $("home-quick");
     if (!wrap) return;
+    const S = window.ShipHelperSearch;
+    const favs = S ? S.favorites() : [];
     const trainer = window.ShipHelperTrainer ? `<button type="button" class="home-chip home-chip-accent" data-home-trainer="1">${esc(T("trainer.mode_trainer"))}</button>` : "";
-    wrap.innerHTML = trainer + QUICK.filter(([g, c]) => calcButton(g, c)).map(([g, c]) =>
-      `<button type="button" class="home-chip" data-home-calc="${g}/${c}">${esc(calcButton(g, c).textContent.trim())}</button>`).join("");
+    const chip = (g, c, star) => `<button type="button" class="home-chip${star ? " home-chip-fav" : ""}" data-home-calc="${g}/${c}">${star ? '<span class="home-chip-star">★</span>' : ""}${esc(calcButton(g, c).textContent.trim())}</button>`;
+    if (favs.length) {
+      wrap.innerHTML = favs.map((c) => chip(S.calcGroup(c), c, true)).join("") + trainer;
+    } else {
+      wrap.innerHTML = trainer + QUICK.filter(([g, c]) => calcButton(g, c)).map(([g, c]) => chip(g, c, false)).join("")
+        + `<span class="home-quick-hint">${esc(T("home.my_tools_hint"))}</span>`;
+    }
+    const rw = $("home-recent");
+    if (!rw) return;
+    const rec = S ? S.recent().filter((c) => !favs.includes(c)).slice(0, 5) : [];
+    rw.innerHTML = rec.length ? `<span class="home-recent-label">${esc(T("home.recent"))}</span>` + rec.map((c) => chip(S.calcGroup(c), c, false)).join("") : "";
   }
 
   function renderContinue() {
@@ -221,12 +238,14 @@
     if (e.target.closest("#home-continue")) { const v = lastCalc(); openCalc(v.group, v.calc); return; }
     if (e.target.closest("#home-rule-open")) openRule();
     if (e.target.closest("[data-home-trainer]")) { openGroup("theory"); window.ShipHelperTrainer.open(); }
+    if (e.target.closest("[data-home-night]")) { const b = document.querySelector('#theme-toggle [data-theme-set="night"]'); if (b) b.click(); }
+    if (e.target.closest("[data-home-backup]")) { const b = document.getElementById("about-btn"); if (b) b.click(); setTimeout(() => { const h = document.querySelector('#about-backdrop [data-i18n="backup.header"]'); if (h) h.scrollIntoView({ block: "start" }); }, 50); }
   });
 
   // Возврат на главную — обновить «Продолжить» и сводку журналов
   document.addEventListener("click", (e) => {
     const b = e.target.closest('.sidebar-nav button[data-group="home"]');
-    if (b) setTimeout(() => { renderContinue(); renderLogs(); renderFoot(); }, 0);
+    if (b) setTimeout(() => { renderContinue(); renderQuick(); renderLogs(); renderFoot(); }, 0);
   });
 
   function start() {
@@ -235,6 +254,7 @@
       requestAnimationFrame(renderAll);
     });
     document.addEventListener("shiphelper:langchange", () => requestAnimationFrame(renderAll));
+    document.addEventListener("shiphelper:favchange", renderQuick);
     setInterval(tickClock, 15000);
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("controllerchange", renderFoot);
   }

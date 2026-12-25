@@ -2588,3 +2588,204 @@ html.is-ios.is-standalone .field-hint.lic-ios-keep { display: block; margin: 8px
   color: var(--text); font: 600 15px/1.2 inherit; padding: 10px 12px;
 }
 .ship-fill-tank { padding: 6px 10px; font-size: 13px; border-radius: 999px; }
+
+/* ===== 2.1: переключатель темы из трёх положений и ночной красный режим ===== */
+.theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  font-size: 12px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.theme-switch button svg { flex-shrink: 0; opacity: 0.85; }
+.theme-switch button.active { color: var(--accent); }
+.theme-switch button.active svg { opacity: 1; }
+.sidebar-link .nav-icon svg { display: block; color: var(--accent); }
+
+/* Ночь: тёмная палитра + весь экран переводится в красный (фильтр #az-night-filter в index.html:
+   яркость пикселя → только красный канал). Синего и белого света не остаётся нигде — ни в
+   тексте, ни в схемах, ни на холстах сцен, как ночной режим ЭКНИС/радара. */
+html[data-theme="night"] {
+  filter: url(#az-night-filter) brightness(0.85);
+  background: #000;
+}
+html[data-theme="night"] body { background-color: #000; }
+@media (max-width: 760px) {
+  .theme-switch { flex-shrink: 0; }
+  .theme-switch button { padding: 8px 10px; }
+  .theme-switch button span { display: none; }
+  #license-btn [data-i18n] { display: none; }
+}
+
+/* ===== 2.1: поиск (Ctrl+K), избранное, недавние ===== */
+.search-trigger {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  margin: 18px 0 6px; padding: 10px 12px;
+  background: var(--surface); border: 1px solid var(--surface-border); border-radius: 12px;
+  color: var(--text-secondary); font: 500 13.5px var(--font); cursor: pointer; text-align: left;
+  transition: border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
+}
+.search-trigger:hover { border-color: var(--accent); color: var(--text); }
+.search-trigger span { flex: 1; }
+.search-trigger kbd, .search-esc {
+  font: 600 10.5px var(--font-mono, monospace); letter-spacing: .04em; color: var(--text-secondary);
+  border: 1px solid var(--surface-border-strong); border-radius: 6px; padding: 2px 6px; background: transparent;
+}
+.search-backdrop {
+  position: fixed; inset: 0; z-index: 1200; background: rgba(3, 5, 10, 0.62);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px;
+}
+.search-backdrop[hidden] { display: none; }
+.search-modal {
+  width: min(640px, 100%); max-height: 72vh; display: flex; flex-direction: column;
+  background: var(--bg-elevated, #0e1424); border: 1px solid var(--surface-border-strong); border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55); overflow: hidden; animation: sh-fade-in var(--dur-normal) var(--ease-smooth);
+}
+.search-input-row { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--surface-border); color: var(--text-secondary); }
+.search-input {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--text);
+  font: 500 17px var(--font); padding: 4px 0;
+}
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-esc { cursor: pointer; }
+.search-results { overflow-y: auto; padding: 8px; }
+.search-section { font: 700 11px var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); padding: 12px 10px 6px; }
+.search-row {
+  display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; cursor: pointer;
+  padding: 10px 12px; border: none; border-radius: 10px; background: transparent; color: var(--text);
+}
+.search-row.active, .search-row:hover { background: var(--surface-hover); }
+.search-row.active { box-shadow: inset 2px 0 0 var(--accent); }
+.search-row-title { font: 600 14.5px var(--font); }
+.search-row-star { color: var(--accent); margin-right: 6px; }
+.search-row-sub { font: 400 12.5px var(--font); color: var(--text-secondary); }
+.search-hint { padding: 18px 12px; color: var(--text-secondary); font: 400 14px/1.5 var(--font); }
+
+.calc-page > .card { position: relative; }
+.fav-star {
+  position: absolute; top: 18px; right: 18px; z-index: 2;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border-radius: 10px; border: 1px solid var(--surface-border); background: transparent;
+  color: var(--text-secondary); cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), transform var(--dur-fast) var(--ease-snap);
+}
+.fav-star svg path { fill: none; }
+.fav-star:hover { color: var(--accent); border-color: var(--accent); }
+.fav-star:active { transform: scale(0.9); }
+.fav-star.on { color: var(--accent); border-color: rgba(227,192,127,.55); }
+.fav-star.on svg path { fill: currentColor; }
+.calc-page > .card > .card-title { padding-right: 46px; }
+.home-chip-star { color: var(--accent); margin-right: 6px; }
+.home-quick-hint { align-self: center; font: 400 12.5px var(--font); color: var(--text-secondary); margin-left: 4px; }
+.home-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.home-recent:empty { display: none; }
+.home-recent-label { font: 700 11px var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); margin-right: 4px; }
+
+@media (max-width: 760px) {
+  .search-trigger { width: auto; margin: 0; padding: 9px 10px; flex-shrink: 0; }
+  .search-trigger span, .search-trigger kbd { display: none; }
+  .search-backdrop { padding: 10px; align-items: flex-start; }
+  .search-modal { max-height: 82vh; }
+  .fav-star { top: 14px; right: 14px; }
+}
+
+/* ===== 2.1: резервная копия ===== */
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 6px; }
+.backup-actions .btn-primary, .backup-actions .btn-secondary { margin: 0; }
+.backup-hint { margin-top: 4px; }
+#backup-status.warning { color: var(--danger, #f87171); }
+.home-backup {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+  border: 1px solid rgba(227,192,127,.35); background: rgba(227,192,127,.06); color: var(--text-secondary);
+  font: 400 13.5px var(--font);
+}
+.home-backup[hidden] { display: none; }
+.home-backup svg { color: var(--accent); flex-shrink: 0; }
+.home-backup-text { flex: 1; min-width: 200px; }
+.home-backup .btn-secondary { margin: 0; }
+#backup-last, #backup-status, .backup-confirm-note, .backup-hint { margin: 6px 0 0; }
+#backup-status:empty { display: none; }
+.backup-confirm .backup-actions { margin-bottom: 12px; }
+
+/* ===== 2.1: правки вида =====
+   Светлая тема: карточки отличались от фона слишком слабо, второстепенный текст был бледным. */
+:root[data-theme="light"] {
+  --text-secondary: #3d4664;
+  --text-tertiary: #6b7596;
+  --surface-border: rgba(16, 22, 42, 0.16);
+  --surface-border-strong: rgba(16, 22, 42, 0.28);
+  --shadow-card: 0 1px 2px rgba(16, 22, 42, 0.08), 0 18px 44px rgba(16, 22, 42, 0.14);
+}
+/* Подписи полей крупнее (были 12.5px заглавными — на телефоне читались с трудом). */
+.field label { font-size: 13.5px; letter-spacing: 0.02em; }
+/* Кнопка «наверх» не закрывает конец страницы (результат, кнопку расчёта). */
+.main-inner { padding-bottom: 24px; }
+/* Пока вводится значение, кнопка «наверх» не нужна и не должна закрывать поле/результат. */
+body.az-typing .to-top { opacity: 0 !important; pointer-events: none !important; }
+@media (max-width: 760px) {
+  .field label { font-size: 13px; }
+  /* Два коротких поля в ряд на телефоне вместо длинной колонки. */
+  .field-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 20px 12px; align-items: end; }
+  .main-inner { padding-bottom: 24px; }
+  .to-top.on { opacity: .82; }
+}
+
+/* ---- 2.1 доводка: шрифты, единые карточки результата, «Копировать», знакомство ---- */
+/* Подписи полей обычными буквами: заглавные мелким кеглем на телефоне читались тяжело. */
+.field label { text-transform: none; letter-spacing: 0.005em; font-weight: 600; }
+/* Цифры одной ширины: значения в результатах и шагах не «прыгают» при пересчёте. */
+.result-value, .result, .nav-result, .steps-list, .steps-box, .book-table td, .field input { font-variant-numeric: tabular-nums; }
+.result, .nav-result { position: relative; }
+.result.visible, .nav-result { padding-right: 24px; }
+.result .result-label { padding-right: 120px; }
+/* «Географическая дальность» и «Перевод румбов» — той же карточкой, что и остальные расчёты. */
+.calc-page .nav-result {
+  margin-top: 24px; padding: 22px 24px; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(227, 192, 127, 0.10), rgba(201, 163, 90, 0.08));
+  border: 1px solid rgba(227, 192, 127, 0.25);
+}
+.calc-page .nav-result:not([hidden]) { animation: result-in var(--dur-normal) var(--ease-smooth); }
+.calc-page .nav-result .nav-answer:first-of-type { padding-right: 120px; }
+.calc-page .nav-answer strong { font-family: var(--font-mono); font-size: 1.5rem; color: var(--text); }
+.result-copy {
+  position: absolute; top: 14px; right: 14px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  font: 600 12px var(--font, inherit); color: var(--text-secondary);
+  background: var(--surface); border: 1px solid var(--surface-border-strong, rgba(255,255,255,.14));
+  transition: color var(--dur-fast) var(--ease-snap), border-color var(--dur-fast) var(--ease-snap), transform var(--dur-fast) var(--ease-snap);
+}
+.result-copy:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+.result-copy:active { transform: scale(0.96); }
+.result-copy.done { color: #3fbf7f; border-color: #3fbf7f; }
+@media (max-width: 760px) {
+  .result-copy span { display: none; }
+  .result-copy { padding: 7px; top: 12px; right: 12px; }
+  .result .result-label, .calc-page .nav-result .nav-answer:first-of-type { padding-right: 44px; }
+}
+@media print { .result-copy { display: none !important; } }
+
+.tour-modal { max-width: 420px; text-align: center; padding: 26px 26px 22px; }
+.tour-heading { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+.tour-icon { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 22px; display: grid; place-items: center;
+  color: #e3c07f; background: radial-gradient(circle at 30% 25%, #1b2742, #070b14); border: 1px solid rgba(227,192,127,.45); }
+.tour-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.tour-text { font-size: 15px; line-height: 1.55; color: var(--text-secondary); margin: 0 0 18px; min-height: 4.6em; }
+.tour-dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 18px; }
+.tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--surface-border-strong, rgba(255,255,255,.2)); transition: all var(--dur-normal) var(--ease-smooth); }
+.tour-dots i.on { width: 22px; border-radius: 4px; background: var(--accent); }
+.tour-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tour-actions .btn-primary, .tour-actions .btn-secondary { margin: 0; }
+.tour-count { font-size: 12px; color: var(--text-tertiary, var(--text-secondary)); font-variant-numeric: tabular-nums; }
+.az-copying, .az-copying * { text-transform: none !important; }
+.az-copying .result-copy, .az-copying .steps-toggle { display: none !important; }
+.calc-page .nav-result .cd-math { background: none; border: 0; box-shadow: none; padding: 0; margin: 0; }
+.calc-page .nav-result .cd-math:not(.nav-answer) { font-size: 13px; color: var(--text-secondary); padding-bottom: 10px; border-bottom: 1px dashed rgba(227,192,127,.18); }
+.calc-page .nav-result .cd-math:not(.nav-answer):last-child { border-bottom: 0; padding-bottom: 0; }
+.calc-page .nav-result .nav-answer { display: block; font-family: var(--font); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.calc-page .nav-result .nav-answer strong { display: block; margin-top: 4px; letter-spacing: -0.01em; text-transform: none; }

@@ -13,6 +13,13 @@
  * виденное время; если часы устройства ушли назад больше чем на 36 ч — полная версия
  * блокируется до исправления даты.
  *
+ * С 2.1 — ещё и точное время из интернета (netTimeSync): когда есть связь, программа берёт дату
+ * из заголовка Date ответа HTTPS-сервера (azimuthapp.github.io, запасной — ya.ru). Подлинность
+ * ответа гарантирует TLS, на сервер ничего не отправляется. Точное время записывается как
+ * «самое позднее виденное», поэтому очистка данных программы + перевод часов назад больше
+ * не продлевают ключ, как только устройство хоть раз выйдет в интернет. Срок проверяется по
+ * max(часы устройства, самое позднее виденное время).
+ *
  * Честный предел: подделать ключ без закрытого ключа нельзя, но программа работает
  * на устройстве покупателя, и опытный человек может изменить сам код программы.
  * От этого офлайн-защита не спасает полностью — она делает обход трудным, а не невозможным.
@@ -21,6 +28,12 @@
 
 const STORAGE_KEY = "shiphelper-license";
 const SEEN_KEY = "shiphelper-license-seen";
+// Истёкшие ключи этого устройства («серийный № : день окончания»). Тот же ключ после
+// окончания срока больше не принимается, даже если перевести часы назад. Продлённый ключ
+// (тот же серийный №, новый срок) — другая запись и принимается.
+const BURNED_KEY = "shiphelper-license-burned";
+// Часы раньше даты сборки этой версии — заведомо переведены назад.
+const CLOCK_FLOOR_UTC = Date.UTC(2026, 11, 20);
 const DEVICE_KEY = "shiphelper-device-id";
 const PUBLIC_KEY_B64 = "Z2VTyzNAdy/A+6V2WgPkXDt0ZPOaiQc7a2/nJWsBsi8=";
 const DOMAIN = "AZIMUTH-LIC-v2";
@@ -132,14 +145,28 @@ function evaluate(keyText, now = new Date(), touchClock = true) {
   // часы
   let seen = 0;
   try { seen = Number(localStorage.getItem(SEEN_KEY)) || 0; } catch (e) {}
-  const today = todayDay(now);
-  if (now.getTime() < seen - CLOCK_SLACK_MS || today < info.issueDay - 1) return { ...res, state: "clock" };
+  if (now.getTime() < seen - CLOCK_SLACK_MS || todayDay(now) < info.issueDay - 1 || now.getTime() < CLOCK_FLOOR_UTC) return { ...res, state: "clock" };
+  if (!res.perpetual && isBurned(info)) return { ...res, state: "expired" };
   if (touchClock && now.getTime() > seen) { try { localStorage.setItem(SEEN_KEY, String(now.getTime())); } catch (e) {} }
+  // срок — по самому позднему из двух времён: перевод часов назад в пределах 36 ч срок не продлевает
+  const today = todayDay(new Date(Math.max(now.getTime(), seen)));
   if (!res.perpetual) {
     res.daysLeft = info.expiryDay - today;
-    if (today > info.expiryDay) return { ...res, state: "expired" };
+    if (today > info.expiryDay) { burn(info); return { ...res, state: "expired" }; }
   }
   return { ...res, state: "active" };
+}
+
+function burnedList() {
+  try { const a = JSON.parse(localStorage.getItem(BURNED_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+const burnId = (info) => `${info.serial}:${info.expiryDay}`;
+function isBurned(info) { return burnedList().includes(burnId(info)); }
+function burn(info) {
+  const a = burnedList();
+  if (a.includes(burnId(info))) return;
+  a.push(burnId(info));
+  try { localStorage.setItem(BURNED_KEY, JSON.stringify(a.slice(-200))); } catch (e) {}
 }
 
 let _cache = null;
@@ -158,6 +185,8 @@ function getKey() { const st = readStored(); return st ? st.key : null; }
 /** Ввод ключа. Возвращает {ok, state, ...}. Сохраняется только ключ, подходящий этому устройству. */
 async function activate(rawKey) {
   const text = String(rawKey || "").trim();
+  // перед вводом ключа — сверить время с интернетом (если есть связь): срок проверяется по нему
+  await syncBeforeActivate();
   const res = evaluate(text);
   if (res.state !== "active") return { ok: false, ...res };
   try {
@@ -175,19 +204,85 @@ function deactivate() {
 
 // повторная проверка во время работы (окончание срока, смена даты)
 let _last = null;
-setInterval(() => {
+function recheck() {
   _cache = null;
   const s = status().state;
   if (_last !== null && s !== _last) document.dispatchEvent(new Event("shiphelper:licensechange"));
   _last = s;
-}, 5 * 60 * 1000);
+}
+setInterval(recheck, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
-  _cache = null; const s = status().state;
-  if (_last !== null && s !== _last) document.dispatchEvent(new Event("shiphelper:licensechange"));
-  _last = s;
+  recheck();
+  netTimeSync();
 });
 
-window.ShipHelperLicense = { isActivated, getKey, activate, deactivate, status, deviceCode, platform, isPhone, isIOS: IS_IOS, _evaluate: evaluate, _parseKey: parseKey };
+/** Запросить точное время и подождать ответа (не дольше 5 с; без связи — сразу дальше). */
+async function syncBeforeActivate() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  const cw = window.chrome && window.chrome.webview;
+  const canSync = (window.AzimuthDesktop && cw) || (window.AzimuthNative && window.AzimuthNative.netTime) ||
+    /(^|\.)azimuthapp\.github\.io$/.test(location.hostname);
+  if (!canSync) return;
+  const before = lastNetSync();
+  try { netTimeSync(true); } catch (e) { return; }
+  for (let i = 0; i < 25; i++) {
+    await new Promise((r) => setTimeout(r, 200));
+    if (lastNetSync() !== before) return;
+  }
+}
+
+// ---- Точное время из интернета ----
+const NET_KEY = "shiphelper-license-net";       // {t: точное время, at: часы устройства в тот момент}
+const NET_MIN = Date.UTC(2026, 0, 1), NET_MAX = Date.UTC(2100, 0, 1);
+const NET_EVERY_MS = 3 * 3600 * 1000;
+
+/** Принять точное время (мс UTC). Оно становится «самым поздним виденным» — в том числе
+ *  ниже прежнего, если часы устройства когда-то убегали вперёд (иначе программа считала бы
+ *  это переводом часов назад и не разблокировалась бы). */
+function applyNetTime(ms) {
+  ms = Number(ms);
+  if (!(ms > NET_MIN && ms < NET_MAX)) return false;
+  try {
+    localStorage.setItem(SEEN_KEY, String(Math.round(ms)));
+    localStorage.setItem(NET_KEY, JSON.stringify({ t: Math.round(ms), at: Date.now() }));
+  } catch (e) {}
+  recheck();
+  return true;
+}
+window.__azNetTime = applyNetTime;               // ответ Android (AzimuthNative.netTime)
+
+function lastNetSync() {
+  try { return (JSON.parse(localStorage.getItem(NET_KEY) || "null") || {}).at || 0; } catch (e) { return 0; }
+}
+
+let _netBusy = false;
+async function netTimeSync(force) {
+  if (_netBusy || (!force && Math.abs(Date.now() - lastNetSync()) < NET_EVERY_MS)) return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  _netBusy = true;
+  try {
+    const cw = window.chrome && window.chrome.webview;
+    if (window.AzimuthDesktop && cw) { cw.postMessage("nettime"); return; }          // ответ: "nettime:<мс>"
+    if (window.AzimuthNative && window.AzimuthNative.netTime) { window.AzimuthNative.netTime(); return; }
+    // веб-версия: тот же сайт, заголовок Date (service worker такой запрос не перехватывает)
+    if (!/(^|\.)azimuthapp\.github\.io$/.test(location.hostname)) return;
+    const r = await fetch(location.origin + "/?azt=" + Date.now(), { method: "HEAD", cache: "no-store" });
+    const d = Date.parse(r.headers.get("Date") || "");
+    if (d) applyNetTime(d);
+  } catch (e) { /* нет связи — работаем по часам устройства, как раньше */ }
+  finally { _netBusy = false; }
+}
+if (window.chrome && window.chrome.webview) {
+  window.chrome.webview.addEventListener("message", (e) => {
+    const m = String(e.data || "");
+    if (m.startsWith("nettime:")) applyNetTime(m.slice(8));
+  });
+}
+window.addEventListener("online", () => netTimeSync(true));
+setTimeout(() => netTimeSync(), 4000);
+setInterval(() => netTimeSync(), 30 * 60 * 1000);
+
+window.ShipHelperLicense = { isActivated, getKey, activate, deactivate, status, deviceCode, platform, isPhone, isIOS: IS_IOS, _evaluate: evaluate, _parseKey: parseKey, netTimeSync, _applyNetTime: applyNetTime };
 
 })();

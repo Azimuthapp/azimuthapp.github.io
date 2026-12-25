@@ -21,7 +21,12 @@
   if (!window.AzimuthNative && !(window.chrome && window.chrome.webview) && navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().catch(() => {});
   }
-  window.AzimuthIOS = { isIOS, standalone, showInstall: () => {} };
+  // Сенсорное устройство (телефон, планшет): подсказки про клавиатуру (Ctrl+K) не показываем.
+  const mm = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
+  const isTouch = isIOS || !!window.AzimuthNative || /Android/i.test(navigator.userAgent) ||
+    (mm("(pointer: coarse)") && !mm("(any-pointer: fine)"));
+  if (isTouch) root.classList.add("is-touch");
+  window.AzimuthIOS = { isIOS, standalone, isTouch, showInstall: () => {} };
   if (!isIOS) return;
   root.classList.add("is-ios");
   if (standalone) return;

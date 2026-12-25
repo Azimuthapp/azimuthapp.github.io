@@ -26,6 +26,11 @@
 const PYTHON_MODULES = [
   "__init__.py",
   "compass.py",
+  "astronomy.py",
+  "nav_stars.py",
+  "star_sight.py",
+  "twilight.py",
+  "running_fix.py",
   "compass_diagram.py",
   "navigation_aids.py",
   "speed_time_distance.py",
