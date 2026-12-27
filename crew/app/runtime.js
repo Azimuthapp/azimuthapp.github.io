@@ -86,6 +86,8 @@
     const el = v.ns && v.ns !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(v.ns, v.tag) : document.createElement(v.tag);
     el.__key = v.key;
     patch(el, v);
+    // Android WebView: значение, присвоенное select до вставки в документ, иногда теряется — повторить после вставки
+    if (v.tag === 'select' && 'value' in v.attrs) Promise.resolve().then(() => { if (el.__attrs && el.value !== el.__attrs.value) el.value = el.__attrs.value; });
     return el;
   }
   function patch(el, v) {
