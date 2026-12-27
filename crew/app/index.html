@@ -629,7 +629,7 @@ input, select, textarea { font: inherit; }
             <a class="btn wide" href="{{mailHref}}" style="margin-top: 6px">Написать на {{support}}</a>
             <div class="small" style="margin-top: 16px; font-weight: 700">3. Вставь код активации из письма</div>
             <label class="field" style="margin-top: 6px"><input type="text" value="{{codeInput}}" onChange="{{setCode}}" placeholder="AZG…" autocapitalize="characters" spellcheck="false"></label>
-            <button class="row tap" style="margin-top: 12px; border: 0; background: transparent; padding: 0; text-align: left" onClick="{{toggleAgree}}"><span class="check" style="background: {{agreeBg}}">{{agreeMark}}</span><span class="small">Принимаю <a href="https://azimuthapp.github.io/docs/oferta.html" target="_blank" style="color: var(--accent)">договор-оферту</a> и политику обработки данных</span></button>
+            <button class="row tap" style="margin-top: 12px; border: 0; background: transparent; padding: 0; text-align: left" onClick="{{toggleAgree}}"><span class="check" style="background: {{agreeBg}}">{{agreeMark}}</span><span class="small">Принимаю <a href="https://azimuthapp.github.io/crew/legal/offer.html" target="_blank" style="color: var(--accent)">договор-оферту</a> и <a href="https://azimuthapp.github.io/crew/legal/privacy.html" target="_blank" style="color: var(--accent)">политику обработки данных</a></span></button>
             <button class="btn gold wide" style="margin-top: 12px" onClick="{{activate}}">Активировать</button>
             <sc-if value="{{codeMsg}}"><div class="small" style="margin-top: 8px; color: {{codeColor}}">{{codeMsg}}</div></sc-if>
           </sc-if>
@@ -652,6 +652,11 @@ input, select, textarea { font: inherit; }
           <div style="font-weight: 700">{{appName}} {{version}}</div>
           <div class="muted" style="margin-top: 4px">Часть экосистемы AZIMUTH для моряков. Поддержка: {{support}}</div>
           <div class="muted" style="margin-top: 4px">Расчёт стажа справочный. Официальный стаж подтверждают справки о плавании и записи в мореходной книжке.</div>
+          <div class="row" style="margin-top: 10px; gap: 14px; flex-wrap: wrap">
+            <a href="https://azimuthapp.github.io/crew/legal/offer.html" target="_blank" style="color: var(--accent)">Договор-оферта</a>
+            <a href="https://azimuthapp.github.io/crew/legal/privacy.html" target="_blank" style="color: var(--accent)">Политика конфиденциальности</a>
+            <a href="https://azimuthapp.github.io/crew/legal/consent.html" target="_blank" style="color: var(--accent)">Согласие на обработку данных</a>
+          </div>
         </div>
       </sc-if>
     </div>
@@ -824,7 +829,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
