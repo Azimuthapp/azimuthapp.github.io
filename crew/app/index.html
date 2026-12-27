@@ -324,6 +324,7 @@ input, select, textarea { font: inherit; }
       <!-- ===== Главная ===== -->
       <sc-if value="{{isHome}}">
         <div class="greet">{{greeting}}</div>
+        <sc-if value="{{backupDue}}"><div class="card backup-card" style="margin-bottom: 14px"><b>Резервная копия</b><div style="font-size: 14px; line-height: 1.45; margin: 6px 0 12px; color: var(--muted)">{{backupText}}</div><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn sm gold" onClick="{{backupNow}}">Сохранить копию</button><button class="btn sm" onClick="{{backupLater}}">Позже</button></div></div></sc-if>
         <div class="bridge">
           <div class="hero">
             <div class="ring">
@@ -829,7 +830,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.3.3';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -939,7 +940,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      tab: 'home', theme: 'dark', onboarded: false, obStep: 0,
+      tab: 'home', theme: 'dark', onboarded: false, obStep: 0, lastBackup: '', backupSnooze: '',
       profile: { name: '', rank: '', dob: '', pob: '', citizenship: 'Russia', marital: '', phone: '', email: '', city: '', address: '', airport: '', english: '', marlins: '', available: '', salary: '',
         height: '', weight: '', overall: '', shoes: '', kinName: '', kinRel: '', kinPhone: '', eduName: '', eduYears: '', eduSpec: '', refs: '', note: '', photo: '',
         altRank: '', addressRes: '', children: '', eyes: '', hair: '', blood: '', visaUsa: '', visaSch: '', visaOther: '', langs: '', eduDegree: '', areas: '', mixed: '', refList: [] },
@@ -950,7 +951,7 @@ class Component extends DCLogic {
     };
     this.loaded = false;
   }
-  saveKeys() { return ['theme', 'onboarded', 'profile', 'docs', 'contracts', 'remind', 'pro', 'rawId', 'withScans', 'customTypes']; }
+  saveKeys() { return ['theme', 'onboarded', 'profile', 'docs', 'contracts', 'remind', 'pro', 'rawId', 'withScans', 'customTypes', 'lastBackup', 'backupSnooze']; }
   allTypes() { return DOC_TYPES.concat((this.state.customTypes || []).map((c) => [c.v, c.ru, c.en || this.translit(c.ru), 'mine'])); }
   componentDidMount() {
     try { const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (d && typeof d === 'object') this.saveKeys().forEach((k) => { if (d[k] !== undefined && d[k] !== null) this.state[k] = d[k]; }); } catch (e) {}
@@ -1006,12 +1007,12 @@ class Component extends DCLogic {
       const name = 'azimuth-crew-' + ymd(new Date()) + '.json';
       if (window.AzimuthNative && window.AzimuthNative.saveFile) {
         window.AzimuthNative.saveFile(name, 'application/json', (await this.blobToData(blob)).split(',')[1]);
-        this.setState({ note: 'Копия сохранена в «Загрузки / AZIMUTH Crew»: ' + name + '. Перешли её себе в облако или на почту: из неё всё восстановится на новом телефоне.' });
+        this.setState({ lastBackup: ymd(new Date()), note: 'Копия сохранена в «Загрузки / AZIMUTH Crew»: ' + name + '. Перешли её себе в облако или на почту: из неё всё восстановится на новом телефоне.' });
         return;
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
-      this.setState({ note: 'Копия сохранена в файл ' + name + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.' });
+      this.setState({ lastBackup: ymd(new Date()), note: 'Копия сохранена в файл ' + name + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.' });
     } catch (e) { this.setState({ note: 'Не получилось сохранить копию. Попробуй ещё раз.' }); }
   }
   importBackup(e) {
@@ -1022,7 +1023,7 @@ class Component extends DCLogic {
         const j = JSON.parse(r.result);
         if (!j || j.app !== 'azimuth-crew' || !j.data) throw new Error('bad');
         for (const id of Object.keys(j.files || {})) { const blob = await (await fetch(j.files[id])).blob(); await this.idbPut(id, blob); }
-        const patch = {}; this.saveKeys().forEach((k) => { if (j.data[k] !== undefined && k !== 'rawId' && k !== 'pro') patch[k] = j.data[k]; });
+        const patch = {}; this.saveKeys().forEach((k) => { if (j.data[k] !== undefined && k !== 'rawId' && k !== 'pro') patch[k] = j.data[k]; }); patch.lastBackup = String(j.at || '').slice(0, 10) || ymd(new Date()); patch.backupSnooze = '';
         this.setState({ ...patch, note: 'Данные восстановлены из копии от ' + ru(String(j.at || '').slice(0, 10)) + '.' });
         setTimeout(() => this.loadPhotos(), 50);
       } catch (err) { this.setState({ note: 'Это не файл копии ' + APP_NAME + '.' }); }
@@ -1249,6 +1250,11 @@ class Component extends DCLogic {
     const prof = st.profile;
     const first = (prof.name || '').trim().split(/\s+/)[0] || '';
     const hr = new Date().getHours();
+    // напоминание о резервной копии: раз в 30 дней, если есть что сохранять; «Позже» — ещё через 7 дней
+    const dayN = (s) => s ? Math.round((today0() - new Date(s + 'T00:00:00')) / 864e5) : Infinity;
+    const hasData = this.state.docs.length + this.state.contracts.length > 0;
+    const backupDue = hasData && dayN(this.state.lastBackup) >= 30 && dayN(this.state.backupSnooze) >= 7;
+    const backupText = this.state.lastBackup ? 'Последняя копия была ' + ru(this.state.lastBackup) + '. Сохрани новую, чтобы документы не пропали при потере телефона.' : 'Копия ещё ни разу не сохранялась. Если телефон потеряется, документы и стаж пропадут. Сохрани копию и перешли её себе в облако или на почту.';
     const greeting = (hr < 5 ? 'Доброй ночи' : hr < 12 ? 'Доброе утро' : hr < 18 ? 'Добрый день' : 'Добрый вечер') + (first ? ', ' + first : '') + '!';
 
     // документы
@@ -1374,7 +1380,7 @@ class Component extends DCLogic {
       tabBar: tabs.map(([k, label, icon]) => ({ label, icon, cls: tab === k ? 'on' : '', cur: tab === k ? 'page' : 'false',
         badge: k === 'docs' && (expired.length + soon.length) > 0, pick: go(k) })),
       // главная
-      greeting, ringLabel, ringNum, ringWord, ringSub, ringDash: C.toFixed(1), ringOff: (C * (1 - ringPct)).toFixed(1),
+      greeting, backupDue, backupText, backupNow: () => this.exportBackup(), backupLater: () => this.setState({ backupSnooze: ymd(new Date()) }), ringLabel, ringNum, ringWord, ringSub, ringDash: C.toFixed(1), ringOff: (C * (1 - ringPct)).toFixed(1),
       hasAttention: attention.length > 0, attention, attentionTitle: expired.length ? 'Истекли: ' + expired.length + (soon.length ? ' · скоро: ' + soon.length : '') : 'Скоро истекают: ' + soon.length,
       docsOk: st.docs.length > 0 && attention.length === 0, noDocs: st.docs.length === 0, docsCount: st.docs.length + ' ' + plural(st.docs.length, 'документ', 'документа', 'документов'),
       seaTotal: ymdText(sea.total), seaTotalDays: daysW(sea.total), last5Text: ymdText(sea.last5), last5Pct: Math.min(100, Math.round((sea.last5 / 365) * 100)) + '%',
