@@ -105,19 +105,45 @@
     return o;
   }
   // Страница боком или вверх ногами: у Tesseract падает уверенность — пробуем повернуть
-  async function ocrPage(c) {
-    let best = await ocrCanvasR(c, true, 3);
-    if (best.conf >= 62 && quality(best.text) >= 6) return best.text;
-    for (const deg of [90, 270, 180]) {
-      const r = await ocrCanvasR(rotate(c, deg), true, 3);
-      if (r.conf > best.conf + 8) { best = r; if (best.conf >= 70) break; }
+  async function ocrPage(c, withDeg) {
+    let best = await ocrCanvasR(c, true, 3); best.deg = 0;
+    if (!(best.conf >= 62 && quality(best.text) >= 6)) {
+      for (const deg of [90, 270, 180]) {
+        const r = await ocrCanvasR(rotate(c, deg), true, 3);
+        if (r.conf > best.conf + 8) { best = r; best.deg = deg; if (best.conf >= 70) break; }
+      }
     }
-    return best.text;
+    return withDeg ? best : best.text;
+  }
+  // Нижняя полоса документа (там машиночитаемая зона), увеличенная
+  function bottomStrip(c, part) {
+    const h = Math.round(c.height * part), k = Math.max(1, 2000 / c.width), o = document.createElement('canvas');
+    o.width = Math.round(c.width * k); o.height = Math.round(h * k);
+    const g = o.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, o.width, o.height); g.drawImage(c, 0, c.height - h, c.width, h, 0, 0, o.width, o.height);
+    return o;
+  }
+  // Паспорт и УЛМ: если MRZ не прочиталась целиком, ещё несколько проходов по нижней полосе во всех ориентациях
+  async function mrzPass(c, deg0) {
+    const degs = [deg0].concat([0, 90, 270, 180].filter((d) => d !== deg0));
+    for (const deg of degs) {
+      const r = deg ? rotate(c, deg) : c;
+      for (const [part, psm, bin, kill] of [[0.38, 6, true, false], [0.3, 6, false, false], [0.45, 11, true, false]]) {
+        const t = await ocrCanvas(bottomStrip(r, part), kill, psm, bin);
+        if (mrz(norm(t))) return t;
+      }
+    }
+    return '';
   }
   async function ocrBest(canvases, onProgress) {
     let text = '';
-    for (let i = 0; i < canvases.length; i++) { if (onProgress) onProgress('ocr', i / canvases.length); text += (await ocrPage(canvases[i])) + '\n'; }
-    const t1 = norm(text);
+    const degs = [];
+    for (let i = 0; i < canvases.length; i++) { if (onProgress) onProgress('ocr', i / canvases.length); const r = await ocrPage(canvases[i], true); degs.push(r.deg); text += r.text + '\n'; }
+    const t1 = norm(text), ty = classify(t1);
+    if (canvases.length === 1 && (ty === 'passport' || ty === 'seaman_id' || ty === 'other') && !mrz(t1)) {
+      if (onProgress) onProgress('ocr', 0.8);
+      const extra = await mrzPass(canvases[0], degs[0]);
+      if (extra) text += '\n' + extra;
+    }
     if (classify(t1) === 'seatime') {
       const sc = (t) => seaService(norm(t)).reduce((n, c) => n + (c.vessel ? 2 : 1) + (c.rank ? 0.5 : 0), 0);
       let best = text, bs = sc(text);
@@ -304,6 +330,8 @@
     return { ru: tidy(ru || bRu || (isRu(both) ? both : '')).slice(0, 120), en: tidy(lat(en || bEn || (isEn(both) ? both : ''))).slice(0, 120) };
   }
   function findNumber(t) {
+    const sid = /(?:УЛМ|SID)[^\n]{0,40}?\b(?:RUS|РУС)\s*[«"“']?\s*((?:\d\s?){7})(?!\d)/i.exec(t) || /(?:RUS|РУС)\s*[«"“']?\s*((?:\d\s?){7})(?!\s?\d)/.exec(t.split('\n').filter((l) => !/<</.test(l)).join('\n'));
+    if (sid && /удостоверени[ея]\s+личности\s+моряка|seafarer.?s\s+identity/i.test(t)) return sid[1].replace(/\s/g, '');
     const re = /(?:№|N[oº°]\.?|No:|Number|Номер|Cert(?:ificate)?\.?\s*No\.?|Серия\s+и\s+номер|Series\s+and\s+number)\s*[:.]?\s*([A-ZА-Я0-9][A-ZА-Я0-9\-\/ ]{2,24}[A-ZА-Я0-9])/gi;
     let m;
     while ((m = re.exec(t))) {
@@ -312,8 +340,8 @@
       v = v.replace(/\s+(?:от|from|dated|issued|выдан|date)\b.*$/i, '').trim();
       if (/\d/.test(v) && !/^\d{1,2}[./]\d{1,2}[./]\d{2,4}$/.test(v)) return v.slice(0, 24);
     }
-    const mrz = /\b([A-Z0-9]{2}\s?\d{6,8})\b/.exec(t);
-    return mrz ? mrz[1] : '';
+    const m2 = /\b([A-Z0-9]{2}\s?\d{6,8})\b/.exec(t.split('\n').filter((l) => !/<</.test(l)).join('\n'));
+    return m2 ? m2[1] : '';
   }
   const RANK_RE = [
 ['co', /chief\s+(?:mate|officer)|старш[а-яёa-z]*\s+помощник/i], ['2o', /(?:2nd|second)\s+(?:mate|officer)|втор[а-яёa-z]*\s+помощник|2-?й\s+помощник/i],
@@ -452,11 +480,12 @@
     const res = { type, titleRu: tl.ru, titleEn: tl.en, number: findNumber(t), issued: issued ? issued.v : '', until: until ? until.v : '', untilCalc: !!(until && until.calc), unlimited: /бессрочн|unlimited|без\s+ограничения\s+срока|no\s+expiry|life\s+of\s+(?:the\s+)?person|for\s+life|пожизненн/i.test(t), contracts: [] };
     const z = mrz(t);
     if (z) {
+      if (res.type === 'other') { const up = t.toUpperCase().replace(/\s+/g, ''); if (/I[S5][<«]?RUS/.test(up)) res.type = 'seaman_id'; else if (/P[<«][A-Z]{3}/.test(up)) res.type = 'passport'; else if (/^\d{7}$/.test(z.number)) res.type = 'seaman_id'; else if (/^\d{9}$/.test(z.number)) res.type = 'passport'; }
       res.until = z.until; res.untilCalc = false;
-      if (z.number) res.number = type === 'passport' && /^\d{9}$/.test(z.number) ? z.number.slice(0, 2) + ' ' + z.number.slice(2) : z.number;
+      if (z.number) res.number = res.type === 'passport' && /^\d{9}$/.test(z.number) ? z.number.slice(0, 2) + ' ' + z.number.slice(2) : z.number;
     }
     if (res.issued && res.until && !res.untilCalc) res.until = fixYear(res.issued, res.until);
-    if (type === 'passport' || type === 'seaman_id') { res.titleRu = ''; res.titleEn = ''; } // название берётся из типа документа
+    if (res.type === 'passport' || res.type === 'seaman_id') { res.titleRu = ''; res.titleEn = ''; } // название берётся из типа документа
     if (type === 'coc') {
       const cap = /capacity|должност/i.exec(t), tail = cap ? t.slice(cap.index) : t;
       const c = COC_CAP.find(([re]) => re.test(tail));
