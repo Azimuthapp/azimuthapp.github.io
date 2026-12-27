@@ -397,8 +397,8 @@ input, select, textarea { font: inherit; }
           <span class="grow"></span>
           <button class="chip" style="border: 0; background: transparent; color: var(--muted); padding: 0 4px" onClick="{{toggleSort}}"><svg class="ic s" viewBox="0 0 24 24"><path d="M21 16l-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"></path></svg>{{sortLabel}}</button>
         </div>
+        <button class="card tap pkg-cta" onClick="{{openPkg}}"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"></path></svg><span class="grow"><b>Пакет для отдела кадров</b><br><span class="small muted">Отметь документы и анкету, получишь один ZIP для письма</span></span><span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
         <sc-if value="{{hasDocs}}">
-          <button class="card tap pkg-cta" onClick="{{openPkg}}"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"></path></svg><span class="grow"><b>Пакет для отдела кадров</b><br><span class="small muted">Отметь документы и анкету, получишь один ZIP для письма</span></span><span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
           <sc-for list="{{docSections}}" as="g">
           <div class="sec-title">{{g.label}}<span class="sec-n">{{g.count}}</span></div>
           <div class="list grid2">
@@ -856,7 +856,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.4.1';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
