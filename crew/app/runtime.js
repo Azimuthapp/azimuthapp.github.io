@@ -49,7 +49,7 @@
       if (n.nodeType === 3) { const t = n.nodeValue; out.push({ text: t.indexOf('{{') < 0 ? t : t.replace(HOLE, (_, e) => str(look(scope, e))) }); continue; }
       if (n.nodeType !== 1) continue;
       // <select> в шаблоне пишется как <sc-select>: старые WebView и Safari выкидывают <sc-for> из настоящего <select> при разборе
-      const tag = n.localName === 'sc-select' ? 'select' : n.localName;
+      const tag = /^sc-(select|table|thead|tbody|tr|th|td)$/.test(n.localName) ? n.localName.slice(3) : n.localName;
       if (tag === 'sc-if') { if (look(scope, (n.getAttribute('value') || '').replace(/[{}]/g, ''))) build(n.childNodes, scope, out); continue; }
       if (tag === 'sc-for') {
         const list = look(scope, (n.getAttribute('list') || '').replace(/[{}]/g, '')) || [];

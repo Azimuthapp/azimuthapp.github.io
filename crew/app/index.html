@@ -2,26 +2,30 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#0B1422">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZIMUTH Crew">
 <title>AZIMUTH Crew</title>
-<style>html,body{height:100%;margin:0;overflow:hidden;background:#0A0A0B;overscroll-behavior:none}#app{height:100%}*{-webkit-tap-highlight-color:transparent}</style>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#0B1422;overscroll-behavior:none}#app{height:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <style>
 @font-face { font-family: 'Cinzel'; src: url('assets/Cinzel.woff') format('woff'); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Manrope'; src: url('assets/Manrope.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/Inter-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/Inter-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/Inter-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/Inter-Bold.woff2') format('woff2'); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('assets/Cormorant.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
 * { box-sizing: border-box; }
 button { font: inherit; color: inherit; cursor: pointer; }
 input, select, textarea { font: inherit; }
 .app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: 'top' 'main' 'nav';
-  background: var(--bg); color: var(--text); font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-feature-settings: 'tnum' 1, 'lnum' 1;
+  background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-feature-settings: 'tnum' 1, 'lnum' 1;
   -webkit-font-smoothing: antialiased; position: relative; overflow: hidden; letter-spacing: -0.005em; }
-.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ic.s { width: 18px; height: 18px; }
-.ic.l { width: 28px; height: 28px; stroke-width: 1.5; }
+.ic.l { width: 28px; height: 28px; stroke-width: 1.3; }
 /* шапка */
 .top { grid-area: top; display: flex; align-items: flex-end; gap: 10px; padding: calc(env(safe-area-inset-top) + 14px) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); }
 .top .grow { max-width: 1040px; }
@@ -56,7 +60,7 @@ input, select, textarea { font: inherit; }
 .hero { display: flex; align-items: center; gap: 20px; }
 .ring { position: relative; width: 148px; height: 148px; flex: none; }
 .ring svg { display: block; width: 100%; height: 100%; }
-.ring .ticks line { stroke: rgba(217,180,108,0.55); }
+.ring .ticks line { stroke: rgba(201,168,107,0.55); }
 .ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .ring .n { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
 .ring .w { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -94,6 +98,11 @@ input, select, textarea { font: inherit; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentSoft); }
 .field .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 500; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+@media (max-width: 430px) { .two.rk { grid-template-columns: 1fr; } }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 10px; }
+.ref-row { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; gap: 6px; margin-top: 6px; }
+.ref-row input { height: 44px; border-radius: 10px; border: 1px solid var(--edge); background: var(--field); color: var(--text); padding: 0 10px; font-size: 15px; min-width: 0; }
+@media (max-width: 560px) { .ref-row { grid-template-columns: 1fr 1fr; } .ref-row input:last-child { grid-column: 1 / -1; } .three { grid-template-columns: 1fr 1fr; } }
 .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
 .quick button { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--edge); background: var(--card2); font-size: 12.5px; font-weight: 600; }
 .status-line { margin-top: 10px; font-size: 13px; font-weight: 650; color: var(--accent); }
@@ -168,7 +177,7 @@ input, select, textarea { font: inherit; }
 .req .req-no { color: var(--muted); }
 .req .req-no i { border: 1.5px solid var(--muted); opacity: 0.6; }
 @media (max-width: 380px) { .req { grid-template-columns: 1fr; } }
-.busy { position: fixed; inset: 0; z-index: 45; background: rgba(10,11,13,0.92); display: grid; place-items: center; color: #fff; }
+.busy { position: fixed; inset: 0; z-index: 45; background: rgba(7,12,22,0.94); display: grid; place-items: center; color: #fff; }
 .busy .box { width: min(320px, 86vw); text-align: center; }
 .busy .scanner { width: 104px; height: 132px; margin: 0 auto 20px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 8px; position: relative; overflow: hidden; }
 .busy .scanner::before { content: ''; position: absolute; left: 14px; right: 14px; top: 20px; height: 70%; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.16) 0 2px, transparent 2px 11px); }
@@ -185,7 +194,7 @@ input, select, textarea { font: inherit; }
 .face input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; z-index: 2; }
 /* резюме */
 .cv-wrap { overflow-x: auto; margin: 0 -4px; padding: 4px; }
-.cv-paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; min-width: 560px; background: #fff; color: #111; border-radius: 4px; padding: 26px 26px 20px; font-family: 'Manrope', Arial, sans-serif; font-size: 11px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
+.cv-paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; min-width: 560px; background: #fff; color: #111; border-radius: 4px; padding: 26px 26px 20px; font-family: 'Inter', Arial, sans-serif; font-size: 11px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
 .cv-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1F2A44; padding-bottom: 10px; }
 .cv-head .n { font-size: 21px; font-weight: 800; color: #1F2A44; letter-spacing: 0.01em; }
 .cv-head .r { font-size: 13px; font-weight: 700; color: #1F4E79; margin-top: 2px; }
@@ -201,6 +210,27 @@ input, select, textarea { font: inherit; }
 .cv-sea { font-size: 9.5px; }
 .cv-foot { margin-top: 16px; display: flex; justify-content: space-between; color: #888; font-size: 9px; }
 .cv-photo { width: 84px; height: 108px; object-fit: cover; border: 1px solid #ccc; border-radius: 3px; }
+.af { font-family: Arial, 'Helvetica Neue', sans-serif; font-size: 10px; line-height: 1.3; }
+.af-title { text-align: center; font-size: 18px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 12px; }
+.af-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 10px; }
+.af-pos { font-size: 11.5px; display: flex; flex-direction: column; gap: 3px; }
+.af-photo { width: 86px; height: 110px; border: 1px solid #000; display: grid; place-items: center; color: #999; font-size: 9px; overflow: hidden; flex: none; }
+.af-photo img { width: 100%; height: 100%; object-fit: cover; }
+.af-t { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.af-t th, .af-t td { border: 1px solid #000; padding: 3px 5px; vertical-align: top; word-break: break-word; }
+.af-t th { font-weight: 700; text-align: left; font-size: 9px; }
+.af-c th, .af-c td { text-align: center; }
+.af-c thead th { background: #fff; }
+.af-kv th { width: 22%; }
+.af-docs thead th { text-align: center; }
+.af-docs th:first-child { width: 40%; font-size: 8.5px; }
+.af-docs td { text-align: center; font-size: 9.5px; }
+.af-docs tr.empty td, .af-docs tr.empty th { color: #555; }
+.af-sea { font-size: 8.5px; }
+.af-sea th { text-align: center; font-size: 8px; }
+.af-cap { text-align: center; font-weight: 700; font-style: italic; font-size: 11px; margin: 14px 0 4px; }
+.af-dim { color: #666; }
+.af-sign { display: flex; justify-content: space-between; margin-top: 18px; font-size: 11px; }
 .cv-annex { display: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .cv-decl { margin-top: 14px; font-size: 9.5px; color: #444; }
 /* первый запуск */
@@ -215,30 +245,30 @@ input, select, textarea { font: inherit; }
 .app::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: url('assets/chart-hero.svg') right -120px top -60px / 900px auto no-repeat; opacity: 0.18; z-index: 0; }
 .light.app::before { opacity: 0.22; }
 .top, .main, .nav { position: relative; z-index: 1; }
-.bridge { position: relative; overflow: hidden; border-radius: 20px; padding: 20px; color: #EFEBE3;
-  background: url('assets/chart-hero.svg') center / cover no-repeat, radial-gradient(120% 140% at 85% 0%, #1E1B15 0%, #0D0D0E 55%, #070708 100%);
-  border: 1px solid rgba(217,180,108,0.22); box-shadow: 0 18px 40px -18px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,236,190,0.10); }
+.bridge { position: relative; overflow: hidden; border-radius: 20px; padding: 20px; color: #F1ECE1;
+  background: url('assets/chart-hero.svg') center / cover no-repeat, radial-gradient(120% 140% at 85% 0%, #18263D 0%, #0B1422 55%, #070D18 100%);
+  border: 1px solid rgba(201,168,107,0.22); box-shadow: 0 18px 40px -18px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,236,190,0.10); }
 .bridge::after { content: ''; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(236,206,140,0.75), transparent); }
-.bridge .kicker { color: #D9B46C; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; }
-.bridge .muted, .bridge .ring .w { color: #A39D90; }
-.bridge .ring .n { color: #F6EBD2; }
-.bridge .btn { background: rgba(217,180,108,0.10); border-color: rgba(217,180,108,0.35); color: #F1DDAE; }
+.bridge .kicker { color: #C9A86B; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; }
+.bridge .muted, .bridge .ring .w { color: #A6AFBE; }
+.bridge .ring .n { color: #F4EBD8; }
+.bridge .btn { background: rgba(201,168,107,0.10); border-color: rgba(201,168,107,0.35); color: #EBD7AB; }
 .bridge > * { position: relative; }
-.nav { --muted: #8D887D; --accent: #E2C07A; --accentSoft: rgba(217,180,108,0.14); --edge: rgba(217,180,108,0.14); --red: #E5655A; }
+.nav { --muted: #8E98A9; --accent: #D3B47A; --accentSoft: rgba(201,168,107,0.14); --edge: rgba(201,168,107,0.14); --red: #E5655A; }
 .nav button.on::before { content: ''; position: absolute; top: -6px; left: 30%; right: 30%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #b98c42, #f1d898, #b98c42); }
 @media (orientation: landscape) and (max-height: 560px), (min-width: 900px) { .nav button.on::before { top: 20%; bottom: 20%; left: -8px; right: auto; width: 2px; height: auto; } }
 .doc { border-left: 3px solid var(--st, var(--edge)); }
 .sec-title, .card h3 { display: flex; align-items: center; gap: 10px; }
 .sec-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--edge), transparent); }
-.upload label.main-act { background: radial-gradient(120% 150% at 90% 0%, #221E16 0%, #0D0D0E 70%); color: #F1DDAE; border: 1px solid rgba(217,180,108,0.32); box-shadow: 0 12px 30px -16px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,236,190,0.10); }
-.upload label.main-act .ic { color: #E2C07A; opacity: 1; }
-.upload label.main-act small { color: #A39D90; opacity: 1; }
+.upload label.main-act { background: radial-gradient(120% 150% at 90% 0%, #1A2840 0%, #0B1422 70%); color: #EBD7AB; border: 1px solid rgba(201,168,107,0.32); box-shadow: 0 12px 30px -16px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,236,190,0.10); }
+.upload label.main-act .ic { color: #D3B47A; opacity: 1; }
+.upload label.main-act small { color: #A6AFBE; opacity: 1; }
 .ob .logo { font-family: 'Cinzel', Georgia, serif; font-weight: 600; font-size: 18px; letter-spacing: 0.24em; color: transparent; background: linear-gradient(180deg, #fbeec6 0%, #e2c07a 46%, #b98c42 56%, #f1d898 100%); -webkit-background-clip: text; background-clip: text; }
 .light .ob .logo { background: linear-gradient(180deg, #c9a25a 0%, #9c7633 55%, #7d5d26 100%); -webkit-background-clip: text; background-clip: text; }
-.sea-sum { margin-top: 12px; padding: 16px; border-radius: 16px; color: #EFEBE3; background: radial-gradient(120% 150% at 90% 0%, #221E16 0%, #0D0D0E 70%); border: 1px solid rgba(217,180,108,0.28); display: flex; }
-.sea-sum .kicker { color: #D9B46C; letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; }
-.sea-sum .muted { color: #A39D90; }
-.sea-total { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; color: #F6EBD2; }
+.sea-sum { margin-top: 12px; padding: 16px; border-radius: 16px; color: #F1ECE1; background: radial-gradient(120% 150% at 90% 0%, #1A2840 0%, #0B1422 70%); border: 1px solid rgba(201,168,107,0.28); display: flex; }
+.sea-sum .kicker { color: #C9A86B; letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; }
+.sea-sum .muted { color: #A6AFBE; }
+.sea-total { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; color: #F4EBD8; }
 .sea-item { display: flex; align-items: stretch; border-radius: 14px; background: var(--card); border: 1px solid var(--edge); overflow: hidden; opacity: 0.62; transition: opacity 0.15s; }
 .sea-item.on { opacity: 1; border-color: color-mix(in srgb, var(--accent) 45%, var(--edge)); }
 .sea-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; background: transparent; text-align: left; }
@@ -249,6 +279,15 @@ input, select, textarea { font: inherit; }
 .pill-badge.bad { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
 .pill-badge.warn { background: color-mix(in srgb, var(--orange) 15%, transparent); color: var(--orange); }
 @media (max-width: 480px) { .sea-item { flex-direction: column; } .sea-edit { border-left: 0; border-top: 1px solid var(--edge); height: 38px; text-align: center; } }
+/* Типографика: заголовки — Cormorant Garamond, текст — Inter */
+.top h1 { font-family: 'Cormorant', Georgia, serif; font-weight: 600; font-size: 33px; letter-spacing: 0; line-height: 1.05; }
+.sheet h2 { font-family: 'Cormorant', Georgia, serif; font-weight: 600; font-size: 24px; letter-spacing: 0; }
+.ob h2 { font-family: 'Cormorant', Georgia, serif; font-weight: 600; font-size: 38px; letter-spacing: 0; line-height: 1.02; }
+.greet { font-family: 'Cormorant', Georgia, serif; font-weight: 600; font-size: 22px; color: var(--text); margin: -2px 2px 4px; }
+.card h3, .sec-title { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.light .card h3, .light .sec-title { color: var(--gold); }
+@media (orientation: landscape) and (max-height: 560px) { .top h1 { font-size: 25px; } .ob h2 { font-size: 30px; } }
+@media (max-width: 380px) { .top h1 { font-size: 27px; } }
 @media print {
   @page { size: A4; margin: 12mm; }
   html, body, #app, .app, .main { height: auto !important; overflow: visible !important; background: #fff !important; display: block !important; }
@@ -284,7 +323,7 @@ input, select, textarea { font: inherit; }
 
       <!-- ===== Главная ===== -->
       <sc-if value="{{isHome}}">
-        <div class="muted small" style="font-weight: 600; margin: -2px 2px 2px">{{greeting}}</div>
+        <div class="greet">{{greeting}}</div>
         <div class="bridge">
           <div class="hero">
             <div class="ring">
@@ -308,30 +347,30 @@ input, select, textarea { font: inherit; }
 
         <sc-if value="{{hasAttention}}">
           <div class="card">
-            <h3 class="row" style="gap: 8px; color: var(--orange)"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19zM12 10v4.5M12 17.5v.01"></path></svg><span>{{attentionTitle}}</span></h3>
+            <h3 class="row" style="gap: 8px; color: var(--orange)"><svg class="ic s" viewBox="0 0 24 24"><path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"></path></svg><span>{{attentionTitle}}</span></h3>
             <div class="list">
               <sc-for list="{{attention}}" as="d">
                 <button class="doc tap" style="--st: {{d.color}}" onClick="{{d.open}}">
                   <span class="dot" style="background: {{d.color}}"></span>
                   <div class="grow"><div class="t">{{d.title}}</div><div class="s" style="color: {{d.color}}">{{d.status}}</div></div>
-                  <span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"></path></svg></span>
+                  <span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span>
                 </button>
               </sc-for>
             </div>
           </div>
         </sc-if>
         <sc-if value="{{docsOk}}">
-          <div class="card row"><span style="color: var(--green)"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M8 12.5l2.8 2.8L16 10"></path></svg></span><div class="grow"><div style="font-weight: 700">Все документы в порядке</div><div class="small muted">{{docsCount}}, ближайшие сроки не ранее чем через 3 месяца</div></div></div>
+          <div class="card row"><span style="color: var(--green)"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M9 12l2 2 4-4"></path></svg></span><div class="grow"><div style="font-weight: 700">Все документы в порядке</div><div class="small muted">{{docsCount}}, ближайшие сроки не ранее чем через 3 месяца</div></div></div>
         </sc-if>
         <sc-if value="{{noDocs}}">
-          <button class="card tap row" style="text-align: left; width: 100%" onClick="{{addDoc}}"><span style="color: var(--accent)"><svg class="ic l" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7.5 10.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M6.5 15.5c.8-1.5 4.6-1.5 5.5 0M14.5 10h3.5M14.5 13.5h3.5"></path></svg></span><div class="grow"><div style="font-weight: 700">Добавь первый документ</div><div class="small muted">Загрузи PDF или фото: название и сроки распознаются сами, напомню о продлении за 3 месяца</div></div><span class="chev muted"><svg class="ic s" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"></path></svg></span></button>
+          <button class="card tap row" style="text-align: left; width: 100%" onClick="{{addDoc}}"><span style="color: var(--accent)"><svg class="ic l" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg></span><div class="grow"><div style="font-weight: 700">Добавь первый документ</div><div class="small muted">Загрузи PDF или фото: название и сроки распознаются сами, напомню о продлении за 3 месяца</div></div><span class="chev muted"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
         </sc-if>
 
         <div class="stat-grid">
-          <button class="stat tap" onClick="{{goDocs}}"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg><div><div class="v num">{{docsCount}}</div><div class="k">Документы</div></div></button>
-          <button class="stat tap" onClick="{{goSea}}"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3M5 17V9h7v8M12 9V5h4l2 4v8M8 12h1"></path></svg><div><div class="v num">{{last5Text}}</div><div class="k">Стаж за 5 лет</div></div></button>
-          <button class="stat tap" onClick="{{goCv}}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 16c1-2 5-2 6 0M15 9h3M15 13h3"></path></svg><div><div class="v">PDF на английском</div><div class="k">Резюме для крюинга</div></div></button>
-          <button class="stat tap" onClick="{{goMore}}"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"></path></svg><div><div class="v">Сохранить в файл</div><div class="k">Копия данных</div></div></button>
+          <button class="stat tap" onClick="{{goDocs}}"><svg class="ic" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path></svg><div><div class="v num">{{docsCount}}</div><div class="k">Документы</div></div></button>
+          <button class="stat tap" onClick="{{goSea}}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 10.19V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 20A11.6 11.6 0 0 0 21 14l-8.19-3.64a2 2 0 0 0-1.62 0L3 14a11.6 11.6 0 0 0 2.81 7.76M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><div><div class="v num">{{last5Text}}</div><div class="k">Стаж за 5 лет</div></div></button>
+          <button class="stat tap" onClick="{{goCv}}"><svg class="ic" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg><div><div class="v">PDF на английском</div><div class="k">Резюме для крюинга</div></div></button>
+          <button class="stat tap" onClick="{{goMore}}"><svg class="ic" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"></path></svg><div><div class="v">Сохранить в файл</div><div class="k">Копия данных</div></div></button>
         </div>
 
         <div class="card">
@@ -345,32 +384,32 @@ input, select, textarea { font: inherit; }
       <!-- ===== Документы ===== -->
       <sc-if value="{{isDocs}}">
         <div class="upload">
-          <label class="main-act"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v5h14v-5"></path></svg><span>Загрузить PDF или фото<br><small>Распознаю название, номер и сроки</small></span><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importDoc}}"></label>
-          <label><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3.5l1.8-2.5h5.4L16.5 8H20v11H4zM12 16.5a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7"></path></svg><span>Снять камерой<br><small>Документ целиком, ровно, при свете</small></span><input type="file" accept="image/*" capture="environment" onChange="{{importDoc}}"></label>
+          <label class="main-act"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg><span>Загрузить PDF или фото<br><small>Распознаю название, номер и сроки</small></span><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importDoc}}"></label>
+          <label><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg><span>Снять камерой<br><small>Документ целиком, ровно, при свете</small></span><input type="file" accept="image/*" capture="environment" onChange="{{importDoc}}"></label>
         </div>
         <div class="row" style="margin-top: 4px">
           <div class="seg"><sc-for list="{{filters}}" as="f"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
           <span class="grow"></span>
-          <button class="chip" style="border: 0; background: transparent; color: var(--muted); padding: 0 4px" onClick="{{toggleSort}}"><svg class="ic s" viewBox="0 0 24 24"><path d="M7 5v14M4 8l3-3 3 3M17 19V5M14 16l3 3 3-3"></path></svg>{{sortLabel}}</button>
+          <button class="chip" style="border: 0; background: transparent; color: var(--muted); padding: 0 4px" onClick="{{toggleSort}}"><svg class="ic s" viewBox="0 0 24 24"><path d="M21 16l-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"></path></svg>{{sortLabel}}</button>
         </div>
         <sc-if value="{{hasDocs}}">
           <div class="list grid2">
             <sc-for list="{{docRows}}" as="d">
               <button class="doc tap" style="--st: {{d.color}}" onClick="{{d.open}}">
-                <div class="thumb"><sc-if value="{{d.noPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></sc-if><sc-if value="{{d.hasPhoto}}"><img src="{{d.thumb}}" alt=""></sc-if><sc-if value="{{d.photoCount}}"><span class="plus">{{d.photoCount}}</span></sc-if></div>
+                <div class="thumb"><sc-if value="{{d.noPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path></svg></sc-if><sc-if value="{{d.hasPhoto}}"><img src="{{d.thumb}}" alt=""></sc-if><sc-if value="{{d.photoCount}}"><span class="plus">{{d.photoCount}}</span></sc-if></div>
                 <div class="grow">
                   <div class="t">{{d.title}}</div>
                   <sc-if value="{{d.sub}}"><div class="small muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.sub}}</div></sc-if>
                   <div class="s row" style="gap: 6px; color: {{d.color}}"><span class="dot" style="background: {{d.color}}"></span><span>{{d.status}}</span></div>
                   <sc-if value="{{d.number}}"><div class="small muted num" style="margin-top: 1px">{{d.number}}</div></sc-if>
                 </div>
-                <span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"></path></svg></span>
+                <span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span>
               </button>
             </sc-for>
           </div>
         </sc-if>
         <sc-if value="{{emptyDocs}}">
-          <div class="card empty"><svg class="ic l" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2h10V19H3z"></path></svg><div style="font-weight: 700">Пока пусто</div><div class="small muted" style="margin-top: 4px">Паспорт моряка, диплом, сертификаты ПДНВ, медкомиссия и загранкомиссия: всё в одном месте, с фото и сроками</div></div>
+          <div class="card empty"><svg class="ic l" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"></path></svg><div style="font-weight: 700">Пока пусто</div><div class="small muted" style="margin-top: 4px">Паспорт моряка, диплом, сертификаты ПДНВ, медкомиссия и загранкомиссия: всё в одном месте, с фото и сроками</div></div>
         </sc-if>
         <button class="btn wide" onClick="{{addDoc}}"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>Добавить вручную</button>
         <div class="small muted" style="text-align: center">{{freeDocsNote}}</div>
@@ -388,7 +427,7 @@ input, select, textarea { font: inherit; }
       <!-- ===== Стаж ===== -->
       <sc-if value="{{isSea}}">
         <div class="card">
-          <div class="row"><div class="grow"><div class="kicker">Морской стаж всего</div><div class="num" style="font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em">{{seaTotal}}</div><div class="small muted num">{{seaTotalDays}}</div></div><span style="color: var(--accent)"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 8.5a2.2 2.2 0 1 0 0-4.4a2.2 2.2 0 1 0 0 4.4M12 8.5V21M8 11.5h8M4.5 14a7.5 7.5 0 0 0 15 0"></path></svg></span></div>
+          <div class="row"><div class="grow"><div class="kicker">Морской стаж всего</div><div class="num" style="font-size: 24px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em">{{seaTotal}}</div><div class="small muted num">{{seaTotalDays}}</div></div><span style="color: var(--accent)"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3M9 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></span></div>
         </div>
         <div class="card">
           <h3>Подтверждение диплома (ПДНВ I/11)</h3>
@@ -400,7 +439,7 @@ input, select, textarea { font: inherit; }
           <div class="small muted" style="margin-top: 6px">Требования к стажу зависят от диплома и государства флага. Сверься с правилами своей капитании.</div>
         </div>
         <div class="upload">
-          <label class="main-act"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v5h14v-5"></path></svg><span>Загрузить справки о плавании<br><small>Можно сразу все, PDF и фото: найду судно, должность и даты</small></span><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importSea}}"></label>
+          <label class="main-act"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg><span>Загрузить справки о плавании<br><small>Можно сразу все, PDF и фото: найду судно, должность и даты</small></span><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importSea}}"></label>
           <label onClick="{{addCon}}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span>Добавить вручную<br><small>Судно, должность, даты</small></span></label>
         </div>
         <sc-if value="{{hasContracts}}">
@@ -425,7 +464,7 @@ input, select, textarea { font: inherit; }
           </div>
         </sc-if>
         <sc-if value="{{noContracts}}">
-          <div class="card empty"><svg class="ic l" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3M5 17V9h7v8M12 9V5h4l2 4v8M8 12h1"></path></svg><div style="font-weight: 700">Внеси свои контракты</div><div class="small muted" style="margin-top: 4px">Судно, должность, даты посадки и списания. Стаж посчитается сам, с разбивкой по должностям и типам судов</div></div>
+          <div class="card empty"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 10.19V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 20A11.6 11.6 0 0 0 21 14l-8.19-3.64a2 2 0 0 0-1.62 0L3 14a11.6 11.6 0 0 0 2.81 7.76M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><div style="font-weight: 700">Внеси свои контракты</div><div class="small muted" style="margin-top: 4px">Судно, должность, даты посадки и списания. Стаж посчитается сам, с разбивкой по должностям и типам судов</div></div>
         </sc-if>
         <div class="small muted" style="text-align: center">{{freeConNote}}</div>
       </sc-if>
@@ -434,7 +473,7 @@ input, select, textarea { font: inherit; }
       <sc-if value="{{isCv}}">
         <div class="card no-print">
           <div class="row" style="align-items: flex-start">
-            <label class="face {{cvFaceCls}}"><sc-if value="{{cvHasPhoto}}"><img src="{{cvPhoto}}" alt=""></sc-if><sc-if value="{{cvNoPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4.5 20.5c1.4-3.8 13.6-3.8 15 0"></path></svg><span>Добавить<br>фото 3×4</span></sc-if><input type="file" accept="image/*" onChange="{{setPhoto}}"></label>
+            <label class="face {{cvFaceCls}}"><sc-if value="{{cvHasPhoto}}"><img src="{{cvPhoto}}" alt=""></sc-if><sc-if value="{{cvNoPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0"></path></svg><span>Добавить<br>фото 3×4</span></sc-if><input type="file" accept="image/*" onChange="{{setPhoto}}"></label>
             <div class="grow">
               <div style="font-weight: 700; font-size: 16px; margin-bottom: 4px">Анкета для крюинга</div>
               <div class="small muted">Заполняется по общепринятой форме анкеты моряка (Seafarer's Application Form). Пиши латиницей, русские названия судов и городов я переведу в латиницу сам.</div>
@@ -444,10 +483,11 @@ input, select, textarea { font: inherit; }
           <div class="seg" style="margin-top: 14px; display: flex"><sc-for list="{{cvTabs}}" as="f"><button class="{{f.cls}}" style="flex: 1" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
           <sc-if value="{{cvSecMain}}">
             <label class="field"><span>Фамилия и имя латиницей</span><input type="text" value="{{prof.name}}" onChange="{{setName}}" placeholder="IVANOV IVAN" autocomplete="name"></label>
-            <div class="two">
+            <div class="two rk">
               <label class="field"><span>Должность, на которую ищешь работу</span><sc-select value="{{prof.rank}}" onChange="{{setProfRank}}"><option value="">Не выбрана</option><sc-for list="{{profRanks}}" as="r"><option value="{{r.v}}">{{r.label}}</option></sc-for></sc-select></label>
-              <label class="field"><span>Готов к контракту с</span><input type="date" value="{{prof.available}}" onChange="{{setAvail}}"></label>
+              <label class="field"><span>Альтернативная должность</span><sc-select value="{{prof.altRank}}" onChange="{{setAltRank}}"><option value="">Нет</option><sc-for list="{{profRanks}}" as="r"><option value="{{r.v}}">{{r.label}}</option></sc-for></sc-select></label>
             </div>
+            <label class="field"><span>Готов к контракту с</span><input type="date" value="{{prof.available}}" onChange="{{setAvail}}"></label>
             <div class="two">
               <label class="field"><span>Телефон / WhatsApp</span><input type="tel" value="{{prof.phone}}" onChange="{{setPhone}}" placeholder="+7 900 000-00-00"></label>
               <label class="field"><span>E-mail</span><input type="email" value="{{prof.email}}" onChange="{{setEmail}}" placeholder="name@mail.ru"></label>
@@ -456,6 +496,7 @@ input, select, textarea { font: inherit; }
               <label class="field"><span>Английский</span><sc-select value="{{prof.english}}" onChange="{{setEnglish}}"><sc-for list="{{englishOpts}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></sc-select></label>
               <label class="field"><span>Marlins / CES, %</span><input type="text" inputmode="numeric" value="{{prof.marlins}}" onChange="{{setMarlins}}" placeholder="85"></label>
             </div>
+            <label class="field"><span>Другие языки и уровень</span><input type="text" value="{{prof.langs}}" onChange="{{setLangs}}" placeholder="German: Good; Spanish: Satisfactory"></label>
             <label class="field"><span>Ожидаемая зарплата (USD в месяц)</span><input type="text" value="{{prof.salary}}" onChange="{{setSalary}}" placeholder="4500 USD"></label>
             <label class="field"><span>О себе (по-английски, по желанию)</span><textarea value="{{prof.note}}" onChange="{{setProfNote}}" placeholder="Experienced officer, no incidents, ready to join."></textarea></label>
           </sc-if>
@@ -468,7 +509,9 @@ input, select, textarea { font: inherit; }
               <label class="field"><span>Гражданство</span><input type="text" value="{{prof.citizenship}}" onChange="{{setCitizen}}" placeholder="Russia"></label>
               <label class="field"><span>Семейное положение</span><sc-select value="{{prof.marital}}" onChange="{{setMarital}}"><sc-for list="{{maritalOpts}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></sc-select></label>
             </div>
-            <label class="field"><span>Адрес</span><input type="text" value="{{prof.address}}" onChange="{{setAddress}}" placeholder="Novorossiysk, Lenina 1-10"></label>
+            <label class="field"><span>Адрес по прописке (индекс, город, улица)</span><input type="text" value="{{prof.address}}" onChange="{{setAddress}}" placeholder="353900, Novorossiysk, Lenina 1-10"></label>
+            <label class="field"><span>Фактический адрес (если другой)</span><input type="text" value="{{prof.addressRes}}" onChange="{{setAddressRes}}" placeholder="Совпадает с пропиской"></label>
+            <label class="field"><span>Дети (имя, дата рождения)</span><input type="text" value="{{prof.children}}" onChange="{{setChildren}}" placeholder="Anna, 12.03.2015"></label>
             <div class="two">
               <label class="field"><span>Город</span><input type="text" value="{{prof.city}}" onChange="{{setCity}}" placeholder="Novorossiysk"></label>
               <label class="field"><span>Ближайший аэропорт</span><input type="text" value="{{prof.airport}}" onChange="{{setAirport}}" placeholder="Krasnodar (KRR)"></label>
@@ -481,6 +524,16 @@ input, select, textarea { font: inherit; }
               <label class="field"><span>Размер комбинезона</span><input type="text" value="{{prof.overall}}" onChange="{{setOverall}}" placeholder="52 / L"></label>
               <label class="field"><span>Размер обуви</span><input type="text" value="{{prof.shoes}}" onChange="{{setShoes}}" placeholder="43"></label>
             </div>
+            <div class="three">
+              <label class="field"><span>Цвет глаз</span><input type="text" value="{{prof.eyes}}" onChange="{{setEyes}}" placeholder="Blue"></label>
+              <label class="field"><span>Цвет волос</span><input type="text" value="{{prof.hair}}" onChange="{{setHair}}" placeholder="Brown"></label>
+              <label class="field"><span>Группа крови</span><input type="text" value="{{prof.blood}}" onChange="{{setBlood}}" placeholder="2 Rh+"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Виза США: № / до</span><input type="text" value="{{prof.visaUsa}}" onChange="{{setVisaUsa}}" placeholder="C1/D 12345678 / 10.06.2031"></label>
+              <label class="field"><span>Шенген: № / до</span><input type="text" value="{{prof.visaSch}}" onChange="{{setVisaSch}}" placeholder="D 001234567 / 01.03.2027"></label>
+            </div>
+            <label class="field"><span>Другие визы</span><input type="text" value="{{prof.visaOther}}" onChange="{{setVisaOther}}" placeholder="UK, Australia MCV"></label>
           </sc-if>
           <sc-if value="{{cvSecKin}}">
             <label class="field"><span>Ближайший родственник (Next of kin)</span><input type="text" value="{{prof.kinName}}" onChange="{{setKinName}}" placeholder="IVANOVA ANNA"></label>
@@ -493,45 +546,72 @@ input, select, textarea { font: inherit; }
               <label class="field"><span>Годы учёбы</span><input type="text" value="{{prof.eduYears}}" onChange="{{setEduYears}}" placeholder="2008–2013"></label>
               <label class="field"><span>Специальность</span><input type="text" value="{{prof.eduSpec}}" onChange="{{setEduSpec}}" placeholder="Navigation"></label>
             </div>
-            <label class="field"><span>Рекомендации (компания, капитан, контакт)</span><textarea value="{{prof.refs}}" onChange="{{setRefs}}" placeholder="Capt. Petrov, MV Baltic Star, +7 900 …"></textarea></label>
+            <label class="field"><span>Полученная квалификация</span><input type="text" value="{{prof.eduDegree}}" onChange="{{setEduDegree}}" placeholder="Navigation officer, diploma"></label>
+            <label class="field"><span>Районы плавания</span><input type="text" value="{{prof.areas}}" onChange="{{setAreas}}" placeholder="Black Sea, Mediterranean, North Europe"></label>
+            <label class="field"><span>Работал со смешанным экипажем (национальности)</span><input type="text" value="{{prof.mixed}}" onChange="{{setMixed}}" placeholder="Yes: Filipino, Ukrainian, Indian"></label>
+            <div class="field"><span>Рекомендации от 3 последних компаний</span></div>
+            <sc-for list="{{refRows}}" as="r">
+              <div class="ref-row">
+                <input type="text" value="{{r.c}}" onChange="{{r.setC}}" placeholder="{{r.phC}}" aria-label="Компания">
+                <input type="text" value="{{r.r}}" onChange="{{r.setR}}" placeholder="Должность" aria-label="Должность">
+                <input type="text" value="{{r.x}}" onChange="{{r.setX}}" placeholder="Телефон, e-mail, адрес" aria-label="Контакты">
+              </div>
+            </sc-for>
           </sc-if>
         </div>
         <div class="cv-wrap">
-          <div class="cv-paper" style="{{cvZoom}}">
-            <div class="cv-head">
-              <div><div style="font-size: 9px; letter-spacing: 0.16em; color: #888">SEAFARER'S APPLICATION FORM</div><div class="n">{{cvName}}</div><div class="r">Position applied for: {{cvRank}}</div><div style="margin-top: 4px">Available from: <b>{{cvAvail}}</b> &#160;·&#160; Expected salary: <b>{{cvSalary}}</b></div></div>
-              <sc-if value="{{cvHasPhoto}}"><img class="cv-photo" src="{{cvPhoto}}" alt=""></sc-if>
+          <div class="cv-paper af" style="{{cvZoom}}">
+            <div class="af-title">APPLICATION FOR EMPLOYMENT</div>
+            <div class="af-top">
+              <div class="af-pos">
+                <div><b>POSITION:</b> {{cvRank}}</div>
+                <div><b>ALTERNATIVE POSITION:</b> {{cvAlt}}</div>
+                <div><b>DATE OF AVAILABILITY:</b> <u>{{cvAvail}}</u></div>
+                <div><b>EXPECTED SALARY:</b> {{cvSalary}}</div>
+              </div>
+              <div class="af-photo"><sc-if value="{{cvHasPhoto}}"><img src="{{cvPhoto}}" alt=""></sc-if><sc-if value="{{cvNoPhoto}}"><span>PHOTO</span></sc-if></div>
             </div>
-            <h4>PERSONAL DETAILS</h4>
-            <div class="cv-kv">
-              <b>Date of birth</b><span>{{cvDob}}</span><b>Place of birth</b><span>{{cvPob}}</span>
-              <b>Citizenship</b><span>{{cvCitizen}}</span><b>Marital status</b><span>{{cvMarital}}</span>
-              <b>Address</b><span>{{cvAddress}}</span><b>Nearest airport</b><span>{{cvAirport}}</span>
-              <b>Phone</b><span>{{cvPhone}}</span><b>E-mail</b><span>{{cvEmail}}</span>
-              <b>Height / weight</b><span>{{cvHeight}} / {{cvWeight}}</span><b>Overall / shoes</b><span>{{cvOverall}} / {{cvShoes}}</span>
-              <b>English</b><span>{{cvEnglish}}</span><b>Marlins / CES</b><span>{{cvMarlins}}</span>
-              <b>Next of kin</b><span>{{cvKin}}</span><b>Total sea service</b><span><b style="color: #1F2A44">{{cvTotal}}</b></span>
-            </div>
-            <h4>EDUCATION</h4><div>{{cvEdu}}</div>
-            <sc-if value="{{cvHasNote}}"><h4>SUMMARY</h4><div>{{cvNote}}</div></sc-if>
-            <sc-for list="{{cvSects}}" as="sec">
-              <h4>{{sec.title}}</h4>
-              <div class="cv-t cv-docs"><div class="cv-r cv-h"><div>Document</div><div>Number</div><div>Issued</div><div>Valid until</div></div>
-                <sc-for list="{{sec.rows}}" as="d"><div class="cv-r"><div>{{d.name}}</div><div>{{d.number}}</div><div>{{d.issued}}</div><div>{{d.until}}</div></div></sc-for></div>
-            </sc-for>
-            <h4>SEA SERVICE</h4>
-            <sc-if value="{{cvHasSea}}">
-              <div class="cv-t cv-sea"><div class="cv-r cv-h"><div>Vessel / IMO</div><div>Type</div><div>Flag</div><div>GT / DWT</div><div>Main engine, kW</div><div>Rank</div><div>Company</div><div>From</div><div>To</div><div>Period</div></div>
-                <sc-for list="{{cvSea}}" as="c"><div class="cv-r"><div><b>{{c.vessel}}</b><br><span style="color: #777">{{c.imo}}</span></div><div>{{c.type}}</div><div>{{c.flag}}</div><div>{{c.gtdwt}}</div><div>{{c.eng}}</div><div>{{c.rank}}</div><div>{{c.company}}</div><div>{{c.from}}</div><div>{{c.to}}</div><div>{{c.dur}}</div></div></sc-for></div>
-            </sc-if>
-            <sc-if value="{{cvHasRefs}}"><h4>REFERENCES</h4><div style="white-space: pre-line">{{cvRefs}}</div></sc-if>
+            <sc-table class="af-t af-kv"><sc-tbody>
+              <sc-tr><sc-th>SURNAME / NAME</sc-th><sc-td><b>{{cvName}}</b></sc-td><sc-th>NEXT OF KIN</sc-th><sc-td>{{cvKinName}}</sc-td></sc-tr>
+              <sc-tr><sc-th>DATE &amp; PLACE OF BIRTH</sc-th><sc-td>{{cvDob}} / {{cvPob}}</sc-td><sc-th>RELATION</sc-th><sc-td>{{cvKinRel}}</sc-td></sc-tr>
+              <sc-tr><sc-th>CITIZENSHIP</sc-th><sc-td>{{cvCitizen}}</sc-td><sc-th>NEXT OF KIN PHONE</sc-th><sc-td>{{cvKinPhone}}</sc-td></sc-tr>
+              <sc-tr><sc-th>MARITAL STATUS</sc-th><sc-td>{{cvMarital}}</sc-td><sc-th>CHILDREN (NAME, DATE OF BIRTH)</sc-th><sc-td>{{cvChildren}}</sc-td></sc-tr>
+              <sc-tr><sc-th>ADDRESS (REGISTRATION)</sc-th><sc-td>{{cvAddress}}</sc-td><sc-th>ADDRESS (RESIDENCE)</sc-th><sc-td>{{cvAddressRes}}</sc-td></sc-tr>
+              <sc-tr><sc-th>TOWN / COUNTRY</sc-th><sc-td>{{cvTown}}</sc-td><sc-th>NEAREST AIRPORT</sc-th><sc-td>{{cvAirport}}</sc-td></sc-tr>
+              <sc-tr><sc-th>PHONE</sc-th><sc-td><b>{{cvPhone}}</b></sc-td><sc-th>E-MAIL</sc-th><sc-td>{{cvEmail}}</sc-td></sc-tr>
+            </sc-tbody></sc-table>
+            <div class="af-cap">MARINE EDUCATION</div>
+            <sc-table class="af-t af-c"><sc-thead><sc-tr><sc-th style="width: 46%">NAME OF SCHOOL</sc-th><sc-th>FROM</sc-th><sc-th>TILL</sc-th><sc-th>TYPE OF DEGREE RECEIVED</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-tr><sc-td>{{cvEduName}}</sc-td><sc-td>{{cvEduFrom}}</sc-td><sc-td>{{cvEduTill}}</sc-td><sc-td>{{cvEduDeg}}</sc-td></sc-tr></sc-tbody></sc-table>
+            <sc-table class="af-t af-c" style="margin-top: 8px"><sc-thead><sc-tr><sc-th>HEIGHT</sc-th><sc-th>WEIGHT</sc-th><sc-th>OVERALL</sc-th><sc-th>SHOES</sc-th><sc-th>EYES</sc-th><sc-th>HAIR</sc-th><sc-th>BLOOD TYPE</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-tr><sc-td>{{cvHeight}}</sc-td><sc-td>{{cvWeight}}</sc-td><sc-td>{{cvOverall}}</sc-td><sc-td>{{cvShoes}}</sc-td><sc-td>{{cvEyes}}</sc-td><sc-td>{{cvHair}}</sc-td><sc-td>{{cvBlood}}</sc-td></sc-tr></sc-tbody></sc-table>
+            <sc-table class="af-t af-c" style="margin-top: 8px"><sc-thead><sc-tr><sc-th style="width: 28%">VISAS</sc-th><sc-th>USA</sc-th><sc-th>SCHENGEN</sc-th><sc-th>OTHERS</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-tr><sc-th>NUMBER / VALID UNTIL</sc-th><sc-td>{{cvVisaUsa}}</sc-td><sc-td>{{cvVisaSch}}</sc-td><sc-td>{{cvVisaOther}}</sc-td></sc-tr></sc-tbody></sc-table>
+            <sc-table class="af-t af-c" style="margin-top: 8px"><sc-thead><sc-tr><sc-th style="width: 28%">LANGUAGES</sc-th><sc-th>ENGLISH</sc-th><sc-th>MARLINS / CES</sc-th><sc-th>OTHERS</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-tr><sc-th>LEVEL</sc-th><sc-td>{{cvEnglish}}</sc-td><sc-td>{{cvMarlins}}</sc-td><sc-td>{{cvLangs}}</sc-td></sc-tr></sc-tbody></sc-table>
+            <div class="af-cap">LIST OF THE DOCUMENTS</div>
+            <sc-table class="af-t af-docs"><sc-thead><sc-tr><sc-th>DOCUMENT</sc-th><sc-th>NUMBER</sc-th><sc-th>ISSUE DATE</sc-th><sc-th>PLACE OF ISSUE</sc-th><sc-th>EXPIRY DATE</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-for list="{{afDocs}}" as="d"><sc-tr class="{{d.cls}}"><sc-th>{{d.name}}</sc-th><sc-td>{{d.number}}</sc-td><sc-td>{{d.issued}}</sc-td><sc-td>{{d.place}}</sc-td><sc-td>{{d.until}}</sc-td></sc-tr></sc-for></sc-tbody></sc-table>
+            <div class="af-cap">SEA SERVICE <span style="font-weight: 400">(total: {{cvTotal}})</span></div>
+            <sc-table class="af-t af-sea"><sc-thead><sc-tr><sc-th>SHIP'S NAME, YEAR BUILT</sc-th><sc-th>TYPE</sc-th><sc-th>FLAG</sc-th><sc-th>DWT / GRT</sc-th><sc-th>M/E TYPE</sc-th><sc-th>KW</sc-th><sc-th>RANK</sc-th><sc-th>SIGN ON</sc-th><sc-th>SIGN OFF</sc-th><sc-th>SHIPOWNER / EMPLOYER</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-for list="{{cvSea}}" as="c"><sc-tr><sc-td><b>{{c.vessel}}</b><br><span class="af-dim">{{c.built}}</span></sc-td><sc-td>{{c.type}}</sc-td><sc-td>{{c.flag}}</sc-td><sc-td>{{c.gtdwt}}</sc-td><sc-td>{{c.engine}}</sc-td><sc-td>{{c.kw}}</sc-td><sc-td>{{c.rank}}</sc-td><sc-td>{{c.from}}</sc-td><sc-td>{{c.to}}</sc-td><sc-td>{{c.company}}</sc-td></sc-tr></sc-for>
+              <sc-if value="{{cvNoSea}}"><sc-tr><sc-td colspan="10" class="af-dim">—</sc-td></sc-tr></sc-if></sc-tbody></sc-table>
+            <div class="af-cap">WORKING EXPERIENCE AND REFERENCES</div>
+            <sc-table class="af-t af-kv"><sc-tbody>
+              <sc-tr><sc-th style="width: 40%">TRADING AREAS</sc-th><sc-td>{{cvAreas}}</sc-td></sc-tr>
+              <sc-tr><sc-th>MIXED CREW (NATIONALITIES)</sc-th><sc-td>{{cvMixed}}</sc-td></sc-tr>
+            </sc-tbody></sc-table>
+            <sc-table class="af-t af-c" style="margin-top: 8px"><sc-thead><sc-tr><sc-th style="width: 34%">COMPANY</sc-th><sc-th style="width: 28%">RANK</sc-th><sc-th>CONTACT DETAILS</sc-th></sc-tr></sc-thead>
+              <sc-tbody><sc-for list="{{cvRefRows}}" as="r"><sc-tr><sc-td>{{r.c}}</sc-td><sc-td>{{r.r}}</sc-td><sc-td>{{r.x}}</sc-td></sc-tr></sc-for></sc-tbody></sc-table>
+            <sc-if value="{{cvHasNote}}"><div class="af-cap">ADDITIONAL INFORMATION</div><div>{{cvNote}}</div></sc-if>
             <div class="cv-decl">I hereby declare that the information given above is true and correct to the best of my knowledge.</div>
-            <div class="cv-foot"><span>Date: {{cvDate}}</span><span>Signature: ____________________</span></div>
+            <div class="af-sign"><span>APPLICANT'S SIGNATURE ____________________</span><span>DATE {{cvDate}}</span></div>
           </div>
           <div class="cv-annex"><sc-for list="{{annex}}" as="a"><div class="pg"><div class="cap">{{a.cap}}</div><img src="{{a.url}}" alt=""></div></sc-for></div>
         </div>
         <button class="row tap no-print" style="border: 0; background: transparent; padding: 0; text-align: left" onClick="{{toggleScans}}"><span class="check" style="background: {{scansBg}}">{{scansMark}}</span><span class="small">Приложить сканы всех документов после резюме (один PDF для крюинга)</span></button>
         <button class="btn gold wide no-print" onClick="{{printCv}}">{{cvBtn}}</button>
+        <button class="btn wide no-print" style="margin-top: 8px" onClick="{{wordCv}}">{{wordBtn}}</button>
         <div class="small muted no-print" style="text-align: center">В окне печати выбери «Сохранить как PDF», затем отправь файл в крюинговую компанию.</div>
       </sc-if>
 
@@ -539,7 +619,7 @@ input, select, textarea { font: inherit; }
       <sc-if value="{{isMore}}">
         <div class="card">
           <h3>Полная версия</h3>
-          <sc-if value="{{pro}}"><div class="row"><span style="color: var(--green)"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.6-3.2 7.8-7.5 9c-4.3-1.2-7.5-4.4-7.5-9V6zM8.8 12l2.3 2.3 4.3-4.3"></path></svg></span><div class="grow"><div style="font-weight: 700">Полная версия активирована</div><div class="small muted">Документы и контракты без ограничений, резюме в PDF</div></div></div></sc-if>
+          <sc-if value="{{pro}}"><div class="row"><span style="color: var(--green)"><svg class="ic l" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"></path></svg></span><div class="grow"><div style="font-weight: 700">Полная версия активирована</div><div class="small muted">Документы и контракты без ограничений, резюме в PDF</div></div></div></sc-if>
           <sc-if value="{{notPro}}">
             <div style="font-weight: 700; font-size: 18px">{{price}} разово, навсегда</div>
             <div class="small muted" style="margin-top: 4px">Без ограничений на документы и контракты, резюме CV в PDF. Бесплатно: 3 документа и 2 контракта.</div>
@@ -591,27 +671,30 @@ input, select, textarea { font: inherit; }
   <sc-if value="{{edDocOpen}}">
     <div class="sheet-bg">
       <div class="sheet">
-        <div class="row"><h2>{{edDocTitle}}</h2><button class="icon-btn" onClick="{{closeDoc}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div class="row"><h2>{{edDocTitle}}</h2><button class="icon-btn" onClick="{{closeDoc}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
         <sc-if value="{{hasSheetNote}}"><div class="note" style="margin-top: 12px">{{sheetNote}}</div></sc-if>
-        <sc-if value="{{edScanOk}}"><div class="ok-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M8 12.5l2.8 2.8L16 10"></path></svg><span>Распознано автоматически. Проверь поля и поправь, если нужно.</span></div></sc-if>
-        <sc-if value="{{edScanNone}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M12 11v5.5M12 7.8v.01"></path></svg><span>Не удалось уверенно распознать текст. Заполни поля вручную, фото уже прикреплено.</span></div></sc-if>
+        <sc-if value="{{edScanOk}}"><div class="ok-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M9 12l2 2 4-4"></path></svg><span>Распознано автоматически. Проверь поля и поправь, если нужно.</span></div></sc-if>
+        <sc-if value="{{edScanNone}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M12 16v-4M12 8h.01"></path></svg><span>Не удалось уверенно распознать текст. Заполни поля вручную, фото уже прикреплено.</span></div></sc-if>
         <label class="field"><span>Тип документа</span><sc-select value="{{ed.type}}" onChange="{{setDocType}}"><sc-for list="{{docGroups}}" as="g"><optgroup label="{{g.label}}"><sc-for list="{{g.items}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></optgroup></sc-for><option value="__new">+ Свой тип документа…</option></sc-select></label>
         <sc-if value="{{edIsNew}}"><div class="note" style="margin-top: 10px">Напиши название нового типа ниже, по-русски и по-английски. Он появится в списке в разделе «Мои типы» и в резюме.</div></sc-if>
         <sc-if value="{{edNeedTitle}}"><label class="field"><span>Название</span><input type="text" value="{{ed.title}}" onChange="{{setDocTitle}}" placeholder="Например, виза C1/D"></label></sc-if>
         <label class="field"><span>Название по-русски</span><input type="text" value="{{ed.titleRu}}" onChange="{{setDocRu}}" placeholder="{{edDefRu}}"></label>
         <label class="field"><span>Название по-английски (для резюме)</span><input type="text" value="{{ed.titleEn}}" onChange="{{setDocEn}}" placeholder="{{edDefEn}}"></label>
-        <label class="field"><span>Номер</span><input type="text" value="{{ed.number}}" onChange="{{setDocNum}}" placeholder="Номер документа"></label>
+        <div class="two">
+          <label class="field"><span>Номер</span><input type="text" value="{{ed.number}}" onChange="{{setDocNum}}" placeholder="Номер документа"></label>
+          <label class="field"><span>Место выдачи</span><input type="text" value="{{ed.place}}" onChange="{{setDocPlace}}" placeholder="Новороссийск"></label>
+        </div>
         <div class="two">
           <label class="field"><span>Дата выдачи</span><input type="date" value="{{ed.issued}}" onChange="{{setDocIssued}}"></label>
           <label class="field"><span>Действует до</span><input type="date" value="{{ed.until}}" onChange="{{setDocUntil}}"></label>
         </div>
         <div class="quick"><span class="small muted">Срок от даты выдачи:</span><button onClick="{{q1}}">1 год</button><button onClick="{{q2}}">2 года</button><button onClick="{{q5}}">5 лет</button><button onClick="{{q10}}">10 лет</button><button onClick="{{noUntil}}">бессрочно</button></div>
         <div class="status-line">{{edUntilHint}}</div>
-        <sc-if value="{{edUntilNote}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M12 11v5.5M12 7.8v.01"></path></svg><span>{{edUntilNote}}</span></div></sc-if>
+        <sc-if value="{{edUntilNote}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M12 16v-4M12 8h.01"></path></svg><span>{{edUntilNote}}</span></div></sc-if>
         <div class="field"><span>Фото документа</span>
           <div class="photos">
-            <sc-for list="{{edPhotos}}" as="p"><div class="p"><img src="{{p.url}}" alt="" onClick="{{p.open}}"><button class="x" onClick="{{p.del}}" aria-label="Убрать фото"><svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-for>
-            <label class="add-photo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3.5l1.8-2.5h5.4L16.5 8H20v11H4zM12 16.5a3.5 3.5 0 1 0 0-7a3.5 3.5 0 1 0 0 7"></path></svg><span>Добавить</span><input type="file" accept="image/*" multiple="multiple" onChange="{{addDocPhoto}}"></label>
+            <sc-for list="{{edPhotos}}" as="p"><div class="p"><img src="{{p.url}}" alt="" onClick="{{p.open}}"><button class="x" onClick="{{p.del}}" aria-label="Убрать фото"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></sc-for>
+            <label class="add-photo"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg><span>Добавить</span><input type="file" accept="image/*" multiple="multiple" onChange="{{addDocPhoto}}"></label>
           </div>
         </div>
         <label class="field"><span>Заметка</span><textarea value="{{ed.note}}" onChange="{{setDocNote}}" placeholder="Где продлевать, сколько стоит…"></textarea></label>
@@ -627,7 +710,7 @@ input, select, textarea { font: inherit; }
   <sc-if value="{{edConOpen}}">
     <div class="sheet-bg">
       <div class="sheet">
-        <div class="row"><h2>{{edConTitle}}</h2><button class="icon-btn" onClick="{{closeCon}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div class="row"><h2>{{edConTitle}}</h2><button class="icon-btn" onClick="{{closeCon}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
         <sc-if value="{{hasSheetNote}}"><div class="note" style="margin-top: 12px">{{sheetNote}}</div></sc-if>
         <label class="field"><span>Судно</span><input type="text" value="{{ec.vessel}}" onChange="{{setConVessel}}" placeholder="MV OCEAN STAR"></label>
         <div class="two">
@@ -644,7 +727,7 @@ input, select, textarea { font: inherit; }
         </div>
         <div class="two">
           <label class="field"><span>IMO</span><input type="text" inputmode="numeric" value="{{ec.imo}}" onChange="{{setConImo}}" placeholder="9312456"></label>
-          <span></span>
+          <label class="field"><span>Год постройки</span><input type="text" inputmode="numeric" value="{{ec.built}}" onChange="{{setConBuilt}}" placeholder="2012"></label>
         </div>
         <div class="two">
           <label class="field"><span>Должность</span><sc-select value="{{ec.rank}}" onChange="{{setConRank}}"><sc-for list="{{ranks}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></sc-select></label>
@@ -670,12 +753,12 @@ input, select, textarea { font: inherit; }
   <sc-if value="{{scanSea}}">
     <div class="sheet-bg">
       <div class="sheet">
-        <div class="row"><h2>Справки о плавании</h2><button class="icon-btn" onClick="{{scanClose}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div class="row"><h2>Справки о плавании</h2><button class="icon-btn" onClick="{{scanClose}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
         <div class="sea-sum">
           <div class="grow"><div class="kicker">Стаж по выбранным справкам</div><div class="sea-total num">{{scanTotal}}</div><div class="small muted">{{scanSummary}}</div></div>
         </div>
         <sc-if value="{{scanHasOld}}"><div class="small muted" style="margin-top: 8px">Вместе с уже внесёнными контрактами: <b class="num" style="color: var(--text)">{{scanTotalAll}}</b>. Пересекающиеся периоды считаются один раз.</div></sc-if>
-        <sc-if value="{{scanEmpty}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M12 11v5.5M12 7.8v.01"></path></svg><span>Периоды работы не нашлись. Нажми «Изменить» у справки и внеси судно и даты: фото справки сохранится в контракте.</span></div></sc-if>
+        <sc-if value="{{scanEmpty}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M12 16v-4M12 8h.01"></path></svg><span>Периоды работы не нашлись. Нажми «Изменить» у справки и внеси судно и даты: фото справки сохранится в контракте.</span></div></sc-if>
         <div class="list" style="margin-top: 12px">
           <sc-for list="{{scanItems}}" as="c">
             <div class="sea-item {{c.cls}}">
@@ -705,7 +788,7 @@ input, select, textarea { font: inherit; }
   <sc-if value="{{lockOpen}}">
     <div class="sheet-bg">
       <div class="sheet" style="text-align: center">
-        <div style="color: var(--accent); display: flex; justify-content: center"><svg class="ic l" viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"></path></svg></div>
+        <div style="color: var(--accent); display: flex; justify-content: center"><svg class="ic l" viewBox="0 0 24 24"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
         <h2 style="margin-top: 6px">Полная версия</h2>
         <div class="muted" style="margin-top: 8px">{{lockText}} Полная версия за {{price}} разово снимает все ограничения.</div>
         <button class="btn gold wide" style="margin-top: 16px" onClick="{{lockGo}}">Как получить</button>
@@ -720,9 +803,9 @@ input, select, textarea { font: inherit; }
         <div><div class="logo">AZIMUTH CREW</div>
         <h2>Документы и стаж моряка</h2>
         <div class="muted">Помощник для контрактов: сроки, стаж и резюме в одном месте.</div></div><div>
-        <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM7.5 10.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M6.5 15.5c.8-1.5 4.6-1.5 5.5 0M14.5 10h3.5M14.5 13.5h3.5"></path></svg></span><div><b>Документы под рукой</b><div class="small muted">PDF и фото сертификатов: название и сроки распознаются сами. Напомним о продлении за 3 месяца.</div></div></div>
-        <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M12 8.5a2.2 2.2 0 1 0 0-4.4a2.2 2.2 0 1 0 0 4.4M12 8.5V21M8 11.5h8M4.5 14a7.5 7.5 0 0 0 15 0"></path></svg></span><div><b>Морской стаж</b><div class="small muted">Посчитаем по контрактам и подскажем, хватает ли для подтверждения диплома.</div></div></div>
-        <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 16c1-2 5-2 6 0M15 9h3M15 13h3"></path></svg></span><div><b>Резюме для крюинга</b><div class="small muted">Готовый CV на английском в PDF за минуту.</div></div></div>
+        <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg></span><div><b>Документы под рукой</b><div class="small muted">PDF и фото сертификатов: название и сроки распознаются сами. Напомним о продлении за 3 месяца.</div></div></div>
+        <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3M9 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg></span><div><b>Морской стаж</b><div class="small muted">Посчитаем по контрактам и подскажем, хватает ли для подтверждения диплома.</div></div></div>
+        <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg></span><div><b>Резюме для крюинга</b><div class="small muted">Готовый CV на английском в PDF за минуту.</div></div></div>
         <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4l16 16M9.5 6.2A6 6 0 0 1 17.6 10a4 4 0 0 1 2.2 6.6M6.2 9.4A4.5 4.5 0 0 0 7 18h9.5"></path></svg></span><div><b>Без интернета</b><div class="small muted">Всё хранится только на телефоне.</div></div></div>
         <label class="field" style="text-align: left; margin-top: 20px"><span>Твоя должность</span><sc-select value="{{prof.rank}}" onChange="{{setProfRank}}"><option value="">Выбрать позже</option><sc-for list="{{obRanks}}" as="r"><option value="{{r.v}}">{{r.label}}</option></sc-for></sc-select></label>
         <button class="btn gold wide" style="margin-top: 18px" onClick="{{obDone}}">Начать</button>
@@ -741,7 +824,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -853,7 +936,8 @@ class Component extends DCLogic {
     this.state = {
       tab: 'home', theme: 'dark', onboarded: false, obStep: 0,
       profile: { name: '', rank: '', dob: '', pob: '', citizenship: 'Russia', marital: '', phone: '', email: '', city: '', address: '', airport: '', english: '', marlins: '', available: '', salary: '',
-        height: '', weight: '', overall: '', shoes: '', kinName: '', kinRel: '', kinPhone: '', eduName: '', eduYears: '', eduSpec: '', refs: '', note: '', photo: '' },
+        height: '', weight: '', overall: '', shoes: '', kinName: '', kinRel: '', kinPhone: '', eduName: '', eduYears: '', eduSpec: '', refs: '', note: '', photo: '',
+        altRank: '', addressRes: '', children: '', eyes: '', hair: '', blood: '', visaUsa: '', visaSch: '', visaOther: '', langs: '', eduDegree: '', areas: '', mixed: '', refList: [] },
       docs: [], contracts: [], remind: [true, true],
       pro: false, rawId: (() => { const a = '0123456789abcdef'; let s = ''; for (let i = 0; i < 16; i++) s += a.charAt(Math.floor(Math.random() * 16)); return s; })(),
       devCode: 'AN-…', codeInput: '', codeMsg: '', codeOk: false, agree: false,
@@ -1064,6 +1148,48 @@ class Component extends DCLogic {
     if (a && a >= now) return { d: new Date(a.getFullYear(), a.getMonth() + 6, a.getDate()), on: false };
     return null;
   }
+  // анкета в Word: HTML-документ, который Word открывает как обычный .doc (таблицы и рамки сохраняются)
+  async wordCv() {
+    if (!this.state.pro) { this.setState({ lock: 'cv' }); return; }
+    try {
+      const paper = document.querySelector('.cv-paper'); if (!paper) return;
+      const clone = paper.cloneNode(true); clone.removeAttribute('style');
+      for (const img of clone.querySelectorAll('img')) {
+        try { const b = await (await fetch(img.src)).blob(); img.src = await this.blobToData(b); } catch (e) { img.remove(); }
+        img.setAttribute('width', '96'); img.setAttribute('height', '122');
+      }
+      const css = 'body{font-family:Arial,sans-serif;font-size:9pt;color:#000}table{width:100%;border-collapse:collapse;margin-top:4pt}th,td{border:1px solid #000;padding:2pt 4pt;vertical-align:top;font-size:8.5pt}th{text-align:left}' +
+        '.af-c th,.af-c td,.af-docs td,.af-docs thead th,.af-sea th{text-align:center}.af-title{text-align:center;font-size:16pt;font-weight:bold;margin-bottom:8pt}.af-cap{text-align:center;font-weight:bold;font-style:italic;font-size:10pt;margin:10pt 0 2pt}' +
+        '.af-pos div{font-size:10pt;margin:1pt 0}.af-photo{float:right;width:96px;height:122px;border:1px solid #000;text-align:center}.af-dim{color:#555}.af-sign{margin-top:14pt;font-size:10pt}.cv-decl{margin-top:10pt;font-size:9pt}';
+      // Word и LibreOffice плохо понимают классы: рамки и выравнивание пишем прямо в элементы
+      const put = (sel, css) => clone.querySelectorAll(sel).forEach((el) => el.setAttribute('style', (el.getAttribute('style') || '') + ';' + css));
+      clone.querySelectorAll('table.af-t').forEach((t) => { t.setAttribute('border', '1'); t.setAttribute('cellspacing', '0'); t.setAttribute('cellpadding', '3'); t.setAttribute('width', '100%'); });
+      put('table.af-t', 'width:100%;border-collapse:collapse;margin-top:4pt');
+      put('.af-t th, .af-t td', 'border:1px solid #000;padding:2pt 4pt;vertical-align:top;font-family:Arial;font-size:8pt');
+      put('.af-t th', 'font-weight:bold;text-align:left');
+      put('.af-c th, .af-c td, .af-docs td, .af-docs thead th, .af-sea thead th', 'text-align:center');
+      put('.af-sea td, .af-sea th', 'font-size:7.5pt');
+      put('.af-title', 'text-align:center;font-family:Arial;font-size:16pt;font-weight:bold;margin:0 0 8pt');
+      put('.af-cap', 'text-align:center;font-family:Arial;font-weight:bold;font-style:italic;font-size:10pt;margin:10pt 0 2pt');
+      put('.af-pos div', 'font-family:Arial;font-size:10pt;margin:1pt 0');
+      put('.af-dim', 'color:#555');
+      put('.cv-decl, .af-sign', 'font-family:Arial;font-size:9pt;margin-top:10pt');
+      const top = clone.querySelector('.af-top');
+      if (top) { const ph = top.querySelector('.af-photo'), pos = top.querySelector('.af-pos'); const t = document.createElement('table'); t.setAttribute('style', 'border:none'); t.setAttribute('width', '100%'); t.innerHTML = '<tr><td style="border:none;vertical-align:bottom"></td><td width="104" style="border:1px solid #000;width:104px;height:126px;text-align:center;vertical-align:middle"></td></tr>'; if (pos) t.rows[0].cells[0].appendChild(pos); if (ph) { ph.removeAttribute('class'); t.rows[0].cells[1].appendChild(ph); } top.replaceWith(t); }
+      const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Application for employment</title>' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>@page{size:21cm 29.7cm;margin:1.4cm 1.4cm 1.4cm 1.6cm}' + css + '</style></head><body>' + clone.outerHTML + '</body></html>';
+      const name = 'Application_' + ((this.translit(this.state.profile.name) || 'seafarer').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'seafarer') + '.doc';
+      const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+      if (window.AzimuthNative && window.AzimuthNative.saveFile) {
+        const data = (await this.blobToData(blob)).split(',')[1];
+        window.AzimuthNative.saveFile(name, 'application/msword', data);
+        this.setState({ note: 'Анкета сохранена в «Загрузки / AZIMUTH Crew»: ' + name });
+        return;
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      this.setState({ note: 'Анкета сохранена: ' + name + '. Её можно открыть и поправить в Word.' });
+    } catch (e) { this.setState({ note: 'Не получилось сохранить анкету в Word.' }); }
+  }
   canAddDoc() { return this.state.pro || this.state.docs.length < FREE_DOCS; }
   canAddCon() { return this.state.pro || this.state.contracts.length < FREE_CONTRACTS; }
   printCv() {
@@ -1096,15 +1222,15 @@ class Component extends DCLogic {
   }
   renderVals() {
     const st = this.state, now = today0(), dark = st.theme !== 'light', TY = this.allTypes();
-    // Палитра экосистемы AZIMUTH: чёрный и латунное золото; светлая — жемчужная с морским синим
+    // Палитра «морской синий и латунь»; светлая тема — слоновая кость с тёмно-синим
     const t = dark ? {
-      bg: '#0A0A0B', bg2: '#111112', text: '#EFEBE3', muted: '#9C978C', card: '#141413', card2: '#1E1D1B', edge: 'rgba(217,180,108,0.13)', hi: 'rgba(255,240,210,0.035)',
-      gold: '#D9B46C', gold2: '#D9B46C', accent: '#D9B46C', accentSoft: 'rgba(217,180,108,0.12)', onAccent: '#17120A', green: '#6FCB93', orange: '#E8AE55', red: '#EE7A72', blue: '#7AA7E8',
-      field: '#191918', navBg: '#0B0B0C', shadow: 'none', sheet: '#141413', scrim: 'rgba(0,0,0,0.66)', btnBg: 'linear-gradient(180deg, #EBD39B 0%, #D9B46C 48%, #BE944B 100%)'
+      bg: '#0B1422', bg2: '#0F1A2B', text: '#F1ECE1', muted: '#A2ABBA', card: '#111C2E', card2: '#17243A', edge: 'rgba(201,168,107,0.15)', hi: 'rgba(255,245,225,0.03)',
+      gold: '#C9A86B', gold2: '#C9A86B', accent: '#C9A86B', accentSoft: 'rgba(201,168,107,0.13)', onAccent: '#131A26', green: '#7CC79A', orange: '#E3AD5C', red: '#E8817A', blue: '#8FB3E6',
+      field: '#0E1828', navBg: '#08101C', shadow: 'none', sheet: '#111C2E', scrim: 'rgba(3,7,14,0.7)', btnBg: 'linear-gradient(180deg, #E3CC98 0%, #C9A86B 50%, #AE8A4C 100%)'
     } : {
-      bg: '#F2EFE8', bg2: '#FFFDF8', text: '#18160F', muted: '#6F695D', card: '#FFFDF8', card2: '#EEE9DE', edge: 'rgba(120,95,50,0.14)', hi: 'rgba(255,255,255,0)',
-      gold: '#A8823E', gold2: '#A8823E', accent: '#1C3550', accentSoft: 'rgba(28,53,80,0.08)', onAccent: '#FFFFFF', green: '#1E7D47', orange: '#A65F0B', red: '#B42323', blue: '#1C3550',
-      field: '#F7F4EE', navBg: '#0B0B0C', shadow: '0 1px 2px rgba(60,45,20,0.05), 0 6px 18px rgba(60,45,20,0.05)', sheet: '#FFFDF8', scrim: 'rgba(15,14,10,0.5)', btnBg: '#1C3550'
+      bg: '#F3EEE4', bg2: '#FBF8F1', text: '#16202F', muted: '#636D7D', card: '#FBF8F1', card2: '#ECE5D7', edge: 'rgba(22,32,47,0.11)', hi: 'rgba(255,255,255,0)',
+      gold: '#8F6E35', gold2: '#8F6E35', accent: '#14233A', accentSoft: 'rgba(20,35,58,0.08)', onAccent: '#F6F1E6', green: '#22744A', orange: '#9A5A0E', red: '#A8302A', blue: '#14233A',
+      field: '#F8F4EC', navBg: '#08101C', shadow: '0 1px 2px rgba(20,30,50,0.05), 0 8px 22px rgba(20,30,50,0.06)', sheet: '#FBF8F1', scrim: 'rgba(10,16,28,0.5)', btnBg: '#14233A'
     };
     const cssVars = Object.keys(t).map((k) => '--' + k + ': ' + t[k]).join('; ');
     const tab = st.tab;
@@ -1172,7 +1298,7 @@ class Component extends DCLogic {
     const cvSects = SECT.map(([title, types]) => ({ title, rows: st.docs.filter((d) => types.includes(d.type)).sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type)).map(cvRow) })).filter((x) => x.rows.length);
     const cvDocs = cvSects.flatMap((x) => x.rows);
     const cvSea = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || '')).map((c) => ({
-      vessel: this.translit(c.vessel) || '—', imo: c.imo || '', type: nameOf(VTYPES, c.vtype, true) || '—', flag: this.translit(c.flag) || '—', gt: c.gt || '—', dwt: c.dwt || '—', engine: this.translit(c.engine) || '—', kw: c.kw || '—', rank: nameOf(RANKS, c.rank, true) || '—',
+      vessel: this.translit(c.vessel) || '—', imo: c.imo || '', built: c.built ? 'built ' + c.built : (c.imo ? 'IMO ' + c.imo : ''), type: nameOf(VTYPES, c.vtype, true) || '—', flag: this.translit(c.flag) || '—', gt: c.gt || '—', dwt: c.dwt || '—', engine: this.translit(c.engine) || '—', kw: c.kw || '—', rank: nameOf(RANKS, c.rank, true) || '—',
       gtdwt: [c.gt ? 'GT ' + c.gt : '', c.dwt ? 'DWT ' + c.dwt : ''].filter(Boolean).join(' / ') || '—', eng: [this.translit(c.engine), c.kw ? c.kw + ' kW' : ''].filter(Boolean).join(', ') || '—',
       company: this.translit(c.company) || '—', from: ru(c.from) || '—', to: c.to ? ru(c.to) : 'present', dur: ymdEn(this.conDays(c, now))
     }));
@@ -1204,14 +1330,33 @@ class Component extends DCLogic {
       return { name, ok, mark: ok ? '✓' : '', cls: ok ? 'req-ok' : 'req-no' };
     });
     const reqMiss = reqList.filter((x) => !x.ok).length;
+    // перечень документов анкеты: обязательные для должности строки видны всегда, остальные — если документ есть
+    const core = new Set(need.length ? need : ['passport', 'seaman_id', 'seaman_book', 'coc', 'endorsement', 'bst', 'pscrb', 'aff', 'mfa', 'sdsd', 'medical', 'peme', 'drug', 'yellow']);
+    ['passport', 'seaman_id', 'seaman_book'].forEach((k) => core.add(k));
+    const afOrder = SECT.flatMap((x) => x[1]).filter((k) => k !== 'visa');
+    const afDocs = [];
+    afOrder.forEach((k) => {
+      const ds = st.docs.filter((d) => d.type === k);
+      ds.forEach((d) => afDocs.push({ ...cvRow(d), place: this.translit(d.place) || '—', cls: '' }));
+      if (!ds.length && core.has(k) && TY.some((r) => r[0] === k)) afDocs.push({ name: nameOf(TY, k, true), number: '', issued: '', place: '', until: '', cls: 'empty' });
+    });
+    st.docs.filter((d) => !afOrder.includes(d.type) && d.type !== 'visa').forEach((d) => afDocs.push({ ...cvRow(d), place: this.translit(d.place) || '—', cls: '' }));
+    const visaOther = [prof.visaOther].concat(st.docs.filter((d) => d.type === 'visa').map((d) => [this.translit(d.title || d.titleRu), d.number, d.until ? 'till ' + ru(d.until) : ''].filter(Boolean).join(' '))).filter(Boolean).join('; ');
+    const yrs = String(prof.eduYears || '').split(/\s*[-–—\/]\s*/);
+    const eduFrom = yrs[0] || '', eduTill = yrs[1] || '';
+    const refList = [0, 1, 2].map((i) => (prof.refList || [])[i] || { c: '', r: '', x: '' });
+    const setRef = (i, k) => (e) => { const l = [0, 1, 2].map((j) => ({ ...((this.state.profile.refList || [])[j] || { c: '', r: '', x: '' }) })); l[i][k] = e.target.value; this.setState({ profile: { ...this.state.profile, refList: l } }); };
+    const refRows = refList.map((r, i) => ({ ...r, phC: 'Компания ' + (i + 1), setC: setRef(i, 'c'), setR: setRef(i, 'r'), setX: setRef(i, 'x') }));
+    const filledRefs = refList.filter((r) => r.c || r.r || r.x).map((r) => ({ c: this.translit(r.c) || '', r: r.r || '', x: r.x || '' }));
+    const cvRefRows = (filledRefs.length ? filledRefs : prof.refs ? [{ c: prof.refs, r: '', x: '' }] : []).concat([0, 1, 2].map(() => ({ c: '', r: '', x: '' }))).slice(0, Math.max(3, filledRefs.length));
     const lockText = { doc: 'В бесплатной версии можно хранить ' + FREE_DOCS + ' документа.', con: 'В бесплатной версии можно записать ' + FREE_CONTRACTS + ' контракта.', cv: 'Сохранение резюме в PDF входит в полную версию.' }[st.lock] || '';
 
-    const tabs = [['home', 'Главная', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['docs', 'Документы', 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],
-      ['sea', 'Стаж', 'M3 17l2 3h14l2-3M5 17V9h7v8M12 9V5h4l2 4v8M8 12h1'], ['cv', 'Резюме', 'M4 4h16v16H4zM8 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 16c1-2 5-2 6 0M15 9h3M15 13h3'], ['more', 'Ещё', 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2']];
+    const tabs = [['home', 'Главная', 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'], ['docs', 'Документы', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'],
+      ['sea', 'Стаж', 'M12 10.19V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 20A11.6 11.6 0 0 0 21 14l-8.19-3.64a2 2 0 0 0-1.62 0L3 14a11.6 11.6 0 0 0 2.81 7.76M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1'], ['cv', 'Резюме', 'M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'], ['more', 'Ещё', 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0']];
 
     return {
       cssVars, dark, light: !dark, themeClass: dark ? '' : 'light', codeColor: st.codeOk ? 'var(--green)' : 'var(--orange)',
-      cvBtn: st.pro ? 'Сохранить в PDF / печать' : 'Сохранить в PDF (полная версия)', appName: APP_NAME, version: APP_VERSION, price: PRICE, support: SUPPORT,
+      cvBtn: st.pro ? 'Сохранить в PDF / печать' : 'Сохранить в PDF (полная версия)', wordBtn: st.pro ? 'Скачать анкету в Word' : 'Скачать в Word (полная версия)', appName: APP_NAME, version: APP_VERSION, price: PRICE, support: SUPPORT,
       isHome: tab === 'home', isDocs: tab === 'docs', isSea: tab === 'sea', isCv: tab === 'cv', isMore: tab === 'more',
       screenName: { home: 'Главная', docs: 'Документы', sea: 'Морской стаж', cv: 'Резюме (CV)', more: 'Настройки' }[tab],
       toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
@@ -1235,7 +1380,7 @@ class Component extends DCLogic {
       // редактор документа
       edDocOpen: !!ed, edDocTitle: ed && ed.id ? 'Документ' : 'Новый документ', ed: ed || {}, docGroups: DOC_GROUPS.map(([g, label]) => ({ label, items: TY.filter((r) => r[3] === g).map((r) => ({ v: r[0], label: r[1] })) })).filter((g) => g.items.length),
       edNeedTitle: !!ed && (ed.type === 'other' || ed.type === 'visa'), edIsNew: !!ed && ed.type === '__new', edPhotos, edHasPhotos: edPhotos.length > 0,
-      setDocType: (e) => this.setState({ edDoc: { ...this.state.edDoc, type: e.target.value, untilNote: '' } }), setDocTitle: setDoc('title'), setDocNum: setDoc('number'), setDocIssued: setDoc('issued'), setDocUntil: setDoc('until'), setDocNote: setDoc('note'),
+      setDocType: (e) => this.setState({ edDoc: { ...this.state.edDoc, type: e.target.value, untilNote: '' } }), setDocTitle: setDoc('title'), setDocNum: setDoc('number'), setDocIssued: setDoc('issued'), setDocUntil: setDoc('until'), setDocPlace: setDoc('place'), setDocNote: setDoc('note'),
       q1: quick(1), q2: quick(2), q5: quick(5), q10: quick(10), noUntil: () => this.setState({ edDoc: { ...this.state.edDoc, until: '' } }),
       edUntilHint: ed ? (ed.until ? this.docStatus(ed, now, hz).label : 'Срок не указан: документ бессрочный') : '',
       edUntilNote: !ed || !ed.until ? '' : ed.untilNote === 'calc' ? 'Срок посчитан по сроку действия, указанному в документе. Проверь.' : /^default/.test(ed.untilNote || '') ? 'В документе нет даты окончания. Поставил обычный срок для этого документа (' + ({ 12: '1 год', 24: '2 года' }[ed.untilNote.slice(7)] || ed.untilNote.slice(7) + ' мес.') + '). Проверь у крюинга.' : '',
@@ -1281,7 +1426,7 @@ class Component extends DCLogic {
       freeConNote: st.pro ? '' : 'Бесплатно: ' + Math.min(st.contracts.length, FREE_CONTRACTS) + ' из ' + FREE_CONTRACTS + ' контрактов.',
       edConOpen: !!ec, edConTitle: ec && ec.id ? 'Контракт' : 'Новый контракт', ec: ec || {}, ranks: opt(RANKS, ec && ec.rank), vtypes: opt(VTYPES, ec && ec.vtype),
       setConVessel: setCon('vessel'), setConImo: setCon('imo'), setConType: setCon('vtype'), setConFlag: setCon('flag'), setConGt: setCon('gt'), setConKw: setCon('kw'),
-      setConRank: setCon('rank'), setConDwt: setCon('dwt'), setConEngine: setCon('engine'), ecPhotos: ec ? (ec.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid }) })).filter((x) => x.url) : [], setConCompany: setCon('company'), setConFrom: setCon('from'), setConTo: setCon('to'),
+      setConRank: setCon('rank'), setConBuilt: setCon('built'), setConDwt: setCon('dwt'), setConEngine: setCon('engine'), ecPhotos: ec ? (ec.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid }) })).filter((x) => x.url) : [], setConCompany: setCon('company'), setConFrom: setCon('from'), setConTo: setCon('to'),
       conDur: ec && parse(ec.from) ? (parse(ec.to) && parse(ec.to) < parse(ec.from) ? 'Дата списания раньше даты посадки' : ymdText(this.conDays(ec, parse(ec.to) || now)) + (ec.to && parse(ec.to) > now ? ' (план, в стаж идёт по сегодняшний день)' : '')) : 'Укажи дату посадки',
       saveCon: () => {
         const c = this.state.edCon; if (!c) return;
@@ -1310,7 +1455,16 @@ class Component extends DCLogic {
       cvName: (prof.name || 'Your Name').toUpperCase(), cvRank: nameOf(RANKS, prof.rank, true) || '—', cvDob: ru(prof.dob) || '—', cvCitizen: prof.citizenship || '—',
       cvPhone: prof.phone || '—', cvEmail: prof.email || '—', cvCity: prof.city || '—', cvEnglish: prof.english || '—', cvAvail: ru(prof.available) || '—',
       cvTotal: ymdEn(sea.total), cvDocs, cvSea, cvHasDocs: cvDocs.length > 0, cvHasSea: cvSea.length > 0, cvNote: prof.note || '', cvHasNote: !!prof.note,
-      cvDate: ru(ymd(now)), printCv: () => this.printCv(), cvLocked: !st.pro,
+      cvDate: ru(ymd(now)), printCv: () => this.printCv(), wordCv: () => this.wordCv(), cvLocked: !st.pro,
+      // анкета Application for Employment
+      setAltRank: setProf('altRank'), setAddressRes: setProf('addressRes'), setChildren: setProf('children'), setEyes: setProf('eyes'), setHair: setProf('hair'), setBlood: setProf('blood'),
+      setVisaUsa: setProf('visaUsa'), setVisaSch: setProf('visaSch'), setVisaOther: setProf('visaOther'), setLangs: setProf('langs'), setEduDegree: setProf('eduDegree'), setAreas: setProf('areas'), setMixed: setProf('mixed'),
+      altRanks: opt(RANKS, prof.altRank), refRows, cvRefRows, afDocs,
+      cvAlt: nameOf(RANKS, prof.altRank, true) || '—', cvKinName: this.translit(prof.kinName) || '—', cvKinRel: prof.kinRel || '—', cvKinPhone: prof.kinPhone || '—', cvChildren: this.translit(prof.children) || '—',
+      cvAddressRes: this.translit(prof.addressRes) || (prof.address ? 'Same' : '—'), cvTown: [this.translit(prof.city), prof.citizenship].filter(Boolean).join(', ') || '—',
+      cvEduName: this.translit(prof.eduName) || '—', cvEduFrom: eduFrom || '—', cvEduTill: eduTill || '—', cvEduDeg: this.translit(prof.eduDegree || prof.eduSpec) || '—',
+      cvEyes: prof.eyes || '—', cvHair: prof.hair || '—', cvBlood: prof.blood || '—', cvVisaUsa: prof.visaUsa || '—', cvVisaSch: prof.visaSch || '—', cvVisaOther: visaOther || '—', cvLangs: prof.langs || '—',
+      cvAreas: this.translit(prof.areas) || '—', cvMixed: prof.mixed || '—', cvNoSea: cvSea.length === 0,
       // общепринятая анкета моряка
       setPob: setProf('pob'), setMarital: setProf('marital'), setAddress: setProf('address'), setAirport: setProf('airport'), setMarlins: setProf('marlins'), setSalary: setProf('salary'),
       setHeight: setProf('height'), setWeight: setProf('weight'), setOverall: setProf('overall'), setShoes: setProf('shoes'), setKinName: setProf('kinName'), setKinRel: setProf('kinRel'),
