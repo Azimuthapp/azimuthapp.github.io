@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070B16">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AZIMUTH Crew">
+<title>AZIMUTH Crew</title>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#070B16;overscroll-behavior:none}#app{height:100%}*{-webkit-tap-highlight-color:transparent}</style>
+<style>
+@font-face { font-family: 'Unbounded'; src: url('assets/Unbounded.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('assets/Manrope.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }
+.app { height: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: 'Manrope', system-ui, sans-serif; position: relative; overflow: hidden; }
+.aurora { position: absolute; inset: -20% -20% auto -20%; height: 70%; pointer-events: none; z-index: 0;
+  background: radial-gradient(40% 50% at 20% 20%, var(--auroraA), transparent 70%), radial-gradient(45% 50% at 85% 10%, var(--auroraB), transparent 70%), radial-gradient(40% 40% at 60% 60%, var(--auroraC), transparent 70%);
+  filter: blur(10px); animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate3d(-2%, 0, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.06); } }
+.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top) + 12px) 18px 8px; }
+.brand { font-family: 'Unbounded', sans-serif; font-weight: 700; letter-spacing: 0.14em; font-size: 13px; background: linear-gradient(90deg, var(--gold2), var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 800; flex: 1; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--edge); background: var(--card); display: grid; place-items: center; }
+.main { position: relative; z-index: 1; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 16px 24px; }
+.col { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--edge); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.grow { flex: 1; min-width: 0; }
+.btn { height: 48px; border-radius: 14px; border: 0; padding: 0 18px; font-weight: 800; font-size: 15px; background: var(--card2); color: var(--text); }
+.btn.gold { background: linear-gradient(180deg, var(--gold), var(--gold2)); color: #1A1206; box-shadow: 0 6px 18px rgba(201,163,90,0.28); }
+.light .btn.gold { background: var(--accent); color: var(--onAccent); box-shadow: none; }
+.btn.danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
+.btn.wide { width: 100%; }
+.btn:active, .icon-btn:active, .tap:active { transform: scale(0.98); }
+.chip { height: 34px; padding: 0 14px; border-radius: 999px; border: 0; font-size: 13px; font-weight: 700; }
+.ring-wrap { display: flex; align-items: center; gap: 18px; }
+.ring { position: relative; width: 172px; height: 172px; flex: none; }
+.ring svg { transform: rotate(-90deg); }
+.ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ring .num { font-family: 'Unbounded', sans-serif; font-size: 44px; font-weight: 700; line-height: 1; }
+.ring .lbl { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); font-weight: 800; margin-bottom: 6px; }
+.ring .w { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { background: var(--card); border: 1px solid var(--edge); border-radius: 18px; padding: 14px; text-align: left; }
+.stat .v { font-weight: 800; font-size: 17px; margin-top: 4px; }
+.stat .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+.bar { height: 8px; border-radius: 8px; background: var(--card2); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--gold2), var(--gold)); }
+.doc { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--edge); width: 100%; text-align: left; }
+.thumb { width: 52px; height: 52px; border-radius: 12px; flex: none; background: var(--card2) center / cover no-repeat; display: grid; place-items: center; position: relative; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb .plus { position: absolute; right: 3px; bottom: 3px; font-size: 10px; background: rgba(0,0,0,0.6); color: #fff; border-radius: 6px; padding: 1px 4px; }
+.doc .t { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc .s { font-size: 13px; font-weight: 700; margin-top: 2px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.empty { text-align: center; padding: 26px 10px; }
+.empty .big { font-size: 40px; }
+.con { padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--edge); width: 100%; text-align: left; }
+.con .v { font-weight: 800; font-size: 16px; }
+.tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 8px; background: var(--gold2); color: #1A1206; }
+.hbar { margin-top: 10px; }
+.hbar .row { font-size: 13px; margin-bottom: 4px; }
+.field { display: block; margin-top: 12px; }
+.field > span { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.02em; }
+.field input, .field select, .field textarea { display: block; width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--edge); background: var(--field); color: var(--text); padding: 0 12px; font-size: 16px; outline: none; }
+.field textarea { height: 84px; padding: 10px 12px; resize: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold2); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.quick button { height: 30px; padding: 0 10px; border-radius: 9px; border: 0; background: var(--card2); font-size: 12px; font-weight: 700; }
+.nav { position: relative; z-index: 3; display: flex; justify-content: space-around; gap: 4px; padding: 6px 8px calc(env(safe-area-inset-bottom) + 8px); background: var(--navBg); border-top: 1px solid var(--edge); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav button { flex: 1; max-width: 120px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 4px; border-radius: 14px; font-size: 11px; position: relative; }
+.nav .pill { width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; transition: background 0.2s; }
+.nav .badge { position: absolute; top: 4px; right: calc(50% - 22px); width: 9px; height: 9px; border-radius: 50%; background: var(--red); border: 2px solid var(--bg); }
+.sheet-bg { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,0.55); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.2s; }
+.sheet { width: 100%; max-width: 640px; max-height: 92%; overflow-y: auto; background: var(--sheet); border-radius: 24px 24px 0 0; padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px); animation: up 0.25s ease-out; }
+@media (min-width: 700px) { .sheet-bg { align-items: center; } .sheet { border-radius: 24px; } }
+@keyframes up { from { transform: translateY(30px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.sheet h2 { margin: 0; font-size: 19px; font-weight: 800; flex: 1; }
+.photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.photos .p { width: 82px; height: 82px; border-radius: 12px; overflow: hidden; position: relative; background: var(--card2); }
+.photos .p img { width: 100%; height: 100%; object-fit: cover; }
+.photos .x { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.65); color: #fff; font-size: 13px; line-height: 24px; padding: 0; }
+.add-photo { width: 82px; height: 82px; border-radius: 12px; border: 1.5px dashed var(--muted); display: grid; place-items: center; position: relative; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+.add-photo input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+.viewer { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,0.92); display: grid; place-items: center; }
+.viewer img { max-width: 96%; max-height: 90%; border-radius: 8px; }
+.note { padding: 12px 14px; border-radius: 14px; background: var(--card2); font-size: 14px; border-left: 3px solid var(--gold2); }
+.switch { width: 48px; height: 28px; border-radius: 14px; position: relative; border: 0; flex: none; transition: background 0.2s; }
+.switch i { position: absolute; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left 0.2s; }
+.check { width: 24px; height: 24px; border-radius: 7px; border: 1.5px solid var(--gold2); display: grid; place-items: center; font-weight: 900; color: #1A1206; flex: none; }
+.code { font-family: ui-monospace, monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.08em; }
+.cv-wrap { overflow-x: auto; margin: 0 -4px; padding: 4px; }
+.cv-paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; min-width: 560px; background: #fff; color: #111; border-radius: 6px; padding: 26px 26px 20px; font-family: 'Manrope', Arial, sans-serif; font-size: 11px; line-height: 1.4; box-shadow: 0 8px 26px rgba(0,0,0,0.3); }
+.cv-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1F2A44; padding-bottom: 10px; }
+.cv-head .n { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 700; color: #1F2A44; letter-spacing: 0.02em; }
+.cv-head .r { font-size: 13px; font-weight: 800; color: #9A7426; margin-top: 2px; }
+.cv-paper h4 { margin: 16px 0 6px; font-size: 11px; letter-spacing: 0.12em; color: #1F2A44; border-bottom: 1px solid #C9A35A; padding-bottom: 3px; }
+.cv-kv { display: grid; grid-template-columns: 130px 1fr 130px 1fr; gap: 3px 10px; }
+.cv-kv b { color: #555; font-weight: 700; }
+.cv-r { display: grid; }
+.cv-docs .cv-r { grid-template-columns: 44% 1.2fr 1fr 1fr; }
+.cv-sea .cv-r { grid-template-columns: 1.3fr 0.95fr 0.8fr 0.9fr 1.15fr 0.95fr 1.05fr 0.95fr 0.95fr 0.7fr; }
+.cv-r > div { padding: 4px 5px; border-bottom: 1px solid #e4e4e4; word-break: break-word; }
+.cv-h > div { font-size: 9.5px; color: #fff; background: #1F2A44; font-weight: 700; border: 0; }
+.cv-t .cv-r:nth-child(odd):not(.cv-h) > div { background: #f7f5f0; }
+.cv-sea { font-size: 9.5px; }
+.cv-foot { margin-top: 16px; display: flex; justify-content: space-between; color: #888; font-size: 9px; }
+.ob { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+.ob .in { max-width: 420px; width: 100%; text-align: center; }
+.ob .logo { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 0.16em; background: linear-gradient(90deg, var(--gold2), var(--gold), var(--gold2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ob .feat { display: flex; gap: 12px; text-align: left; margin-top: 14px; align-items: flex-start; }
+.ob .feat .i { width: 40px; height: 40px; border-radius: 12px; background: var(--card2); display: grid; place-items: center; font-size: 20px; flex: none; }
+@media (min-width: 900px) and (orientation: landscape) { .col { max-width: 900px; } .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+.upload { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.upload label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; border-radius: 18px; border: 1.5px dashed var(--gold2); background: var(--card); text-align: center; font-weight: 800; font-size: 14px; padding: 10px; }
+.upload label small { font-weight: 600; color: var(--muted); font-size: 11.5px; }
+.upload label input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+.req { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 6px; font-size: 13px; }
+.req span b { display: inline-block; width: 18px; }
+.busy { position: fixed; inset: 0; z-index: 45; background: rgba(4,7,14,0.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; color: #fff; }
+.busy .box { width: min(320px, 86vw); text-align: center; }
+.busy .scanner { width: 120px; height: 150px; margin: 0 auto 18px; border: 2px solid #C9A35A; border-radius: 10px; position: relative; overflow: hidden; background: rgba(255,255,255,0.04); }
+.busy .scanner::before { content: ''; position: absolute; left: 12px; right: 12px; top: 22px; height: 70%; background: repeating-linear-gradient(180deg, rgba(255,255,255,0.18) 0 3px, transparent 3px 12px); }
+.busy .scanner i { position: absolute; left: 0; right: 0; height: 3px; background: #E3C07F; box-shadow: 0 0 16px 4px rgba(227,192,127,0.7); animation: scanline 1.6s ease-in-out infinite alternate; }
+@keyframes scanline { from { top: 4%; } to { top: 94%; } }
+.ok-banner { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; background: rgba(74,222,128,0.12); color: var(--green); }
+.warn-banner { margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; background: rgba(251,191,36,0.12); color: var(--orange); }
+.face { width: 92px; height: 118px; border-radius: 10px; overflow: hidden; background: var(--card2); flex: none; position: relative; display: grid; place-items: center; color: var(--muted); font-size: 12px; text-align: center; font-weight: 700; }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.face input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
+.cv-photo { width: 84px; height: 108px; object-fit: cover; border: 1px solid #ccc; border-radius: 4px; }
+.cv-annex { display: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cv-decl { margin-top: 14px; font-size: 9.5px; color: #444; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body, #app, .app, .main { height: auto !important; overflow: visible !important; background: #fff !important; }
+  .top, .nav, .aurora, .no-print, .sheet-bg, .ob { display: none !important; }
+  .main { padding: 0 !important; }
+  .cv-wrap { overflow: visible; margin: 0; padding: 0; }
+  .cv-paper { min-width: 0; box-shadow: none; padding: 0; border-radius: 0; zoom: 1 !important; }
+  .cv-annex { display: block; }
+  .cv-annex .pg { page-break-before: always; text-align: center; }
+  .cv-annex img { max-width: 100%; max-height: 255mm; }
+  .cv-annex .cap { font: 11px Arial, sans-serif; color: #333; margin-bottom: 6px; }
+  .cv-r { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head><body>
+<div id="app"></div>
+<template id="tpl">
+<div class="app {{themeClass}}" style="{{cssVars}}">
+  <div class="aurora"></div>
+  <div class="top">
+    <div class="grow">
+      <div class="brand">AZIMUTH CREW</div>
+      <h1>{{screenName}}</h1>
+    </div>
+    <button class="icon-btn" onClick="{{toggleTheme}}" aria-label="Тема">
+      <sc-if value="{{dark}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></sc-if>
+      <sc-if value="{{light}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></sc-if>
+    </button>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <sc-if value="{{hasNote}}"><div class="note">{{note}}</div></sc-if>
+
+      <!-- ===== Главная ===== -->
+      <sc-if value="{{isHome}}">
+        <div class="muted" style="font-weight: 700; margin-top: 2px">{{greeting}}</div>
+        <div class="card">
+          <div class="ring-wrap">
+            <div class="ring">
+              <svg width="172" height="172" viewBox="0 0 172 172">
+                <defs><linearGradient id="rg" x1="0" y1="0" x2="172" y2="172" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3D9A4"></stop><stop offset="1" stop-color="#B88A35"></stop></linearGradient></defs>
+                <circle cx="86" cy="86" r="76" fill="none" stroke="var(--card2)" stroke-width="12"></circle>
+                <circle cx="86" cy="86" r="76" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ringDash}}" stroke-dashoffset="{{ringOff}}" style="transition: stroke-dashoffset 0.8s ease"></circle>
+              </svg>
+              <div class="c"><div class="lbl">{{ringLabel}}</div><div class="num">{{ringNum}}</div><div class="w">{{ringWord}}</div></div>
+            </div>
+            <div class="grow">
+              <div style="font-weight: 800; font-size: 15px">{{ringSub}}</div>
+              <div class="small muted" style="margin-top: 8px">Морской стаж всего</div>
+              <div style="font-weight: 800; font-size: 17px">{{seaTotal}}</div>
+              <button class="btn" style="margin-top: 12px; height: 40px; font-size: 13px" onClick="{{goSea}}">Открыть стаж</button>
+            </div>
+          </div>
+        </div>
+
+        <sc-if value="{{hasAttention}}">
+          <div class="card" style="border-color: var(--orange)">
+            <h3 style="color: var(--orange)">{{attentionTitle}}</h3>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{attention}}" as="d">
+                <button class="doc tap" onClick="{{d.open}}">
+                  <span class="dot" style="background: {{d.color}}"></span>
+                  <div class="grow"><div class="t">{{d.title}}</div><div class="s" style="color: {{d.color}}">{{d.status}}</div></div>
+                  <span class="muted">›</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{docsOk}}">
+          <div class="card row"><span style="font-size: 26px">✅</span><div class="grow"><div style="font-weight: 800">Все документы в порядке</div><div class="small muted">{{docsCount}}, ближайшие сроки не ранее чем через 3 месяца</div></div></div>
+        </sc-if>
+        <sc-if value="{{noDocs}}">
+          <button class="card tap row" style="text-align: left; width: 100%" onClick="{{addDoc}}"><span style="font-size: 26px">🪪</span><div class="grow"><div style="font-weight: 800">Добавь первый документ</div><div class="small muted">Сфотографируй сертификат и укажи срок: приложение напомнит о продлении за 3 месяца</div></div><span class="muted">›</span></button>
+        </sc-if>
+
+        <div class="stat-grid">
+          <button class="stat tap" onClick="{{goDocs}}"><div class="k">Документы</div><div class="v">{{docsCount}}</div></button>
+          <button class="stat tap" onClick="{{goSea}}"><div class="k">Стаж за 5 лет</div><div class="v">{{last5Text}}</div></button>
+          <button class="stat tap" onClick="{{goCv}}"><div class="k">Резюме для крюинга</div><div class="v">PDF на английском</div></button>
+          <button class="stat tap" onClick="{{goMore}}"><div class="k">Копия данных</div><div class="v">Сохранить в файл</div></button>
+        </div>
+
+        <div class="card">
+          <h3>Подтверждение диплома</h3>
+          <div class="row small" style="margin-bottom: 6px"><span class="grow">Стаж за последние 5 лет</span><b>{{last5Text}} из 12 мес</b></div>
+          <div class="bar"><i style="width: {{last5Pct}}"></i></div>
+          <div class="small" style="margin-top: 10px; font-weight: 700; color: {{revalColor}}">{{revalText}}</div>
+        </div>
+      </sc-if>
+
+      <!-- ===== Документы ===== -->
+      <sc-if value="{{isDocs}}">
+        <div class="row">
+          <sc-for list="{{filters}}" as="f"><button class="chip" style="background: {{f.bg}}; color: {{f.color}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+          <span class="grow"></span>
+          <button class="chip" style="background: transparent; color: var(--muted)" onClick="{{toggleSort}}">⇅ {{sortLabel}}</button>
+        </div>
+        <div class="upload">
+          <label>📄 Загрузить PDF или фото<small>Распознаю название, номер и сроки</small><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importDoc}}"></label>
+          <label>📷 Снять камерой<small>Документ целиком, ровно, при свете</small><input type="file" accept="image/*" capture="environment" onChange="{{importDoc}}"></label>
+        </div>
+        <sc-if value="{{hasDocs}}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{docRows}}" as="d">
+              <button class="doc tap" onClick="{{d.open}}">
+                <div class="thumb"><sc-if value="{{d.hasPhoto}}"><img src="{{d.thumb}}" alt=""></sc-if><sc-if value="{{d.photoCount}}"><span class="plus">{{d.photoCount}}</span></sc-if></div>
+                <div class="grow">
+                  <div class="t">{{d.title}}</div>
+                  <sc-if value="{{d.sub}}"><div class="small muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.sub}}</div></sc-if>
+                  <div class="small muted">{{d.number}}</div>
+                  <div class="s" style="color: {{d.color}}">{{d.status}}</div>
+                </div>
+                <span class="dot" style="background: {{d.color}}"></span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{emptyDocs}}">
+          <div class="card empty"><div class="big">🗂️</div><div style="font-weight: 800; margin-top: 6px">Пока пусто</div><div class="small muted" style="margin-top: 4px">Паспорт моряка, диплом, сертификаты, медкомиссия: всё в одном месте, с фото и сроками</div></div>
+        </sc-if>
+        <button class="btn wide" onClick="{{addDoc}}">+ Добавить вручную</button>
+        <div class="small muted" style="text-align: center">{{freeDocsNote}}</div>
+        <sc-if value="{{hasReq}}">
+          <div class="card">
+            <h3>{{reqTitle}}</h3>
+            <div class="small" style="font-weight: 800">{{reqSub}}</div>
+            <div class="req"><sc-for list="{{reqList}}" as="r"><span style="color: {{r.color}}"><b>{{r.mark}}</b>{{r.name}}</span></sc-for></div>
+            <div class="small muted" style="margin-top: 8px">Ориентир по ПДНВ. Точный список зависит от флага, типа судна и компании.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{noReq}}"><button class="card tap small" style="text-align: left; width: 100%" onClick="{{goCv}}">Укажи свою должность во вкладке «Резюме», и я покажу, каких документов обычно не хватает для неё.</button></sc-if>
+      </sc-if>
+
+      <!-- ===== Стаж ===== -->
+      <sc-if value="{{isSea}}">
+        <div class="card">
+          <div class="row"><div class="grow"><div class="small muted" style="font-weight: 700">Морской стаж всего</div><div style="font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 700; margin-top: 4px">{{seaTotal}}</div><div class="small muted">{{seaTotalDays}}</div></div><span style="font-size: 34px">⚓</span></div>
+        </div>
+        <div class="card">
+          <h3>Подтверждение диплома (ПДНВ I/11)</h3>
+          <div class="row small" style="margin-bottom: 6px"><span class="grow">За последние 5 лет</span><b>{{last5Text}} из 12 мес</b></div>
+          <div class="bar"><i style="width: {{last5Pct}}"></i></div>
+          <div class="row small" style="margin: 12px 0 6px"><span class="grow">Или за последние 6 месяцев</span><b>{{last6Text}} из 3 мес</b></div>
+          <div class="bar"><i style="width: {{last6Pct}}"></i></div>
+          <div class="small" style="margin-top: 10px; font-weight: 700; color: {{revalColor}}">{{revalText}}</div>
+          <div class="small muted" style="margin-top: 6px">Требования к стажу зависят от диплома и государства флага. Сверься с правилами своей капитании.</div>
+        </div>
+        <sc-if value="{{hasContracts}}">
+          <div class="card">
+            <h3>По должностям</h3>
+            <sc-for list="{{byRank}}" as="b"><div class="hbar"><div class="row"><span class="grow">{{b.name}}</span><b>{{b.text}}</b></div><div class="bar"><i style="width: {{b.w}}"></i></div></div></sc-for>
+          </div>
+          <div class="card">
+            <h3>По типам судов</h3>
+            <sc-for list="{{byType}}" as="b"><div class="hbar"><div class="row"><span class="grow">{{b.name}}</span><b>{{b.text}}</b></div><div class="bar"><i style="width: {{b.w}}"></i></div></div></sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{contracts}}" as="c">
+              <button class="con tap" onClick="{{c.open}}">
+                <div class="row"><div class="v grow">{{c.vessel}}</div><sc-if value="{{c.isCur}}"><span class="tag">НА БОРТУ</span></sc-if></div>
+                <div class="small muted" style="margin-top: 2px">{{c.meta}}</div>
+                <div class="row small" style="margin-top: 8px"><span class="grow" style="font-weight: 700">{{c.rank}}</span><span class="muted">{{c.dates}}</span></div>
+                <div class="small" style="margin-top: 4px; color: var(--gold); font-weight: 800">{{c.dur}}</div>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{noContracts}}">
+          <div class="card empty"><div class="big">🚢</div><div style="font-weight: 800; margin-top: 6px">Внеси свои контракты</div><div class="small muted" style="margin-top: 4px">Судно, должность, даты посадки и списания. Стаж посчитается сам, с разбивкой по должностям и типам судов</div></div>
+        </sc-if>
+        <div class="upload">
+          <label>📄 Загрузить справку о плавании<small>PDF или фото: найду судно, должность и даты</small><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importSea}}"></label>
+          <label onClick="{{addCon}}" style="border-style: solid">＋ Добавить вручную<small>Судно, должность, даты</small></label>
+        </div>
+        <div class="small muted" style="text-align: center">{{freeConNote}}</div>
+      </sc-if>
+
+      <!-- ===== Резюме ===== -->
+      <sc-if value="{{isCv}}">
+        <div class="card no-print">
+          <div class="row" style="align-items: flex-start">
+            <label class="face"><sc-if value="{{cvHasPhoto}}"><img src="{{cvPhoto}}" alt=""></sc-if><sc-if value="{{cvNoPhoto}}"><span>📷<br>Фото 3×4</span></sc-if><input type="file" accept="image/*" onChange="{{setPhoto}}"></label>
+            <div class="grow">
+              <h3 style="margin-bottom: 4px">Анкета для крюинга</h3>
+              <div class="small muted">Заполняется по общепринятой форме анкеты моряка (Seafarer's Application Form). Пиши латиницей, русские названия судов и городов я переведу в латиницу сам.</div>
+              <sc-if value="{{cvHasPhoto}}"><button class="chip" style="margin-top: 8px; background: var(--card2)" onClick="{{delPhoto}}">Убрать фото</button></sc-if>
+            </div>
+          </div>
+          <div class="row" style="margin-top: 12px; flex-wrap: wrap"><sc-for list="{{cvTabs}}" as="f"><button class="chip" style="background: {{f.bg}}; color: {{f.color}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+          <sc-if value="{{cvSecMain}}">
+            <label class="field"><span>Фамилия и имя латиницей</span><input type="text" value="{{prof.name}}" onChange="{{setName}}" placeholder="IVANOV IVAN" autocomplete="name"></label>
+            <div class="two">
+              <label class="field"><span>Должность, на которую ищешь работу</span><select value="{{prof.rank}}" onChange="{{setProfRank}}"><option value="">Не выбрана</option><sc-for list="{{profRanks}}" as="r"><option value="{{r.v}}">{{r.label}}</option></sc-for></select></label>
+              <label class="field"><span>Готов к контракту с</span><input type="date" value="{{prof.available}}" onChange="{{setAvail}}"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Телефон / WhatsApp</span><input type="tel" value="{{prof.phone}}" onChange="{{setPhone}}" placeholder="+7 900 000-00-00"></label>
+              <label class="field"><span>E-mail</span><input type="email" value="{{prof.email}}" onChange="{{setEmail}}" placeholder="name@mail.ru"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Английский</span><select value="{{prof.english}}" onChange="{{setEnglish}}"><sc-for list="{{englishOpts}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+              <label class="field"><span>Marlins / CES, %</span><input type="text" inputmode="numeric" value="{{prof.marlins}}" onChange="{{setMarlins}}" placeholder="85"></label>
+            </div>
+            <label class="field"><span>Ожидаемая зарплата (USD в месяц)</span><input type="text" value="{{prof.salary}}" onChange="{{setSalary}}" placeholder="4500 USD"></label>
+            <label class="field"><span>О себе (по-английски, по желанию)</span><textarea value="{{prof.note}}" onChange="{{setProfNote}}" placeholder="Experienced officer, no incidents, ready to join."></textarea></label>
+          </sc-if>
+          <sc-if value="{{cvSecMore}}">
+            <div class="two">
+              <label class="field"><span>Дата рождения</span><input type="date" value="{{prof.dob}}" onChange="{{setDob}}"></label>
+              <label class="field"><span>Место рождения</span><input type="text" value="{{prof.pob}}" onChange="{{setPob}}" placeholder="Novorossiysk"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Гражданство</span><input type="text" value="{{prof.citizenship}}" onChange="{{setCitizen}}" placeholder="Russia"></label>
+              <label class="field"><span>Семейное положение</span><select value="{{prof.marital}}" onChange="{{setMarital}}"><sc-for list="{{maritalOpts}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+            </div>
+            <label class="field"><span>Адрес</span><input type="text" value="{{prof.address}}" onChange="{{setAddress}}" placeholder="Novorossiysk, Lenina 1-10"></label>
+            <div class="two">
+              <label class="field"><span>Город</span><input type="text" value="{{prof.city}}" onChange="{{setCity}}" placeholder="Novorossiysk"></label>
+              <label class="field"><span>Ближайший аэропорт</span><input type="text" value="{{prof.airport}}" onChange="{{setAirport}}" placeholder="Krasnodar (KRR)"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Рост, см</span><input type="text" inputmode="numeric" value="{{prof.height}}" onChange="{{setHeight}}" placeholder="180"></label>
+              <label class="field"><span>Вес, кг</span><input type="text" inputmode="numeric" value="{{prof.weight}}" onChange="{{setWeight}}" placeholder="80"></label>
+            </div>
+            <div class="two">
+              <label class="field"><span>Размер комбинезона</span><input type="text" value="{{prof.overall}}" onChange="{{setOverall}}" placeholder="52 / L"></label>
+              <label class="field"><span>Размер обуви</span><input type="text" value="{{prof.shoes}}" onChange="{{setShoes}}" placeholder="43"></label>
+            </div>
+          </sc-if>
+          <sc-if value="{{cvSecKin}}">
+            <label class="field"><span>Ближайший родственник (Next of kin)</span><input type="text" value="{{prof.kinName}}" onChange="{{setKinName}}" placeholder="IVANOVA ANNA"></label>
+            <div class="two">
+              <label class="field"><span>Кем приходится</span><input type="text" value="{{prof.kinRel}}" onChange="{{setKinRel}}" placeholder="Wife"></label>
+              <label class="field"><span>Телефон родственника</span><input type="tel" value="{{prof.kinPhone}}" onChange="{{setKinPhone}}" placeholder="+7 900 000-00-00"></label>
+            </div>
+            <label class="field"><span>Учебное заведение</span><input type="text" value="{{prof.eduName}}" onChange="{{setEduName}}" placeholder="Admiral Ushakov Maritime State University"></label>
+            <div class="two">
+              <label class="field"><span>Годы учёбы</span><input type="text" value="{{prof.eduYears}}" onChange="{{setEduYears}}" placeholder="2008–2013"></label>
+              <label class="field"><span>Специальность</span><input type="text" value="{{prof.eduSpec}}" onChange="{{setEduSpec}}" placeholder="Navigation"></label>
+            </div>
+            <label class="field"><span>Рекомендации (компания, капитан, контакт)</span><textarea value="{{prof.refs}}" onChange="{{setRefs}}" placeholder="Capt. Petrov, MV Baltic Star, +7 900 …"></textarea></label>
+          </sc-if>
+        </div>
+        <div class="cv-wrap">
+          <div class="cv-paper" style="{{cvZoom}}">
+            <div class="cv-head">
+              <div><div style="font-size: 9px; letter-spacing: 0.16em; color: #888">SEAFARER'S APPLICATION FORM</div><div class="n">{{cvName}}</div><div class="r">Position applied for: {{cvRank}}</div><div style="margin-top: 4px">Available from: <b>{{cvAvail}}</b> &#160;·&#160; Expected salary: <b>{{cvSalary}}</b></div></div>
+              <sc-if value="{{cvHasPhoto}}"><img class="cv-photo" src="{{cvPhoto}}" alt=""></sc-if>
+            </div>
+            <h4>PERSONAL DETAILS</h4>
+            <div class="cv-kv">
+              <b>Date of birth</b><span>{{cvDob}}</span><b>Place of birth</b><span>{{cvPob}}</span>
+              <b>Citizenship</b><span>{{cvCitizen}}</span><b>Marital status</b><span>{{cvMarital}}</span>
+              <b>Address</b><span>{{cvAddress}}</span><b>Nearest airport</b><span>{{cvAirport}}</span>
+              <b>Phone</b><span>{{cvPhone}}</span><b>E-mail</b><span>{{cvEmail}}</span>
+              <b>Height / weight</b><span>{{cvHeight}} / {{cvWeight}}</span><b>Overall / shoes</b><span>{{cvOverall}} / {{cvShoes}}</span>
+              <b>English</b><span>{{cvEnglish}}</span><b>Marlins / CES</b><span>{{cvMarlins}}</span>
+              <b>Next of kin</b><span>{{cvKin}}</span><b>Total sea service</b><span><b style="color: #1F2A44">{{cvTotal}}</b></span>
+            </div>
+            <h4>EDUCATION</h4><div>{{cvEdu}}</div>
+            <sc-if value="{{cvHasNote}}"><h4>SUMMARY</h4><div>{{cvNote}}</div></sc-if>
+            <sc-for list="{{cvSects}}" as="sec">
+              <h4>{{sec.title}}</h4>
+              <div class="cv-t cv-docs"><div class="cv-r cv-h"><div>Document</div><div>Number</div><div>Issued</div><div>Valid until</div></div>
+                <sc-for list="{{sec.rows}}" as="d"><div class="cv-r"><div>{{d.name}}</div><div>{{d.number}}</div><div>{{d.issued}}</div><div>{{d.until}}</div></div></sc-for></div>
+            </sc-for>
+            <h4>SEA SERVICE</h4>
+            <sc-if value="{{cvHasSea}}">
+              <div class="cv-t cv-sea"><div class="cv-r cv-h"><div>Vessel / IMO</div><div>Type</div><div>Flag</div><div>GT / DWT</div><div>Main engine, kW</div><div>Rank</div><div>Company</div><div>From</div><div>To</div><div>Period</div></div>
+                <sc-for list="{{cvSea}}" as="c"><div class="cv-r"><div><b>{{c.vessel}}</b><br><span style="color: #777">{{c.imo}}</span></div><div>{{c.type}}</div><div>{{c.flag}}</div><div>{{c.gtdwt}}</div><div>{{c.eng}}</div><div>{{c.rank}}</div><div>{{c.company}}</div><div>{{c.from}}</div><div>{{c.to}}</div><div>{{c.dur}}</div></div></sc-for></div>
+            </sc-if>
+            <sc-if value="{{cvHasRefs}}"><h4>REFERENCES</h4><div style="white-space: pre-line">{{cvRefs}}</div></sc-if>
+            <div class="cv-decl">I hereby declare that the information given above is true and correct to the best of my knowledge.</div>
+            <div class="cv-foot"><span>Date: {{cvDate}}</span><span>Signature: ____________________</span></div>
+          </div>
+          <div class="cv-annex"><sc-for list="{{annex}}" as="a"><div class="pg"><div class="cap">{{a.cap}}</div><img src="{{a.url}}" alt=""></div></sc-for></div>
+        </div>
+        <button class="row tap no-print" style="border: 0; background: transparent; padding: 0; text-align: left" onClick="{{toggleScans}}"><span class="check" style="background: {{scansBg}}">{{scansMark}}</span><span class="small">Приложить сканы всех документов после резюме (один PDF для крюинга)</span></button>
+        <button class="btn gold wide no-print" onClick="{{printCv}}">{{cvBtn}}</button>
+        <div class="small muted no-print" style="text-align: center">В окне печати выбери «Сохранить как PDF», затем отправь файл в крюинговую компанию.</div>
+      </sc-if>
+
+      <!-- ===== Настройки ===== -->
+      <sc-if value="{{isMore}}">
+        <div class="card">
+          <h3>Полная версия</h3>
+          <sc-if value="{{pro}}"><div class="row"><span style="font-size: 26px">⭐</span><div class="grow"><div style="font-weight: 800">Полная версия активирована</div><div class="small muted">Документы и контракты без ограничений, резюме в PDF</div></div></div></sc-if>
+          <sc-if value="{{notPro}}">
+            <div style="font-weight: 800; font-size: 17px">{{price}} разово, навсегда</div>
+            <div class="small muted" style="margin-top: 4px">Без ограничений на документы и контракты, резюме CV в PDF. Бесплатно: 3 документа и 2 контракта.</div>
+            <div class="small" style="margin-top: 14px; font-weight: 800">1. Код твоего телефона</div>
+            <div class="row" style="margin-top: 6px"><span class="code grow">{{deviceId}}</span><button class="btn" style="height: 38px; font-size: 13px" onClick="{{copyDev}}">Копировать</button></div>
+            <div class="small" style="margin-top: 14px; font-weight: 800">2. Напиши нам и оплати</div>
+            <a class="btn" href="{{mailHref}}" style="display: flex; align-items: center; justify-content: center; text-decoration: none; margin-top: 6px">Написать на {{support}}</a>
+            <div class="small" style="margin-top: 14px; font-weight: 800">3. Вставь код активации из письма</div>
+            <label class="field" style="margin-top: 6px"><input type="text" value="{{codeInput}}" onChange="{{setCode}}" placeholder="AZG…" autocapitalize="characters" spellcheck="false"></label>
+            <button class="row tap" style="margin-top: 12px; border: 0; background: transparent; padding: 0; text-align: left" onClick="{{toggleAgree}}"><span class="check" style="background: {{agreeBg}}">{{agreeMark}}</span><span class="small">Принимаю <a href="https://azimuthapp.github.io/docs/oferta.html" target="_blank" style="color: var(--gold)">договор-оферту</a> и политику обработки данных</span></button>
+            <button class="btn gold wide" style="margin-top: 12px" onClick="{{activate}}">Активировать</button>
+            <sc-if value="{{codeMsg}}"><div class="small" style="margin-top: 8px; color: {{codeColor}}">{{codeMsg}}</div></sc-if>
+          </sc-if>
+        </div>
+        <div class="card">
+          <h3>Напоминания</h3>
+          <button class="row tap" style="width: 100%; border: 0; background: transparent; padding: 6px 0; text-align: left" onClick="{{flip0}}"><span class="grow"><b>Сроки документов</b><br><span class="small muted">За 90, 30 и 7 дней и в день окончания</span></span><span class="switch" style="background: {{sw0.track}}"><i style="left: {{sw0.knob}}"></i></span></button>
+          <button class="row tap" style="width: 100%; border: 0; background: transparent; padding: 6px 0; text-align: left; margin-top: 6px" onClick="{{flip1}}"><span class="grow"><b>Конец контракта</b><br><span class="small muted">За 30, 7 и 1 день до списания</span></span><span class="switch" style="background: {{sw1.track}}"><i style="left: {{sw1.knob}}"></i></span></button>
+          <div class="small muted" style="margin-top: 8px">Уведомления приходят в Android-приложении. На iPhone в браузере их нет: проверяй главный экран.</div>
+        </div>
+        <div class="card">
+          <h3>Копия данных</h3>
+          <div class="small muted">Всё хранится только на этом телефоне. Сохраняй копию (вместе с фото документов) в облако или на компьютер, чтобы не потерять данные при смене телефона.</div>
+          <div class="two" style="margin-top: 12px">
+            <button class="btn" onClick="{{exportBackup}}">Сохранить копию</button>
+            <label class="btn" style="display: flex; align-items: center; justify-content: center; position: relative">Восстановить<input type="file" accept="application/json,.json" onChange="{{importBackup}}" style="position: absolute; inset: 0; opacity: 0; width: 100%"></label>
+          </div>
+        </div>
+        <div class="card small">
+          <div style="font-weight: 800">{{appName}} {{version}}</div>
+          <div class="muted" style="margin-top: 4px">Часть экосистемы AZIMUTH для моряков. Поддержка: {{support}}</div>
+          <div class="muted" style="margin-top: 4px">Расчёт стажа справочный. Официальный стаж подтверждают справки о плавании и записи в мореходной книжке.</div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <div class="nav">
+    <sc-for list="{{tabBar}}" as="t">
+      <button onClick="{{t.pick}}" aria-current="{{t.cur}}" style="color: {{t.color}}; font-weight: {{t.weight}}">
+        <span class="pill" style="background: {{t.pill}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.icon}}"></path></svg></span>
+        <span>{{t.label}}</span>
+        <sc-if value="{{t.badge}}"><span class="badge"></span></sc-if>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- ===== Документ ===== -->
+  <sc-if value="{{edDocOpen}}">
+    <div class="sheet-bg">
+      <div class="sheet">
+        <div class="row"><h2>{{edDocTitle}}</h2><button class="icon-btn" onClick="{{closeDoc}}" aria-label="Закрыть">✕</button></div>
+        <sc-if value="{{hasSheetNote}}"><div class="note" style="margin-top: 12px">{{sheetNote}}</div></sc-if>
+        <sc-if value="{{edScanOk}}"><div class="ok-banner">Распознано автоматически. Проверь поля и поправь, если нужно.</div></sc-if>
+        <sc-if value="{{edScanNone}}"><div class="warn-banner">Не удалось уверенно распознать текст. Заполни поля вручную, фото уже прикреплено.</div></sc-if>
+        <label class="field"><span>Тип документа</span><select value="{{ed.type}}" onChange="{{setDocType}}"><sc-for list="{{docTypes}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+        <sc-if value="{{edNeedTitle}}"><label class="field"><span>Название</span><input type="text" value="{{ed.title}}" onChange="{{setDocTitle}}" placeholder="Например, виза C1/D"></label></sc-if>
+        <label class="field"><span>Название по-русски</span><input type="text" value="{{ed.titleRu}}" onChange="{{setDocRu}}" placeholder="{{edDefRu}}"></label>
+        <label class="field"><span>Название по-английски (для резюме)</span><input type="text" value="{{ed.titleEn}}" onChange="{{setDocEn}}" placeholder="{{edDefEn}}"></label>
+        <label class="field"><span>Номер</span><input type="text" value="{{ed.number}}" onChange="{{setDocNum}}" placeholder="Номер документа"></label>
+        <div class="two">
+          <label class="field"><span>Дата выдачи</span><input type="date" value="{{ed.issued}}" onChange="{{setDocIssued}}"></label>
+          <label class="field"><span>Действует до</span><input type="date" value="{{ed.until}}" onChange="{{setDocUntil}}"></label>
+        </div>
+        <div class="quick"><span class="small muted" style="align-self: center">Срок от даты выдачи:</span><button onClick="{{q1}}">1 год</button><button onClick="{{q2}}">2 года</button><button onClick="{{q5}}">5 лет</button><button onClick="{{q10}}">10 лет</button><button onClick="{{noUntil}}">бессрочно</button></div>
+        <div class="small" style="margin-top: 8px; font-weight: 700; color: var(--gold)">{{edUntilHint}}</div>
+        <div class="field"><span>Фото документа</span>
+          <div class="photos">
+            <sc-for list="{{edPhotos}}" as="p"><div class="p"><img src="{{p.url}}" alt="" onClick="{{p.open}}"><button class="x" onClick="{{p.del}}" aria-label="Убрать фото">✕</button></div></sc-for>
+            <label class="add-photo">📷<br>Добавить<input type="file" accept="image/*" multiple="multiple" onChange="{{addDocPhoto}}"></label>
+          </div>
+        </div>
+        <label class="field"><span>Заметка</span><textarea value="{{ed.note}}" onChange="{{setDocNote}}" placeholder="Где продлевать, сколько стоит…"></textarea></label>
+        <div class="row" style="margin-top: 16px">
+          <sc-if value="{{edIsOld}}"><button class="btn danger" onClick="{{delDoc}}">{{delDocLabel}}</button></sc-if>
+          <button class="btn gold grow" onClick="{{saveDoc}}">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== Контракт ===== -->
+  <sc-if value="{{edConOpen}}">
+    <div class="sheet-bg">
+      <div class="sheet">
+        <div class="row"><h2>{{edConTitle}}</h2><button class="icon-btn" onClick="{{closeCon}}" aria-label="Закрыть">✕</button></div>
+        <sc-if value="{{hasSheetNote}}"><div class="note" style="margin-top: 12px">{{sheetNote}}</div></sc-if>
+        <label class="field"><span>Судно</span><input type="text" value="{{ec.vessel}}" onChange="{{setConVessel}}" placeholder="MV OCEAN STAR"></label>
+        <div class="two">
+          <label class="field"><span>Тип судна</span><select value="{{ec.vtype}}" onChange="{{setConType}}"><sc-for list="{{vtypes}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+          <label class="field"><span>Флаг</span><input type="text" value="{{ec.flag}}" onChange="{{setConFlag}}" placeholder="Liberia"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Валовая вместимость, GT</span><input type="text" inputmode="numeric" value="{{ec.gt}}" onChange="{{setConGt}}" placeholder="32000"></label>
+          <label class="field"><span>Дедвейт, DWT</span><input type="text" inputmode="numeric" value="{{ec.dwt}}" onChange="{{setConDwt}}" placeholder="56000"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Главный двигатель</span><input type="text" value="{{ec.engine}}" onChange="{{setConEngine}}" placeholder="MAN B&amp;W 6S50MC-C"></label>
+          <label class="field"><span>Мощность ГД, кВт</span><input type="text" inputmode="numeric" value="{{ec.kw}}" onChange="{{setConKw}}" placeholder="9480"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>IMO</span><input type="text" inputmode="numeric" value="{{ec.imo}}" onChange="{{setConImo}}" placeholder="9312456"></label>
+          <span></span>
+        </div>
+        <div class="two">
+          <label class="field"><span>Должность</span><select value="{{ec.rank}}" onChange="{{setConRank}}"><sc-for list="{{ranks}}" as="o"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></label>
+          <label class="field"><span>Компания / крюинг</span><input type="text" value="{{ec.company}}" onChange="{{setConCompany}}" placeholder="Компания"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>Посадка на судно</span><input type="date" value="{{ec.from}}" onChange="{{setConFrom}}"></label>
+          <label class="field"><span>Списание (пусто — на борту)</span><input type="date" value="{{ec.to}}" onChange="{{setConTo}}"></label>
+        </div>
+        <div class="small" style="margin-top: 10px; font-weight: 700; color: var(--gold)">{{conDur}}</div>
+        <sc-if value="{{ecPhotos.length}}"><div class="field"><span>Справка о плавании</span><div class="photos"><sc-for list="{{ecPhotos}}" as="p"><div class="p"><img src="{{p.url}}" alt="" onClick="{{p.open}}"></div></sc-for></div></div></sc-if>
+        <div class="row" style="margin-top: 16px">
+          <sc-if value="{{ecIsOld}}"><button class="btn danger" onClick="{{delCon}}">{{delConLabel}}</button></sc-if>
+          <button class="btn gold grow" onClick="{{saveCon}}">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{scanBusy}}">
+    <div class="busy"><div class="box"><div class="scanner"><i></i></div><div style="font-weight: 800; font-size: 17px">{{scanLabel}}</div><div class="bar" style="margin-top: 14px; background: rgba(255,255,255,0.12)"><i style="width: {{scanPct}}"></i></div><div class="small" style="margin-top: 10px; opacity: 0.7">Без интернета, прямо на телефоне</div></div></div>
+  </sc-if>
+  <sc-if value="{{scanSea}}">
+    <div class="sheet-bg">
+      <div class="sheet">
+        <div class="row"><h2>Справка о плавании</h2><button class="icon-btn" onClick="{{scanClose}}" aria-label="Закрыть">✕</button></div>
+        <sc-if value="{{scanEmpty}}"><div class="warn-banner">Периоды работы не нашлись. Внеси контракт вручную, фото справки прикреплю к нему.</div></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+          <sc-for list="{{scanItems}}" as="c">
+            <button class="con tap row" style="align-items: flex-start" onClick="{{c.flip}}">
+              <span class="check" style="background: {{c.bg}}; margin-top: 2px">{{c.mark}}</span>
+              <div class="grow"><div class="v">{{c.vessel}}</div><div class="small muted">{{c.meta}}</div><div class="small" style="margin-top: 6px; font-weight: 700">{{c.rank}}</div><div class="row small"><span class="grow muted">{{c.dates}}</span><b style="color: var(--gold)">{{c.dur}}</b></div></div>
+            </button>
+          </sc-for>
+        </div>
+        <div class="small muted" style="margin-top: 10px">Распознано автоматически. После добавления проверь каждый контракт во вкладке «Стаж».</div>
+        <sc-if value="{{scanAddLabel}}"><button class="btn gold wide" style="margin-top: 14px" onClick="{{scanAdd}}">{{scanAddLabel}}</button></sc-if>
+        <button class="btn wide" style="margin-top: 8px" onClick="{{scanManual}}">Внести вручную</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{viewerOpen}}"><div class="viewer" onClick="{{closeViewer}}"><img src="{{viewerUrl}}" alt=""></div></sc-if>
+
+  <sc-if value="{{lockOpen}}">
+    <div class="sheet-bg">
+      <div class="sheet" style="text-align: center">
+        <div style="font-size: 40px">🔒</div>
+        <h2 style="margin-top: 6px">Полная версия</h2>
+        <div class="muted" style="margin-top: 8px">{{lockText}} Полная версия за {{price}} разово снимает все ограничения.</div>
+        <button class="btn gold wide" style="margin-top: 16px" onClick="{{lockGo}}">Как получить</button>
+        <button class="btn wide" style="margin-top: 8px" onClick="{{closeLock}}">Позже</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showOb}}">
+    <div class="ob">
+      <div class="in">
+        <div class="logo">AZIMUTH</div>
+        <div style="font-weight: 800; font-size: 18px; margin-top: 4px">Документы и стаж моряка</div>
+        <div class="feat"><span class="i">🪪</span><div><b>Документы под рукой</b><div class="small muted">Фото сертификатов и сроки. Напомним о продлении за 3 месяца.</div></div></div>
+        <div class="feat"><span class="i">⚓</span><div><b>Морской стаж</b><div class="small muted">Посчитаем по контрактам и подскажем, хватает ли для подтверждения диплома.</div></div></div>
+        <div class="feat"><span class="i">📄</span><div><b>Резюме для крюинга</b><div class="small muted">Готовый CV на английском в PDF за минуту.</div></div></div>
+        <div class="feat"><span class="i">📴</span><div><b>Без интернета</b><div class="small muted">Всё хранится только на телефоне.</div></div></div>
+        <label class="field" style="text-align: left; margin-top: 20px"><span>Твоя должность</span><select value="{{prof.rank}}" onChange="{{setProfRank}}"><option value="">Выбрать позже</option><sc-for list="{{obRanks}}" as="r"><option value="{{r.v}}">{{r.label}}</option></sc-for></select></label>
+        <button class="btn gold wide" style="margin-top: 18px" onClick="{{obDone}}">Начать</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<script src="nacl-fast.min.js"></script>
+<script src="native.js"></script>
+<script src="vendor/tesseract/tesseract.min.js"></script>
+<script src="scan.js"></script>
+<script src="runtime.js"></script>
+<script>
+// AZIMUTH Crew — документы и морской стаж моряка. Всё хранится на телефоне, без интернета.
+// Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
+
+const APP_NAME = 'AZIMUTH Crew';
+const APP_VERSION = '1.0.0';
+const PRICE = '349 ₽';
+const SUPPORT = 'azimuthseahelp@yandex.ru';
+const SAVE_KEY = 'crew-save-v1';
+const FREE_DOCS = 3, FREE_CONTRACTS = 2;
+const DAY = 86400000;
+
+const DOC_TYPES = [
+  ['seaman_id', 'Паспорт моряка', "Seafarer's identity document"],
+  ['seaman_book', 'Мореходная книжка', "Seaman's book"],
+  ['passport', 'Загранпаспорт', 'International passport'],
+  ['coc', 'Диплом (CoC)', 'Certificate of Competency'],
+  ['endorsement', 'Подтверждение диплома', 'Endorsement'],
+  ['bst', 'Начальная подготовка (Basic Safety)', 'Basic Safety Training'],
+  ['pscrb', 'Шлюпки и плоты (PSCRB)', 'Proficiency in Survival Craft'],
+  ['aff', 'Борьба с пожаром (AFF)', 'Advanced Fire Fighting'],
+  ['mfa', 'Медицинская помощь (MFA)', 'Medical First Aid'],
+  ['mcare', 'Медицинский уход (Medical Care)', 'Medical Care'],
+  ['security', 'Охрана судна (SSO / SDSD / SAT)', 'Ship Security'],
+  ['gmdss', 'ГМССБ (GOC / ROC)', 'GMDSS GOC / ROC'],
+  ['ecdis', 'ЭКНИС (ECDIS)', 'ECDIS'],
+  ['brm', 'BRM / ERM', 'Bridge / Engine Resource Management'],
+  ['tanker', 'Танкерные (OIL / CHEM / GAS)', 'Tanker endorsement'],
+  ['hv', 'Высокое напряжение (HV)', 'High Voltage'],
+  ['medical', 'Медкомиссия', 'Medical certificate'],
+  ['yellow', 'Прививки (жёлтая книжка)', 'Yellow fever vaccination'],
+  ['visa', 'Виза', 'Visa'],
+  ['other', 'Другое', 'Other']
+];
+const RANKS = [
+  ['master', 'Капитан', 'Master'], ['co', 'Старший помощник', 'Chief Officer'], ['2o', '2-й помощник', '2nd Officer'], ['3o', '3-й помощник', '3rd Officer'],
+  ['dcadet', 'Курсант (палуба)', 'Deck Cadet'], ['bosun', 'Боцман', 'Bosun'], ['ab', 'Матрос 1 кл.', 'AB'], ['os', 'Матрос 2 кл.', 'OS'],
+  ['ce', 'Старший механик', 'Chief Engineer'], ['2e', '2-й механик', '2nd Engineer'], ['3e', '3-й механик', '3rd Engineer'], ['4e', '4-й механик', '4th Engineer'],
+  ['ecadet', 'Курсант (машина)', 'Engine Cadet'], ['eto', 'Электромеханик (ETO)', 'ETO'], ['fitter', 'Моторист-сварщик', 'Fitter'], ['motorman', 'Моторист', 'Motorman'],
+  ['oiler', 'Моторист 2 кл.', 'Oiler'], ['cook', 'Повар', 'Cook'], ['steward', 'Буфетчик', 'Steward'], ['other', 'Другая', 'Other']
+];
+const VTYPES = [
+  ['bulk', 'Балкер', 'Bulk carrier'], ['container', 'Контейнеровоз', 'Container ship'], ['general', 'Генгруз', 'General cargo'],
+  ['oil', 'Нефтяной танкер', 'Oil tanker'], ['chem', 'Химовоз', 'Chemical tanker'], ['gas', 'Газовоз', 'LPG / LNG carrier'],
+  ['roro', 'Ро-ро / автовоз', 'Ro-Ro / PCTC'], ['reefer', 'Рефрижератор', 'Reefer'], ['passenger', 'Пассажирское', 'Passenger'],
+  ['offshore', 'Оффшор (PSV/AHTS)', 'Offshore'], ['tug', 'Буксир', 'Tug'], ['fishing', 'Рыболовное', 'Fishing'], ['other', 'Другое', 'Other']
+];
+const ENGLISH = ['', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Advanced', 'Fluent'];
+const nameOf = (list, k, en) => { const x = list.find((r) => r[0] === k); return x ? x[en ? 2 : 1] : ''; };
+
+const p2 = (n) => String(n).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+const parse = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const ru = (s) => { const d = parse(s); return d ? p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() : ''; };
+const plural = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y === 1 ? a : y >= 2 && y <= 4 ? b : c; };
+const daysW = (n) => n + ' ' + plural(n, 'день', 'дня', 'дней');
+const today0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const diffDays = (a, b) => Math.round((b - a) / DAY);
+// стаж в виде «1 г 4 мес 12 дн» (месяц = 30 дней, год = 365 дней, как в справках о стаже)
+const ymdText = (days) => {
+  const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), d = days % 365 % 30;
+  const out = [];
+  if (y) out.push(y + ' ' + plural(y, 'год', 'года', 'лет'));
+  if (m) out.push(m + ' мес');
+  if (d || !out.length) out.push(d + ' ' + plural(d, 'день', 'дня', 'дней'));
+  return out.join(' ');
+};
+const ymdEn = (days) => { const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), d = days % 365 % 30; return (y ? y + 'y ' : '') + (m ? m + 'm ' : '') + d + 'd'; };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'home', theme: 'dark', onboarded: false, obStep: 0,
+      profile: { name: '', rank: '', dob: '', pob: '', citizenship: 'Russia', marital: '', phone: '', email: '', city: '', address: '', airport: '', english: '', marlins: '', available: '', salary: '',
+        height: '', weight: '', overall: '', shoes: '', kinName: '', kinRel: '', kinPhone: '', eduName: '', eduYears: '', eduSpec: '', refs: '', note: '', photo: '' },
+      docs: [], contracts: [], remind: [true, true],
+      pro: false, rawId: (() => { const a = '0123456789abcdef'; let s = ''; for (let i = 0; i < 16; i++) s += a.charAt(Math.floor(Math.random() * 16)); return s; })(),
+      devCode: 'AN-…', codeInput: '', codeMsg: '', codeOk: false, agree: false,
+      edDoc: null, edCon: null, scan: null, withScans: true, cvOpen: 'main', viewer: '', del: '', note: '', docFilter: 'all', sort: 'until', photos: {}, lock: ''
+    };
+    this.loaded = false;
+  }
+  saveKeys() { return ['theme', 'onboarded', 'profile', 'docs', 'contracts', 'remind', 'pro', 'rawId', 'withScans']; }
+  componentDidMount() {
+    try { const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (d && typeof d === 'object') this.saveKeys().forEach((k) => { if (d[k] !== undefined && d[k] !== null) this.state[k] = d[k]; }); } catch (e) {}
+    { const nid = window.AzimuthDeviceId && window.AzimuthDeviceId(); if (nid) this.state.rawId = nid; }
+    this.makeDeviceCode();
+    const set = this.setState.bind(this);
+    this.setState = (p, cb) => { set(p, cb); if (this.loaded) this.persist(); };
+    this.loaded = true;
+    this.loadPhotos();
+    this.timer = setInterval(() => { const d = ymd(new Date()); if (d !== this.day) { this.day = d; this.forceUpdate(); } }, 30000);
+    this.day = ymd(new Date());
+    window.addEventListener('resize', () => { clearTimeout(this.rz); this.rz = setTimeout(() => this.forceUpdate(), 150); });
+    this.forceUpdate();
+  }
+  persist() {
+    clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => { try { const d = {}; this.saveKeys().forEach((k) => { d[k] = this.state[k]; }); localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {} }, 300);
+  }
+  // ===== фото документов: IndexedDB, на телефоне =====
+  idb() {
+    if (!this.dbp) this.dbp = new Promise((res, rej) => { try { const r = indexedDB.open('crew-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
+    return this.dbp;
+  }
+  idbPut(k, v) { return this.idb().then((db) => new Promise((res, rej) => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error); })); }
+  idbGet(k) { return this.idb().then((db) => new Promise((res) => { const q = db.transaction('p').objectStore('p').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); })).catch(() => null); }
+  idbDel(k) { return this.idb().then((db) => new Promise((res) => { const tx = db.transaction('p', 'readwrite'); tx.objectStore('p').delete(k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); })).catch(() => false); }
+  shrink(file, max) {
+    return new Promise((res) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob((b) => res(b || file), 'image/jpeg', 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+      img.src = url;
+    });
+  }
+  loadPhotos() {
+    const ph = {};
+    const all = this.state.docs.concat(this.state.contracts).flatMap((d) => d.pids || []); if (this.state.profile.photo) all.push(this.state.profile.photo);
+    Promise.all(Array.from(new Set(all)).map((pid) => this.idbGet(pid).then((b) => { if (b) ph[pid] = URL.createObjectURL(b); }))).then(() => this.setState({ photos: { ...this.state.photos, ...ph } }));
+  }
+  blobToData(b) { return new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(''); r.readAsDataURL(b); }); }
+  async exportBackup() {
+    try {
+      const data = {}; this.saveKeys().forEach((k) => { data[k] = this.state[k]; });
+      const files = {};
+      const all = this.state.docs.concat(this.state.contracts).flatMap((d) => d.pids || []); if (this.state.profile.photo) all.push(this.state.profile.photo);
+      for (const pid of new Set(all)) { const b = await this.idbGet(pid); if (b) files[pid] = await this.blobToData(b); }
+      const blob = new Blob([JSON.stringify({ app: 'azimuth-crew', v: 1, at: new Date().toISOString(), data, files })], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'azimuth-crew-' + ymd(new Date()) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      this.setState({ note: 'Копия сохранена в файл ' + a.download + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.' });
+    } catch (e) { this.setState({ note: 'Не получилось сохранить копию. Попробуй ещё раз.' }); }
+  }
+  importBackup(e) {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      try {
+        const j = JSON.parse(r.result);
+        if (!j || j.app !== 'azimuth-crew' || !j.data) throw new Error('bad');
+        for (const id of Object.keys(j.files || {})) { const blob = await (await fetch(j.files[id])).blob(); await this.idbPut(id, blob); }
+        const patch = {}; this.saveKeys().forEach((k) => { if (j.data[k] !== undefined && k !== 'rawId' && k !== 'pro') patch[k] = j.data[k]; });
+        this.setState({ ...patch, note: 'Данные восстановлены из копии от ' + ru(String(j.at || '').slice(0, 10)) + '.' });
+        setTimeout(() => this.loadPhotos(), 50);
+      } catch (err) { this.setState({ note: 'Это не файл копии ' + APP_NAME + '.' }); }
+    };
+    r.readAsText(f); e.target.value = '';
+  }
+
+  // ===== расчёты =====
+  docStatus(d, now, hz) {
+    const u = parse(d.until);
+    if (!u) return { key: 'none', label: 'Бессрочный', short: 'бессрочно', color: 'var(--muted)', left: Infinity };
+    const left = diffDays(now, u);
+    if (left < 0) return { key: 'expired', label: 'Истёк ' + ru(d.until), short: 'истёк', color: 'var(--red)', left };
+    if (left === 0) return { key: 'soon', label: 'Истекает сегодня', short: 'сегодня', color: 'var(--red)', left };
+    if (left <= 90) return { key: 'soon', label: 'Осталось ' + daysW(left), short: daysW(left), color: 'var(--orange)', left };
+    if (hz && u < hz.d) return { key: 'contract', label: (hz.on ? 'Истечёт до конца контракта: ' : 'Истечёт во время следующего рейса: ') + ru(d.until), short: 'на рейсе', color: 'var(--orange)', left };
+    const m = Math.floor(left / 30.4);
+    return { key: 'ok', label: 'Действует до ' + ru(d.until), short: m >= 12 ? Math.floor(m / 12) + ' ' + plural(Math.floor(m / 12), 'год', 'года', 'лет') + (m % 12 ? ' ' + (m % 12) + ' мес' : '') : m + ' мес', color: 'var(--green)', left };
+  }
+  conDays(c, now) {
+    const a = parse(c.from); if (!a) return 0;
+    let b = parse(c.to); if (!b || b > now) b = now;
+    return b < a ? 0 : diffDays(a, b) + 1;
+  }
+  clipDays(c, from, now) {
+    const a0 = parse(c.from); if (!a0) return 0;
+    let b = parse(c.to); if (!b || b > now) b = now;
+    const a = a0 < from ? from : a0;
+    return b < a ? 0 : diffDays(a, b) + 1;
+  }
+  seaStats(now) {
+    const cs = this.state.contracts;
+    const total = cs.reduce((s, c) => s + this.conDays(c, now), 0);
+    const y5 = new Date(now.getFullYear() - 5, now.getMonth(), now.getDate() + 1), m6 = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate() + 1);
+    const last5 = cs.reduce((s, c) => s + this.clipDays(c, y5, now), 0), last6m = cs.reduce((s, c) => s + this.clipDays(c, m6, now), 0);
+    const group = (key, list) => { const m = {}; cs.forEach((c) => { const k = c[key] || 'other'; m[k] = (m[k] || 0) + this.conDays(c, now); }); return Object.keys(m).map((k) => ({ k, name: nameOf(list, k) || 'Не указано', days: m[k] })).sort((a, b) => b.days - a.days); };
+    const cur = cs.find((c) => { const a = parse(c.from), b = parse(c.to); return a && a <= now && (!b || b >= now); }) || null;
+    let lastOff = null; cs.forEach((c) => { const b = parse(c.to); if (b && b < now && (!lastOff || b > lastOff)) lastOff = b; });
+    return { total, last5, last6m, byRank: group('rank', RANKS), byType: group('vtype', VTYPES), cur, lastOff };
+  }
+  // ===== загрузка и распознавание PDF / фото =====
+  async importFiles(e, kind) {
+    const files = Array.from((e.target && e.target.files) || []); if (e.target) e.target.value = '';
+    if (!files.length) return;
+    if (kind !== 'seatime' && !this.canAddDoc()) { this.setState({ lock: 'doc' }); return; }
+    if (!window.CrewScan) { this.setState({ note: 'Модуль распознавания не загрузился. Перезапусти приложение.' }); return; }
+    const label = { pdf: 'Читаю PDF…', ocr: 'Распознаю текст…', 'loading tesseract core': 'Готовлю распознавание…', 'initializing api': 'Готовлю распознавание…', 'loading language traineddata': 'Загружаю словари…', 'recognizing text': 'Распознаю текст…' };
+    this.setState({ scan: { stage: 'reading', pct: 0, label: 'Открываю файл…' } });
+    try {
+      let text = ''; const pids = [], ph = { ...this.state.photos };
+      const list = files.filter((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name)).length ? [files.find((f) => /pdf/i.test(f.type) || /\.pdf$/i.test(f.name))] : files.slice(0, 6);
+      for (let i = 0; i < list.length; i++) {
+        const r = await window.CrewScan.read(list[i], (st, pr) => this.setState({ scan: { stage: 'reading', pct: Math.round(((i + (pr || 0)) / list.length) * 100), label: label[st] || 'Распознаю…' } }));
+        text += r.text + '\n';
+        for (let j = 0; j < r.pages.length; j++) { const pid = 'd' + Date.now() + '-' + i + '-' + j + '-' + Math.floor(Math.random() * 1e6); await this.idbPut(pid, r.pages[j]); pids.push(pid); ph[pid] = URL.createObjectURL(r.pages[j]); }
+      }
+      const res = window.CrewScan.parse(text);
+      this.lastScanText = text;
+      if (kind === 'seatime' || (res.type === 'seatime' && res.contracts.length)) {
+        const items = res.contracts.map((c, i) => ({ ...c, id: 'sc' + i, on: true }));
+        this.setState({ photos: ph, scan: { stage: 'seatime', items, pids, empty: !items.length } });
+        return;
+      }
+      const empty = !res.until && !res.issued && !res.number && res.type === 'other';
+      this.setState({ photos: ph, scan: null, edDoc: { id: '', type: res.type === 'seatime' ? 'other' : res.type, title: '', titleRu: res.titleRu, titleEn: res.titleEn, number: res.number, issued: res.issued, until: res.until, note: '', pids, scanned: empty ? 'none' : 'ok' } });
+    } catch (err) {
+      console.error(err);
+      this.setState({ scan: null, note: 'Не получилось прочитать файл. Попробуй другое фото: ровно, при хорошем свете, документ целиком в кадре.' });
+    }
+  }
+  translit(x) {
+    const T = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: 'ie', ы: 'y', ь: '', э: 'e', ю: 'iu', я: 'ia' };
+    return String(x || '').replace(/[а-яё]/gi, (c) => { const l = c.toLowerCase(), r = T[l] || ''; return c === l ? r : r.charAt(0).toUpperCase() + r.slice(1); });
+  }
+  // Срок, до которого документ должен действовать: конец текущего контракта или, на берегу, следующий рейс (~6 мес. от готовности)
+  horizon(now) {
+    const sea = this.seaStats(now);
+    if (sea.cur && parse(sea.cur.to)) return { d: parse(sea.cur.to), on: true };
+    const a = parse(this.state.profile.available);
+    if (a && a >= now) return { d: new Date(a.getFullYear(), a.getMonth() + 6, a.getDate()), on: false };
+    return null;
+  }
+  canAddDoc() { return this.state.pro || this.state.docs.length < FREE_DOCS; }
+  canAddCon() { return this.state.pro || this.state.contracts.length < FREE_CONTRACTS; }
+  printCv() {
+    if (!this.state.pro) { this.setState({ lock: 'cv' }); return; }
+    try { if (window.AzimuthNative && window.AzimuthNative.print) { window.AzimuthNative.print(); return; } } catch (e) {}
+    window.print();
+  }
+  b32enc(bytes) { const A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; let n = 0, bits = 0, out = ''; for (const x of bytes) { n = ((n << 8) | x) & 0xffff; bits += 8; while (bits >= 5) { bits -= 5; out += A[(n >> bits) & 31]; } } if (bits) out += A[(n << (5 - bits)) & 31]; return out; }
+  b32dec(s) { const A = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; s = s.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1'); let n = 0, bits = 0; const out = []; for (const ch of s) { const v = A.indexOf(ch); if (v < 0) return null; n = ((n << 5) | v) & 0xffff; bits += 5; if (bits >= 8) { bits -= 8; out.push((n >> bits) & 255); } } return new Uint8Array(out); }
+  makeDeviceCode() {
+    const plat = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'IP' : 'AN';
+    try {
+      crypto.subtle.digest('SHA-512', new TextEncoder().encode('AZIMUTH-DEV-v1|' + plat + '|' + this.state.rawId)).then((h) => {
+        const c = this.b32enc(new Uint8Array(h).slice(0, 5)); this.setState({ devCode: plat + '-' + c.slice(0, 4) + '-' + c.slice(4, 8) });
+      });
+    } catch (e) {}
+  }
+  async verifyCode(text) {
+    const t = String(text || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
+    if (t.slice(0, 3) !== 'AZG') return 'format';
+    const b = this.b32dec(t.slice(3, 123)); if (!b || b.length < 75 || b[0] !== 1) return 'format';
+    const p = b.slice(0, 11), sig = b.slice(11, 75), dom = new TextEncoder().encode('AZIMUTH-GAME-v1');
+    const msg = new Uint8Array(dom.length + 11); msg.set(dom); msg.set(p, dom.length);
+    const pub = Uint8Array.from(atob('Z2VTyzNAdy/A+6V2WgPkXDt0ZPOaiQc7a2/nJWsBsi8='), (c) => c.charCodeAt(0));
+    let good = false;
+    try { const k = await crypto.subtle.importKey('raw', pub, { name: 'Ed25519' }, false, ['verify']); good = await crypto.subtle.verify({ name: 'Ed25519' }, k, sig, msg); } catch (e) { if (!window.nacl) return 'nocrypto'; good = window.nacl.sign.detached.verify(msg, sig, pub); }
+    if (!good) return 'signature';
+    if (this.state.devCode.replace(/[^0-9A-Z]/g, '').slice(2) !== this.b32enc(p.slice(6, 11))) return 'device';
+    return 'ok';
+  }
+  renderVals() {
+    const st = this.state, now = today0(), dark = st.theme !== 'light';
+    const t = dark ? {
+      bg: '#070B16', bg2: '#0D1426', text: '#EEF2FA', muted: '#8F9BB5', card: 'rgba(255,255,255,0.045)', card2: 'rgba(255,255,255,0.08)', edge: 'rgba(255,255,255,0.09)',
+      gold: '#E3C07F', gold2: '#C9A35A', accent: '#E3C07F', onAccent: '#1A1206', green: '#4ADE80', orange: '#FBBF24', red: '#F87171', blue: '#60A5FA',
+      field: 'rgba(255,255,255,0.06)', navBg: 'rgba(7,11,22,0.86)', shadow: '0 10px 30px rgba(0,0,0,0.35)',
+      auroraA: 'rgba(227,192,127,0.16)', auroraB: 'rgba(96,165,250,0.14)', auroraC: 'rgba(168,85,247,0.12)', sheet: '#10182C'
+    } : {
+      bg: '#F3F1EC', bg2: '#FFFFFF', text: '#141A2A', muted: '#68708A', card: '#FFFFFF', card2: '#F6F3EC', edge: 'rgba(20,26,42,0.08)',
+      gold: '#9A7426', gold2: '#B88A35', accent: '#1F2A44', onAccent: '#FFFFFF', green: '#15803D', orange: '#B45309', red: '#B91C1C', blue: '#1D4ED8',
+      field: '#F2EFE8', navBg: 'rgba(255,255,255,0.92)', shadow: '0 10px 26px rgba(20,26,42,0.08)',
+      auroraA: 'rgba(201,163,90,0.18)', auroraB: 'rgba(96,165,250,0.12)', auroraC: 'rgba(168,85,247,0.08)', sheet: '#FFFFFF'
+    };
+    const cssVars = Object.keys(t).map((k) => '--' + k + ': ' + t[k]).join('; ');
+    const tab = st.tab;
+    const go = (x) => () => { try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) {} this.setState({ tab: x, del: '', note: '' }); const m = document.querySelector('.main'); if (m) m.scrollTop = 0; };
+    const prof = st.profile;
+    const first = (prof.name || '').trim().split(/\s+/)[0] || '';
+    const hr = new Date().getHours();
+    const greeting = (hr < 5 ? 'Доброй ночи' : hr < 12 ? 'Доброе утро' : hr < 18 ? 'Добрый день' : 'Добрый вечер') + (first ? ', ' + first : '') + '!';
+
+    // документы
+    const hz = this.horizon(now);
+    const docsAll = st.docs.map((d) => ({ d, s: this.docStatus(d, now, hz) }));
+    const expired = docsAll.filter((x) => x.s.key === 'expired'), soon = docsAll.filter((x) => x.s.key === 'soon' || x.s.key === 'contract');
+    const filt = st.docFilter;
+    let docsList = docsAll.filter((x) => filt === 'all' || (filt === 'attention' ? (x.s.key === 'expired' || x.s.key === 'soon' || x.s.key === 'contract') : true));
+    docsList = docsList.slice().sort((a, b) => (st.sort === 'name' ? (a.d.title || '').localeCompare(b.d.title || '') : a.s.left - b.s.left));
+    const docRow = ({ d, s }) => {
+      const pids = d.pids || [];
+      return {
+        id: d.id, title: d.titleRu || d.title || nameOf(DOC_TYPES, d.type), sub: d.titleEn || '', number: d.number ? '№ ' + d.number : '', status: s.label, color: s.color, short: s.short,
+        hasPhoto: pids.length > 0 && !!st.photos[pids[0]], thumb: pids.length ? st.photos[pids[0]] || '' : '', photoCount: pids.length > 1 ? '+' + (pids.length - 1) : '',
+        bar: s.left === Infinity ? '100%' : Math.max(4, Math.min(100, Math.round((s.left / 365) * 100))) + '%',
+        open: () => this.setState({ edDoc: { ...d, pids: (d.pids || []).slice() }, del: '' })
+      };
+    };
+    const docRows = docsList.map(docRow);
+    const attention = expired.concat(soon).sort((a, b) => a.s.left - b.s.left).slice(0, 3).map(docRow);
+
+    // стаж
+    const sea = this.seaStats(now);
+    const curDays = sea.cur ? (parse(sea.cur.to) ? diffDays(now, parse(sea.cur.to)) : null) : null;
+    const curTotal = sea.cur && parse(sea.cur.to) ? diffDays(parse(sea.cur.from), parse(sea.cur.to)) + 1 : 0;
+    const curPct = sea.cur && curTotal ? Math.min(1, this.conDays(sea.cur, now) / curTotal) : 0;
+    const R = 76, C = 2 * Math.PI * R;
+    let ringNum = '', ringWord = '', ringLabel = '', ringSub = '', ringPct = 0;
+    if (sea.cur && curDays !== null) { ringLabel = 'ДО КОНЦА КОНТРАКТА'; ringNum = String(Math.max(0, curDays)); ringWord = plural(curDays, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || 'Судно') + ' · ' + (nameOf(RANKS, sea.cur.rank) || ''); ringPct = curPct; }
+    else if (sea.cur) { ringLabel = 'НА БОРТУ'; const n = this.conDays(sea.cur, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || 'Судно') + ' · укажи дату списания'; ringPct = 0.5; }
+    else if (sea.lastOff) { ringLabel = 'НА БЕРЕГУ'; const n = diffDays(sea.lastOff, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = 'с последнего списания ' + ru(ymd(sea.lastOff)); ringPct = Math.min(1, n / 120); }
+    else { ringLabel = 'МОРСКОЙ СТАЖ'; ringNum = '0'; ringWord = 'дней'; ringSub = 'Добавь первый контракт во вкладке «Стаж»'; ringPct = 0; }
+    const revalOk = sea.last5 >= 365 || sea.last6m >= 90;
+    const maxRank = Math.max(1, ...sea.byRank.map((x) => x.days)), maxType = Math.max(1, ...sea.byType.map((x) => x.days));
+    const bars = (list, max) => list.map((x) => ({ name: x.name, text: ymdText(x.days), w: Math.max(3, Math.round((x.days / max) * 100)) + '%' }));
+    const contracts = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || '')).map((c) => {
+      const dd = this.conDays(c, now), isCur = sea.cur && sea.cur.id === c.id;
+      return {
+        vessel: c.vessel || 'Без названия', meta: [nameOf(VTYPES, c.vtype), c.flag, c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + ' кВт' : ''].filter(Boolean).join(' · '),
+        rank: nameOf(RANKS, c.rank) || 'Должность не указана', dates: ru(c.from) + ' — ' + (c.to ? ru(c.to) : 'сейчас'), dur: ymdText(dd), isCur,
+        open: () => this.setState({ edCon: { ...c }, del: '' })
+      };
+    });
+
+    // редакторы
+    const ed = st.edDoc, ec = st.edCon;
+    const setDoc = (k) => (e) => this.setState({ edDoc: { ...this.state.edDoc, [k]: e.target.value } });
+    const setCon = (k) => (e) => this.setState({ edCon: { ...this.state.edCon, [k]: e.target.value } });
+    const setProf = (k) => (e) => this.setState({ profile: { ...this.state.profile, [k]: e.target.value } });
+    const opt = (list, cur) => list.map((r) => ({ v: r[0], label: r[1], sel: r[0] === cur ? 'selected' : false }));
+    const edPhotos = ed ? (ed.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid }), del: () => this.setState({ edDoc: { ...this.state.edDoc, pids: this.state.edDoc.pids.filter((x) => x !== pid) } }) })) : [];
+    const quick = (years) => () => { const base = parse(this.state.edDoc.issued) || now; const d = new Date(base.getFullYear() + years, base.getMonth(), base.getDate() - (parse(this.state.edDoc.issued) ? 1 : 0)); this.setState({ edDoc: { ...this.state.edDoc, until: ymd(d) } }); };
+
+    // резюме (CV)
+    const SECT = [['TRAVEL DOCUMENTS', ['passport', 'seaman_id', 'seaman_book', 'visa']], ['CERTIFICATES OF COMPETENCY AND ENDORSEMENTS', ['coc', 'endorsement']],
+      ['STCW CERTIFICATES AND TRAINING', ['bst', 'pscrb', 'aff', 'mfa', 'mcare', 'security', 'gmdss', 'ecdis', 'brm', 'tanker', 'hv']], ['MEDICAL', ['medical', 'yellow']], ['OTHER', ['other']]];
+    const cvRow = (d) => ({ name: d.titleEn || (d.type === 'other' || d.type === 'visa' ? this.translit(d.title || d.titleRu) || nameOf(DOC_TYPES, d.type, true) : nameOf(DOC_TYPES, d.type, true)), number: d.number || '—', issued: ru(d.issued) || '—', until: d.until ? ru(d.until) : 'Unlimited' });
+    const cvSects = SECT.map(([title, types]) => ({ title, rows: st.docs.filter((d) => types.includes(d.type)).sort((a, b) => types.indexOf(a.type) - types.indexOf(b.type)).map(cvRow) })).filter((x) => x.rows.length);
+    const cvDocs = cvSects.flatMap((x) => x.rows);
+    const cvSea = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || '')).map((c) => ({
+      vessel: this.translit(c.vessel) || '—', imo: c.imo || '', type: nameOf(VTYPES, c.vtype, true) || '—', flag: this.translit(c.flag) || '—', gt: c.gt || '—', dwt: c.dwt || '—', engine: this.translit(c.engine) || '—', kw: c.kw || '—', rank: nameOf(RANKS, c.rank, true) || '—',
+      gtdwt: [c.gt ? 'GT ' + c.gt : '', c.dwt ? 'DWT ' + c.dwt : ''].filter(Boolean).join(' / ') || '—', eng: [this.translit(c.engine), c.kw ? c.kw + ' kW' : ''].filter(Boolean).join(', ') || '—',
+      company: this.translit(c.company) || '—', from: ru(c.from) || '—', to: c.to ? ru(c.to) : 'present', dur: ymdEn(this.conDays(c, now))
+    }));
+    const annex = st.withScans ? st.docs.flatMap((d) => (d.pids || []).map((pid, i) => ({ url: st.photos[pid] || '', cap: (d.titleEn || nameOf(DOC_TYPES, d.type, true)) + (d.number ? ' No. ' + d.number : '') + ((d.pids || []).length > 1 ? ' (' + (i + 1) + ')' : '') }))).filter((x) => x.url) : [];
+    // что обычно нужно для должности (ПДНВ); требования флага и компании могут отличаться
+    const RQ = { deck: ['passport', 'seaman_id', 'seaman_book', 'coc', 'endorsement', 'bst', 'pscrb', 'aff', 'mfa', 'security', 'gmdss', 'ecdis', 'brm', 'medical'],
+      eng: ['passport', 'seaman_id', 'seaman_book', 'coc', 'endorsement', 'bst', 'pscrb', 'aff', 'mfa', 'security', 'brm', 'medical'],
+      eto: ['passport', 'seaman_id', 'seaman_book', 'coc', 'bst', 'pscrb', 'aff', 'mfa', 'security', 'hv', 'medical'],
+      rating: ['passport', 'seaman_id', 'seaman_book', 'coc', 'bst', 'pscrb', 'security', 'medical'], basic: ['passport', 'seaman_id', 'seaman_book', 'bst', 'security', 'medical'] };
+    const rk = prof.rank, grp = ['master', 'co', '2o', '3o'].includes(rk) ? 'deck' : ['ce', '2e', '3e', '4e'].includes(rk) ? 'eng' : rk === 'eto' ? 'eto' : ['bosun', 'ab', 'motorman', 'fitter', 'oiler'].includes(rk) ? 'rating' : rk ? 'basic' : '';
+    let need = grp ? RQ[grp].slice() : [];
+    if (['master', 'co'].includes(rk)) need.splice(need.indexOf('mfa'), 1, 'mcare');
+    const lastV = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0];
+    if (lastV && ['oil', 'chem', 'gas'].includes(lastV.vtype)) need.push('tanker');
+    const have = new Set(st.docs.filter((d) => this.docStatus(d, now).key !== 'expired').map((d) => d.type));
+    const reqList = need.filter((k) => k !== 'seaman_book').map((k) => {
+      const ok = k === 'seaman_id' ? have.has('seaman_id') || have.has('seaman_book') : have.has(k);
+      const name = k === 'seaman_id' ? 'Паспорт моряка или мореходная книжка' : k === 'endorsement' ? 'Подтверждение диплома (для иностранного флага)' : nameOf(DOC_TYPES, k);
+      return { name, ok, mark: ok ? '✓' : '○', color: ok ? 'var(--green)' : 'var(--muted)' };
+    });
+    const reqMiss = reqList.filter((x) => !x.ok).length;
+    const lockText = { doc: 'В бесплатной версии можно хранить ' + FREE_DOCS + ' документа.', con: 'В бесплатной версии можно записать ' + FREE_CONTRACTS + ' контракта.', cv: 'Сохранение резюме в PDF входит в полную версию.' }[st.lock] || '';
+
+    const tabs = [['home', 'Главная', 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'], ['docs', 'Документы', 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'],
+      ['sea', 'Стаж', 'M3 17l2 3h14l2-3M5 17V9h7v8M12 9V5h4l2 4v8M8 12h1'], ['cv', 'Резюме', 'M4 4h16v16H4zM8 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 16c1-2 5-2 6 0M15 9h3M15 13h3'], ['more', 'Ещё', 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2']];
+
+    return {
+      cssVars, dark, light: !dark, themeClass: dark ? '' : 'light', codeColor: st.codeOk ? 'var(--green)' : 'var(--orange)',
+      cvBtn: st.pro ? 'Сохранить в PDF / печать' : '🔒 Сохранить в PDF (полная версия)', appName: APP_NAME, version: APP_VERSION, price: PRICE, support: SUPPORT,
+      isHome: tab === 'home', isDocs: tab === 'docs', isSea: tab === 'sea', isCv: tab === 'cv', isMore: tab === 'more',
+      screenName: { home: 'Главная', docs: 'Документы', sea: 'Морской стаж', cv: 'Резюме (CV)', more: 'Настройки' }[tab],
+      toggleTheme: () => this.setState({ theme: dark ? 'light' : 'dark' }),
+      tabBar: tabs.map(([k, label, icon]) => ({ label, icon, color: tab === k ? 'var(--gold)' : 'var(--muted)', pill: tab === k ? 'var(--card2)' : 'transparent', weight: tab === k ? 800 : 600, cur: tab === k ? 'page' : 'false',
+        badge: k === 'docs' && (expired.length + soon.length) > 0, pick: go(k) })),
+      // главная
+      greeting, ringLabel, ringNum, ringWord, ringSub, ringDash: C.toFixed(1), ringOff: (C * (1 - ringPct)).toFixed(1),
+      hasAttention: attention.length > 0, attention, attentionTitle: expired.length ? 'Истекли: ' + expired.length + (soon.length ? ' · скоро: ' + soon.length : '') : 'Скоро истекают: ' + soon.length,
+      docsOk: st.docs.length > 0 && attention.length === 0, noDocs: st.docs.length === 0, docsCount: st.docs.length + ' ' + plural(st.docs.length, 'документ', 'документа', 'документов'),
+      seaTotal: ymdText(sea.total), seaTotalDays: daysW(sea.total), last5Text: ymdText(sea.last5), last5Pct: Math.min(100, Math.round((sea.last5 / 365) * 100)) + '%',
+      revalText: revalOk ? 'Стажа хватает для подтверждения диплома' : 'Для подтверждения диплома нужно 12 мес. за 5 лет: не хватает ' + daysW(365 - sea.last5),
+      revalColor: revalOk ? 'var(--green)' : 'var(--orange)',
+      goDocs: go('docs'), goSea: go('sea'), goCv: go('cv'), goMore: go('more'),
+      addDoc: () => { if (!this.canAddDoc()) { this.setState({ lock: 'doc' }); return; } this.setState({ edDoc: { id: '', type: 'bst', title: '', number: '', issued: '', until: '', note: '', pids: [] }, del: '' }); },
+      addCon: () => { if (!this.canAddCon()) { this.setState({ lock: 'con' }); return; } const last = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0] || {}; this.setState({ edCon: { id: '', vessel: '', imo: '', vtype: last.vtype || 'bulk', flag: last.flag || '', gt: '', kw: '', rank: last.rank || prof.rank || '3o', company: last.company || '', from: '', to: '', dwt: '', engine: '', pids: [] }, del: '' }); },
+      // документы
+      docRows, hasDocs: docRows.length > 0, emptyDocs: st.docs.length === 0,
+      filters: [['all', 'Все'], ['attention', 'Требуют внимания']].map(([k, l]) => ({ label: l, bg: filt === k ? 'var(--accent)' : 'var(--card2)', color: filt === k ? 'var(--onAccent)' : 'var(--text)', pick: () => this.setState({ docFilter: k }) })),
+      sortLabel: st.sort === 'name' ? 'По названию' : 'По сроку', toggleSort: () => this.setState({ sort: st.sort === 'name' ? 'until' : 'name' }),
+      freeDocsNote: st.pro ? '' : 'Бесплатно: ' + Math.min(st.docs.length, FREE_DOCS) + ' из ' + FREE_DOCS + ' документов.',
+      // редактор документа
+      edDocOpen: !!ed, edDocTitle: ed && ed.id ? 'Документ' : 'Новый документ', ed: ed || {}, docTypes: opt(DOC_TYPES, ed && ed.type),
+      edNeedTitle: !!ed && (ed.type === 'other' || ed.type === 'visa'), edPhotos, edHasPhotos: edPhotos.length > 0,
+      setDocType: setDoc('type'), setDocTitle: setDoc('title'), setDocNum: setDoc('number'), setDocIssued: setDoc('issued'), setDocUntil: setDoc('until'), setDocNote: setDoc('note'),
+      q1: quick(1), q2: quick(2), q5: quick(5), q10: quick(10), noUntil: () => this.setState({ edDoc: { ...this.state.edDoc, until: '' } }),
+      edUntilHint: ed ? (ed.until ? this.docStatus(ed, now, hz).label : 'Срок не указан: документ бессрочный') : '',
+      setDocRu: setDoc('titleRu'), setDocEn: setDoc('titleEn'), edDefRu: ed ? nameOf(DOC_TYPES, ed.type) : '', edDefEn: ed ? nameOf(DOC_TYPES, ed.type, true) : '',
+      edScanOk: !!ed && ed.scanned === 'ok', edScanNone: !!ed && ed.scanned === 'none',
+      addDocPhoto: (e) => {
+        const files = Array.from(e.target.files || []); e.target.value = '';
+        Promise.all(files.map((f, n) => this.shrink(f, 1800).then((b) => { const pid = 'd' + Date.now() + '-' + n + '-' + Math.floor(Math.random() * 1e6); return this.idbPut(pid, b).then(() => ({ pid, url: URL.createObjectURL(b) })); })))
+          .then((list) => { const ph = { ...this.state.photos }; list.forEach((x) => { ph[x.pid] = x.url; }); this.setState({ photos: ph, edDoc: { ...this.state.edDoc, pids: (this.state.edDoc.pids || []).concat(list.map((x) => x.pid)) } }); })
+          .catch(() => this.setState({ note: 'Не получилось сохранить фото.' }));
+      },
+      saveDoc: () => {
+        const d = this.state.edDoc; if (!d) return;
+        if (!d.number && !d.until && !d.issued && !(d.pids || []).length) { this.setState({ note: 'Заполни хотя бы номер, дату или добавь фото.' }); return; }
+        const docs = this.state.docs.slice();
+        const rec = { ...d, label: d.title || nameOf(DOC_TYPES, d.type) };
+        if (d.id) { const i = docs.findIndex((x) => x.id === d.id); const old = docs[i]; (old.pids || []).filter((p) => !(d.pids || []).includes(p)).forEach((p) => this.idbDel(p)); docs[i] = rec; }
+        else docs.push({ ...rec, id: 'doc' + Date.now() });
+        this.setState({ docs, edDoc: null, note: '' });
+      },
+      delDoc: () => {
+        const d = this.state.edDoc; if (!d || !d.id) { this.setState({ edDoc: null }); return; }
+        if (this.state.del !== d.id) { this.setState({ del: d.id }); return; }
+        (d.pids || []).forEach((p) => this.idbDel(p));
+        this.setState({ docs: this.state.docs.filter((x) => x.id !== d.id), edDoc: null, del: '' });
+      },
+      delDocLabel: ed && st.del === ed.id ? 'Точно удалить?' : 'Удалить', edIsOld: !!(ed && ed.id),
+      closeDoc: () => this.setState({ edDoc: null, del: '', note: '' }),
+      viewerOpen: !!st.viewer, viewerUrl: st.photos[st.viewer] || '', closeViewer: () => this.setState({ viewer: '' }),
+      // стаж
+      contracts, hasContracts: contracts.length > 0, noContracts: contracts.length === 0,
+      byRank: bars(sea.byRank, maxRank), byType: bars(sea.byType, maxType), last6Text: ymdText(sea.last6m),
+      last6Pct: Math.min(100, Math.round((sea.last6m / 90) * 100)) + '%', revalOk,
+      freeConNote: st.pro ? '' : 'Бесплатно: ' + Math.min(st.contracts.length, FREE_CONTRACTS) + ' из ' + FREE_CONTRACTS + ' контрактов.',
+      edConOpen: !!ec, edConTitle: ec && ec.id ? 'Контракт' : 'Новый контракт', ec: ec || {}, ranks: opt(RANKS, ec && ec.rank), vtypes: opt(VTYPES, ec && ec.vtype),
+      setConVessel: setCon('vessel'), setConImo: setCon('imo'), setConType: setCon('vtype'), setConFlag: setCon('flag'), setConGt: setCon('gt'), setConKw: setCon('kw'),
+      setConRank: setCon('rank'), setConDwt: setCon('dwt'), setConEngine: setCon('engine'), ecPhotos: ec ? (ec.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid }) })).filter((x) => x.url) : [], setConCompany: setCon('company'), setConFrom: setCon('from'), setConTo: setCon('to'),
+      conDur: ec && parse(ec.from) ? (parse(ec.to) && parse(ec.to) < parse(ec.from) ? 'Дата списания раньше даты посадки' : ymdText(this.conDays(ec, parse(ec.to) || now)) + (ec.to && parse(ec.to) > now ? ' (план, в стаж идёт по сегодняшний день)' : '')) : 'Укажи дату посадки',
+      saveCon: () => {
+        const c = this.state.edCon; if (!c) return;
+        if (!parse(c.from)) { this.setState({ note: 'Укажи дату посадки на судно.' }); return; }
+        if (parse(c.to) && parse(c.to) < parse(c.from)) { this.setState({ note: 'Дата списания раньше даты посадки.' }); return; }
+        const cs = this.state.contracts.slice();
+        if (c.id) cs[cs.findIndex((x) => x.id === c.id)] = c; else cs.push({ ...c, id: 'con' + Date.now() });
+        this.setState({ contracts: cs, edCon: null, note: '' });
+      },
+      delCon: () => {
+        const c = this.state.edCon; if (!c || !c.id) { this.setState({ edCon: null }); return; }
+        if (this.state.del !== c.id) { this.setState({ del: c.id }); return; }
+        this.setState({ contracts: this.state.contracts.filter((x) => x.id !== c.id), edCon: null, del: '' });
+      },
+      delConLabel: ec && st.del === ec.id ? 'Точно удалить?' : 'Удалить', ecIsOld: !!(ec && ec.id),
+      closeCon: () => this.setState({ edCon: null, del: '', note: '' }),
+      // резюме
+      prof, setName: setProf('name'), setDob: setProf('dob'), setCitizen: setProf('citizenship'), setPhone: setProf('phone'), setEmail: setProf('email'),
+      setCity: setProf('city'), setAvail: setProf('available'), setProfRank: setProf('rank'), setEnglish: setProf('english'), setProfNote: setProf('note'),
+      profRanks: opt(RANKS, prof.rank), englishOpts: ENGLISH.map((x) => ({ v: x, label: x || 'Не указан', sel: x === prof.english ? 'selected' : false })),
+      cvName: (prof.name || 'Your Name').toUpperCase(), cvRank: nameOf(RANKS, prof.rank, true) || '—', cvDob: ru(prof.dob) || '—', cvCitizen: prof.citizenship || '—',
+      cvPhone: prof.phone || '—', cvEmail: prof.email || '—', cvCity: prof.city || '—', cvEnglish: prof.english || '—', cvAvail: ru(prof.available) || '—',
+      cvTotal: ymdEn(sea.total), cvDocs, cvSea, cvHasDocs: cvDocs.length > 0, cvHasSea: cvSea.length > 0, cvNote: prof.note || '', cvHasNote: !!prof.note,
+      cvDate: ru(ymd(now)), printCv: () => this.printCv(), cvLocked: !st.pro,
+      // общепринятая анкета моряка
+      setPob: setProf('pob'), setMarital: setProf('marital'), setAddress: setProf('address'), setAirport: setProf('airport'), setMarlins: setProf('marlins'), setSalary: setProf('salary'),
+      setHeight: setProf('height'), setWeight: setProf('weight'), setOverall: setProf('overall'), setShoes: setProf('shoes'), setKinName: setProf('kinName'), setKinRel: setProf('kinRel'),
+      setKinPhone: setProf('kinPhone'), setEduName: setProf('eduName'), setEduYears: setProf('eduYears'), setEduSpec: setProf('eduSpec'), setRefs: setProf('refs'),
+      maritalOpts: [['', 'Не указано'], ['Single', 'Холост / не замужем'], ['Married', 'Женат / замужем'], ['Divorced', 'В разводе'], ['Widowed', 'Вдовец / вдова']].map(([v, label]) => ({ v, label })),
+      cvPhoto: prof.photo ? st.photos[prof.photo] || '' : '', cvHasPhoto: !!(prof.photo && st.photos[prof.photo]), cvNoPhoto: !(prof.photo && st.photos[prof.photo]),
+      setPhoto: (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; this.shrink(f, 900).then((b) => { const pid = 'face' + Date.now(); return this.idbPut(pid, b).then(() => { if (this.state.profile.photo) this.idbDel(this.state.profile.photo); this.setState({ photos: { ...this.state.photos, [pid]: URL.createObjectURL(b) }, profile: { ...this.state.profile, photo: pid } }); }); }).catch(() => this.setState({ note: 'Не получилось сохранить фото.' })); },
+      delPhoto: () => { if (this.state.profile.photo) this.idbDel(this.state.profile.photo); this.setState({ profile: { ...this.state.profile, photo: '' } }); },
+      cvPob: this.translit(prof.pob) || '—', cvMarital: prof.marital || '—', cvAddress: this.translit(prof.address) || '—', cvAirport: this.translit(prof.airport) || '—', cvMarlins: prof.marlins || '—',
+      cvSalary: prof.salary || '—', cvHeight: prof.height ? prof.height + ' cm' : '—', cvWeight: prof.weight ? prof.weight + ' kg' : '—', cvOverall: prof.overall || '—', cvShoes: prof.shoes || '—',
+      cvKin: [this.translit(prof.kinName), prof.kinRel, prof.kinPhone].filter(Boolean).join(', ') || '—', cvEdu: [this.translit(prof.eduName), prof.eduYears, this.translit(prof.eduSpec)].filter(Boolean).join(', ') || '—',
+      cvRefs: prof.refs || '', cvHasRefs: !!prof.refs, cvSects, annex, cvHasAnnex: annex.length > 0,
+      cvZoom: 'zoom: ' + Math.min(1, Math.max(0.5, ((typeof window !== 'undefined' ? window.innerWidth : 800) - 40) / 640)).toFixed(3),
+      scansMark: st.withScans ? '✓' : '', scansBg: st.withScans ? 'var(--gold2)' : 'transparent', toggleScans: () => this.setState({ withScans: !this.state.withScans }),
+      cvSecMain: st.cvOpen === 'main', cvSecMore: st.cvOpen === 'more', cvSecKin: st.cvOpen === 'kin',
+      cvTabs: [['main', 'Основное'], ['more', 'Анкета'], ['kin', 'Родные, учёба']].map(([k, l]) => ({ label: l, bg: st.cvOpen === k ? 'var(--accent)' : 'var(--card2)', color: st.cvOpen === k ? 'var(--onAccent)' : 'var(--text)', pick: () => this.setState({ cvOpen: k }) })),
+      // требования к документам по должности
+      reqList, hasReq: reqList.length > 0, reqTitle: 'Для должности «' + (nameOf(RANKS, rk) || '') + '» обычно нужны', reqSub: reqMiss ? 'Не хватает: ' + reqMiss : 'Всё основное есть', noReq: !rk,
+      // загрузка и распознавание
+      importDoc: (e) => this.importFiles(e, 'doc'), importSea: (e) => this.importFiles(e, 'seatime'),
+      scanBusy: !!st.scan && st.scan.stage === 'reading', scanLabel: st.scan ? st.scan.label : '', scanPct: st.scan && st.scan.pct ? st.scan.pct + '%' : '3%',
+      scanSea: !!st.scan && st.scan.stage === 'seatime', scanEmpty: !!st.scan && !!st.scan.empty,
+      scanItems: st.scan && st.scan.items ? st.scan.items.map((c, i) => ({
+        vessel: c.vessel || 'Судно не распознано', rank: nameOf(RANKS, c.rank) || 'Должность не распознана', dates: ru(c.from) + ' — ' + ru(c.to), dur: ymdText(this.conDays(c, now)),
+        meta: [nameOf(VTYPES, c.vtype), c.flag, c.imo ? 'IMO ' + c.imo : '', c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + ' кВт' : ''].filter(Boolean).join(' · '),
+        mark: c.on ? '✓' : '', bg: c.on ? 'var(--gold2)' : 'transparent',
+        flip: () => { const it = this.state.scan.items.slice(); it[i] = { ...it[i], on: !it[i].on }; this.setState({ scan: { ...this.state.scan, items: it } }); }
+      })) : [],
+      scanAddLabel: st.scan && st.scan.items && st.scan.items.length ? 'Добавить в стаж: ' + st.scan.items.filter((x) => x.on).length : '',
+      scanAdd: () => {
+        const sc = this.state.scan, pick = sc.items.filter((x) => x.on);
+        if (!pick.length) { this.setState({ scan: null }); return; }
+        if (!this.state.pro && this.state.contracts.length + pick.length > FREE_CONTRACTS) { this.setState({ lock: 'con' }); return; }
+        const add = pick.map((c, i) => ({ id: 'con' + Date.now() + i, vessel: c.vessel, imo: c.imo, vtype: c.vtype || 'other', flag: c.flag, gt: c.gt, dwt: '', engine: '', kw: c.kw, rank: c.rank || this.state.profile.rank || 'other', company: '', from: c.from, to: c.to, pids: sc.pids }));
+        this.setState({ contracts: this.state.contracts.concat(add), scan: null, tab: 'sea', note: 'Добавлено контрактов: ' + add.length + '. Проверь судно и должность: нажми на контракт, чтобы поправить.' });
+      },
+      scanManual: () => { const pids = this.state.scan.pids; this.setState({ scan: null, edCon: { id: '', vessel: '', imo: '', vtype: 'bulk', flag: '', gt: '', dwt: '', engine: '', kw: '', rank: this.state.profile.rank || '3o', company: '', from: '', to: '', pids } }); },
+      scanClose: () => this.setState({ scan: null }),
+      // настройки
+      remind0: st.remind[0] !== false, remind1: st.remind[1] !== false,
+      sw0: { track: st.remind[0] !== false ? 'var(--gold2)' : 'var(--card2)', knob: st.remind[0] !== false ? '23px' : '3px' },
+      sw1: { track: st.remind[1] !== false ? 'var(--gold2)' : 'var(--card2)', knob: st.remind[1] !== false ? '23px' : '3px' },
+      flip0: () => { const r = this.state.remind.slice(); r[0] = r[0] === false; this.setState({ remind: r }); },
+      flip1: () => { const r = this.state.remind.slice(); r[1] = r[1] === false; this.setState({ remind: r }); },
+      exportBackup: () => this.exportBackup(), importBackup: (e) => this.importBackup(e),
+      pro: st.pro, notPro: !st.pro, deviceId: st.devCode, codeInput: st.codeInput, codeMsg: st.codeMsg, codeOk: st.codeOk,
+      setCode: (e) => this.setState({ codeInput: e.target.value, codeMsg: '' }),
+      agreeMark: st.agree ? '✓' : '', agreeBg: st.agree ? 'var(--gold2)' : 'transparent', toggleAgree: () => this.setState({ agree: !this.state.agree }),
+      copyDev: () => { try { navigator.clipboard.writeText(this.state.devCode); this.setState({ codeMsg: 'Код телефона скопирован.' }); } catch (e) {} },
+      activate: () => {
+        const got = (this.state.codeInput || '').trim();
+        if (!got) { this.setState({ codeOk: false, codeMsg: 'Вставь код из письма.' }); return; }
+        if (!this.state.agree) { this.setState({ codeOk: false, codeMsg: 'Отметь согласие с договором-офертой.' }); return; }
+        this.verifyCode(got).then((r) => {
+          const msg = { format: 'Это не код активации. Скопируй его из письма целиком, он начинается с AZG.', signature: 'Код не настоящий или в нём опечатка. Скопируй его из письма ещё раз.', device: 'Этот код выдан для другого телефона. Напиши на ' + SUPPORT + ', пришлём новый.', nocrypto: 'Телефон не смог проверить код. Обнови Android System WebView и попробуй снова.' }[r];
+          if (r === 'ok') this.setState({ pro: true, codeOk: true, codeMsg: '', lock: '' }); else this.setState({ codeOk: false, codeMsg: msg });
+        });
+      },
+      mailHref: 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent(APP_NAME + ': полная версия') + '&body=' + encodeURIComponent('Здравствуйте! Хочу купить полную версию ' + APP_NAME + ' за ' + PRICE + '.\nКод моего телефона: ' + st.devCode + '\n'),
+      note: st.note, hasNote: !!st.note && !st.edDoc && !st.edCon, sheetNote: st.note, hasSheetNote: !!st.note && !!(st.edDoc || st.edCon),
+      lockOpen: !!st.lock, lockText, closeLock: () => this.setState({ lock: '' }), lockGo: () => this.setState({ lock: '', tab: 'more' }),
+      // знакомство
+      showOb: !st.onboarded, obName: prof.name, obRanks: opt(RANKS, prof.rank),
+      obDone: () => this.setState({ onboarded: true, tab: 'home' }),
+      year: new Date().getFullYear()
+    };
+  }
+}
+
+DCMount(Component, document.getElementById('app'), document.getElementById('tpl'), {});
+// iPhone и браузер: офлайн-копия приложения (в Android-приложении файлы и так внутри APK)
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.AzimuthNative) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+</script>
+</body></html>
