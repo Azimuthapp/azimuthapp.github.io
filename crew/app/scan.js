@@ -198,7 +198,7 @@
     const en2 = new RegExp('\\b' + EN_M + '\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})', 'gi'); while ((m = en2.exec(t))) push(m.index, m[0].length, mk(m[2], monthNum(m[1]), m[3]));
     return out.sort((a, b) => a.i - b.i);
   }
-  const L_EXP = /(valid\s*(?:until|till|to|thru|through)|date\s*of\s*expiry|expiry\s*date|date\s*of\s*expiration|expiration\s*date|expires?(?:\s*on)?|действител[а-яёa-z]*\s*до|срок\s*действия(?:\s*до)?|годе[нн][а-яёa-z]*\s*до|дата\s*окончания(?:\s*срока)?(?:\s*действия)?|дата\s*истечения(?:\s*срока)?(?:\s*действия)?|действует\s*до)/gi;
+  const L_EXP = /(indicated\s*until|ограничений\s*,?\s*до|valid\s*(?:until|till|to|thru|through)|date\s*of\s*expiry|expiry\s*date|date\s*of\s*expiration|expiration\s*date|expires?(?:\s*on)?|действител[а-яёa-z]*\s*до|срок\s*действия(?:\s*до)?|годе[нн][а-яёa-z]*\s*до|дата\s*окончания(?:\s*срока)?(?:\s*действия)?|дата\s*истечения(?:\s*срока)?(?:\s*действия)?|действует\s*до)/gi;
   const L_ISS = /(date\s*of\s*issue|issue\s*date|issued\s*(?:on|date)?|date\s*issued|дата\s*выдачи|выдан[оа]?|дата\s*оформления|date\s*of\s*(?:examination|collection|test(?:ing)?|vaccination|medical)|examination\s*date|дата\s*(?:медицинского\s+)?(?:осмотра|обследования|освидетельствования|забора|вакцинации|прививки))/gi;
   const L_BIRTH = /(date\s*of\s*birth|birth\s*date|дата\s*рождения|born)/gi;
   function near(t, re, dates, used) {
@@ -379,6 +379,53 @@
     }
     return out;
   }
+  // Машиночитаемая зона (MRZ) паспорта и удостоверения моряка: номер и срок с проверкой контрольных цифр (ICAO 9303)
+  function mrzCheck(str) {
+    const W = [7, 3, 1]; let sum = 0;
+    for (let i = 0; i < str.length; i++) { const c = str[i]; const v = c === '<' ? 0 : /\d/.test(c) ? +c : c.charCodeAt(0) - 55; sum += v * W[i % 3]; }
+    return String(sum % 10);
+  }
+  function mrz(t) {
+    const CYR = 'АВЕКМНОРСТХУЗ', LAT = 'ABEKMHOPCTXY3';
+    const lines = t.toUpperCase().split(/\n+/).map((l) => l.replace(/[АВЕКМНОРСТХУЗ]/g, (c) => LAT[CYR.indexOf(c)]).replace(/[«‹]/g, '<').replace(/\s+/g, ''));
+    for (const l of lines) {
+      const re = /(\d{6})(\d)([MF<])(\d{6})(\d)/g; let m;
+      while ((m = re.exec(l))) {
+        if (mrzCheck(m[1]) !== m[2] || mrzCheck(m[4]) !== m[5]) continue;
+        const yy = +m[4].slice(0, 2), until = (yy > 60 ? '19' : '20') + m[4].slice(0, 2) + '-' + m[4].slice(2, 4) + '-' + m[4].slice(4, 6);
+        // номер документа: 9 знаков + контрольная цифра, перед гражданством (3 знака) и датой рождения
+        const head = l.slice(0, m.index); let number = '';
+        for (let k = Math.max(0, head.length - 16); k + 10 <= head.length; k++) {
+          const nn = head.slice(k, k + 9), cd = head[k + 9];
+          if (/^[A-Z0-9<]{9}$/.test(nn) && /\d/.test(nn) && mrzCheck(nn) === cd) { number = nn.replace(/<+$/, ''); break; }
+        }
+        return { until, number };
+      }
+    }
+    return null;
+  }
+  // Год, искажённый распознаванием (2091 вместо 2031): одна цифра в годе, чтобы срок стал правдоподобным
+  function fixYear(issued, until) {
+    const iy = +issued.slice(0, 4), uy = +until.slice(0, 4);
+    if (uy - iy <= 20) return until;
+    const tail = until.slice(4), cands = [];
+    for (let pos = 2; pos < 4; pos++) for (let dgt = 0; dgt <= 9; dgt++) {
+      const y = until.slice(0, pos) + dgt + until.slice(pos + 1, 4), d = +y - iy;
+      if (d >= 1 && d <= 15) cands.push({ y, w: d === 10 || d === 5 ? 0 : 1 });
+    }
+    cands.sort((a, b) => a.w - b.w);
+    return cands.length ? cands[0].y + tail : until;
+  }
+  // Диплом ПДНВ: название по должности (шапка диплома одинаковая у всех и плохо читается)
+  const COC_CAP = [
+    [/officer\s+in\s+charge\s+of\s+a\s+navigational|вахтенн[а-яё]*\s+помо[а-яё]*\s+капитан/i, 'Диплом вахтенного помощника капитана', 'Certificate of Competency: Officer in charge of a navigational watch'],
+    [/chief\s+mate|старш[а-яё]*\s+помощник/i, 'Диплом старшего помощника капитана', 'Certificate of Competency: Chief Mate'],
+    [/\bmaster\b|капитан\s*\//i, 'Диплом капитана', 'Certificate of Competency: Master'],
+    [/officer\s+in\s+charge\s+of\s+an\s+engineering|вахтенн[а-яё]*\s+механик/i, 'Диплом вахтенного механика', 'Certificate of Competency: Officer in charge of an engineering watch'],
+    [/second\s+engineer|втор[а-яё]*\s+механик/i, 'Диплом второго механика', 'Certificate of Competency: Second Engineer Officer'],
+    [/chief\s+engineer|старш[а-яё]*\s+механик/i, 'Диплом старшего механика', 'Certificate of Competency: Chief Engineer Officer'],
+    [/electro[\s-]*technical\s+officer|электромеханик/i, 'Диплом электромеханика', 'Certificate of Competency: Electro-technical Officer'],
+  ];
   function norm(text) { return String(text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' '); }
   function parse(text) {
     const t = norm(text);
@@ -403,6 +450,18 @@
     }
     const tl = titleLines(t, type);
     const res = { type, titleRu: tl.ru, titleEn: tl.en, number: findNumber(t), issued: issued ? issued.v : '', until: until ? until.v : '', untilCalc: !!(until && until.calc), unlimited: /бессрочн|unlimited|без\s+ограничения\s+срока|no\s+expiry|life\s+of\s+(?:the\s+)?person|for\s+life|пожизненн/i.test(t), contracts: [] };
+    const z = mrz(t);
+    if (z) {
+      res.until = z.until; res.untilCalc = false;
+      if (z.number) res.number = type === 'passport' && /^\d{9}$/.test(z.number) ? z.number.slice(0, 2) + ' ' + z.number.slice(2) : z.number;
+    }
+    if (res.issued && res.until && !res.untilCalc) res.until = fixYear(res.issued, res.until);
+    if (type === 'passport' || type === 'seaman_id') { res.titleRu = ''; res.titleEn = ''; } // название берётся из типа документа
+    if (type === 'coc') {
+      const cap = /capacity|должност/i.exec(t), tail = cap ? t.slice(cap.index) : t;
+      const c = COC_CAP.find(([re]) => re.test(tail));
+      if (c) { res.titleRu = c[1]; res.titleEn = c[2]; }
+    }
     if (type === 'seatime') res.contracts = seaService(t);
     if (res.unlimited && !until) res.until = '';
     return res;
