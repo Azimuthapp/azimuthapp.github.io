@@ -829,7 +829,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.3.1';
+const APP_VERSION = '1.3.2';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -1003,9 +1003,15 @@ class Component extends DCLogic {
       const all = this.state.docs.concat(this.state.contracts).flatMap((d) => d.pids || []); if (this.state.profile.photo) all.push(this.state.profile.photo);
       for (const pid of new Set(all)) { const b = await this.idbGet(pid); if (b) files[pid] = await this.blobToData(b); }
       const blob = new Blob([JSON.stringify({ app: 'azimuth-crew', v: 1, at: new Date().toISOString(), data, files })], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'azimuth-crew-' + ymd(new Date()) + '.json';
+      const name = 'azimuth-crew-' + ymd(new Date()) + '.json';
+      if (window.AzimuthNative && window.AzimuthNative.saveFile) {
+        window.AzimuthNative.saveFile(name, 'application/json', (await this.blobToData(blob)).split(',')[1]);
+        this.setState({ note: 'Копия сохранена в «Загрузки / AZIMUTH Crew»: ' + name + '. Перешли её себе в облако или на почту: из неё всё восстановится на новом телефоне.' });
+        return;
+      }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
-      this.setState({ note: 'Копия сохранена в файл ' + a.download + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.' });
+      this.setState({ note: 'Копия сохранена в файл ' + name + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.' });
     } catch (e) { this.setState({ note: 'Не получилось сохранить копию. Попробуй ещё раз.' }); }
   }
   importBackup(e) {
