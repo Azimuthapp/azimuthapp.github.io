@@ -2,15 +2,16 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0E0F11">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZIMUTH Crew">
 <title>AZIMUTH Crew</title>
-<style>html,body{height:100%;margin:0;overflow:hidden;background:#0E0F11;overscroll-behavior:none}#app{height:100%}*{-webkit-tap-highlight-color:transparent}</style>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#0A0A0B;overscroll-behavior:none}#app{height:100%}*{-webkit-tap-highlight-color:transparent}</style>
 <style>
+@font-face { font-family: 'Cinzel'; src: url('assets/Cinzel.woff') format('woff'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'Manrope'; src: url('assets/Manrope.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
 * { box-sizing: border-box; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -24,8 +25,10 @@ input, select, textarea { font: inherit; }
 /* шапка */
 .top { grid-area: top; display: flex; align-items: flex-end; gap: 10px; padding: calc(env(safe-area-inset-top) + 14px) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); }
 .top .grow { max-width: 1040px; }
-.brand { font-weight: 700; letter-spacing: 0.16em; font-size: 10.5px; color: var(--muted); }
-.brand b { color: var(--accent); font-weight: 800; }
+.brand { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
+.wm { font-family: 'Cinzel', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 0.2em; background: linear-gradient(180deg, #fbeec6 0%, #e2c07a 46%, #b98c42 56%, #f1d898 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.light .wm { background: linear-gradient(180deg, #c9a25a 0%, #9c7633 55%, #7d5d26 100%); -webkit-background-clip: text; background-clip: text; }
+.wm2 { font-size: 10px; font-weight: 700; letter-spacing: 0.32em; color: var(--muted); }
 .top h1 { margin: 2px 0 0; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
 .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--edge); background: var(--card); color: var(--text); display: grid; place-items: center; flex: none; padding: 0; }
 .main { grid-area: main; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left)); }
@@ -39,7 +42,8 @@ input, select, textarea { font: inherit; }
 .grow { flex: 1; min-width: 0; }
 .num { font-variant-numeric: tabular-nums; }
 .btn { min-height: 48px; height: auto; text-align: center; line-height: 1.25; border-radius: 12px; border: 1px solid var(--edge); padding: 0 18px; font-weight: 650; font-size: 15px; background: var(--card2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
-.btn.gold { background: var(--accent); color: var(--onAccent); border-color: transparent; }
+.btn.gold { background: var(--btnBg); color: var(--onAccent); border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); letter-spacing: 0.01em; }
+.light .btn.gold { box-shadow: none; }
 .btn.danger { background: transparent; border-color: var(--red); color: var(--red); }
 .btn.wide { width: 100%; }
 .btn.sm { min-height: 38px; font-size: 13px; padding: 0 14px; }
@@ -51,7 +55,8 @@ input, select, textarea { font: inherit; }
 /* главная */
 .hero { display: flex; align-items: center; gap: 20px; }
 .ring { position: relative; width: 148px; height: 148px; flex: none; }
-.ring svg { transform: rotate(-90deg); display: block; }
+.ring svg { display: block; width: 100%; height: 100%; }
+.ring .ticks line { stroke: rgba(217,180,108,0.55); }
 .ring .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .ring .n { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
 .ring .w { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -206,6 +211,44 @@ input, select, textarea { font: inherit; }
 .ob .feat { display: flex; gap: 14px; margin-top: 16px; align-items: flex-start; }
 .ob .feat .i { width: 40px; height: 40px; border-radius: 11px; background: var(--accentSoft); color: var(--accent); display: grid; place-items: center; flex: none; }
 @media (orientation: landscape) and (max-height: 560px) { .ob .in { max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; } .ob h2 { font-size: 24px; } }
+/* AZIMUTH: мостик, навигация, справки */
+.app::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: url('assets/chart-hero.svg') right -120px top -60px / 900px auto no-repeat; opacity: 0.18; z-index: 0; }
+.light.app::before { opacity: 0.22; }
+.top, .main, .nav { position: relative; z-index: 1; }
+.bridge { position: relative; overflow: hidden; border-radius: 20px; padding: 20px; color: #EFEBE3;
+  background: url('assets/chart-hero.svg') center / cover no-repeat, radial-gradient(120% 140% at 85% 0%, #1E1B15 0%, #0D0D0E 55%, #070708 100%);
+  border: 1px solid rgba(217,180,108,0.22); box-shadow: 0 18px 40px -18px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,236,190,0.10); }
+.bridge::after { content: ''; position: absolute; left: 20px; right: 20px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(236,206,140,0.75), transparent); }
+.bridge .kicker { color: #D9B46C; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; }
+.bridge .muted, .bridge .ring .w { color: #A39D90; }
+.bridge .ring .n { color: #F6EBD2; }
+.bridge .btn { background: rgba(217,180,108,0.10); border-color: rgba(217,180,108,0.35); color: #F1DDAE; }
+.bridge > * { position: relative; }
+.nav { --muted: #8D887D; --accent: #E2C07A; --accentSoft: rgba(217,180,108,0.14); --edge: rgba(217,180,108,0.14); --red: #E5655A; }
+.nav button.on::before { content: ''; position: absolute; top: -6px; left: 30%; right: 30%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #b98c42, #f1d898, #b98c42); }
+@media (orientation: landscape) and (max-height: 560px), (min-width: 900px) { .nav button.on::before { top: 20%; bottom: 20%; left: -8px; right: auto; width: 2px; height: auto; } }
+.doc { border-left: 3px solid var(--st, var(--edge)); }
+.sec-title, .card h3 { display: flex; align-items: center; gap: 10px; }
+.sec-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--edge), transparent); }
+.upload label.main-act { background: radial-gradient(120% 150% at 90% 0%, #221E16 0%, #0D0D0E 70%); color: #F1DDAE; border: 1px solid rgba(217,180,108,0.32); box-shadow: 0 12px 30px -16px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,236,190,0.10); }
+.upload label.main-act .ic { color: #E2C07A; opacity: 1; }
+.upload label.main-act small { color: #A39D90; opacity: 1; }
+.ob .logo { font-family: 'Cinzel', Georgia, serif; font-weight: 600; font-size: 18px; letter-spacing: 0.24em; color: transparent; background: linear-gradient(180deg, #fbeec6 0%, #e2c07a 46%, #b98c42 56%, #f1d898 100%); -webkit-background-clip: text; background-clip: text; }
+.light .ob .logo { background: linear-gradient(180deg, #c9a25a 0%, #9c7633 55%, #7d5d26 100%); -webkit-background-clip: text; background-clip: text; }
+.sea-sum { margin-top: 12px; padding: 16px; border-radius: 16px; color: #EFEBE3; background: radial-gradient(120% 150% at 90% 0%, #221E16 0%, #0D0D0E 70%); border: 1px solid rgba(217,180,108,0.28); display: flex; }
+.sea-sum .kicker { color: #D9B46C; letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px; }
+.sea-sum .muted { color: #A39D90; }
+.sea-total { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; color: #F6EBD2; }
+.sea-item { display: flex; align-items: stretch; border-radius: 14px; background: var(--card); border: 1px solid var(--edge); overflow: hidden; opacity: 0.62; transition: opacity 0.15s; }
+.sea-item.on { opacity: 1; border-color: color-mix(in srgb, var(--accent) 45%, var(--edge)); }
+.sea-pick { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px; border: 0; background: transparent; text-align: left; }
+.sea-thumb { width: 46px; height: 58px; border-radius: 7px; background: var(--card2); overflow: hidden; flex: none; }
+.sea-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sea-edit { border: 0; border-left: 1px solid var(--edge); background: transparent; color: var(--accent); font-weight: 650; font-size: 13px; padding: 0 12px; flex: none; }
+.pill-badge { flex: none; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accentSoft); color: var(--accent); white-space: nowrap; }
+.pill-badge.bad { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+.pill-badge.warn { background: color-mix(in srgb, var(--orange) 15%, transparent); color: var(--orange); }
+@media (max-width: 480px) { .sea-item { flex-direction: column; } .sea-edit { border-left: 0; border-top: 1px solid var(--edge); height: 38px; text-align: center; } }
 @media print {
   @page { size: A4; margin: 12mm; }
   html, body, #app, .app, .main { height: auto !important; overflow: visible !important; background: #fff !important; display: block !important; }
@@ -226,7 +269,7 @@ input, select, textarea { font: inherit; }
 <div class="app {{themeClass}}" style="{{cssVars}}">
   <div class="top">
     <div class="grow">
-      <div class="brand"><b>AZIMUTH</b> CREW</div>
+      <div class="brand"><span class="wm">AZIMUTH</span><span class="wm2">CREW</span></div>
       <h1>{{screenName}}</h1>
     </div>
     <button class="icon-btn" onClick="{{toggleTheme}}" aria-label="Тема">
@@ -242,12 +285,14 @@ input, select, textarea { font: inherit; }
       <!-- ===== Главная ===== -->
       <sc-if value="{{isHome}}">
         <div class="muted small" style="font-weight: 600; margin: -2px 2px 2px">{{greeting}}</div>
-        <div class="card">
+        <div class="bridge">
           <div class="hero">
             <div class="ring">
-              <svg width="148" height="148" viewBox="0 0 172 172">
-                <circle cx="86" cy="86" r="76" fill="none" stroke="var(--card2)" stroke-width="9"></circle>
-                <circle cx="86" cy="86" r="76" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="{{ringDash}}" stroke-dashoffset="{{ringOff}}" style="transition: stroke-dashoffset 0.8s ease"></circle>
+              <svg viewBox="0 0 172 172">
+                <defs><linearGradient id="bezelGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="172" y2="172"><stop offset="0" stop-color="#F3DDA6"></stop><stop offset="0.5" stop-color="#C99D52"></stop><stop offset="1" stop-color="#F0D696"></stop></linearGradient></defs>
+                <g class="ticks"><line x1="86.0" y1="2.0" x2="86.0" y2="9.0" stroke-width="1.4"></line><line x1="93.3" y1="2.3" x2="93.0" y2="5.8" stroke-width="0.8"></line><line x1="100.6" y1="3.3" x2="100.0" y2="6.7" stroke-width="0.8"></line><line x1="107.7" y1="4.9" x2="106.8" y2="8.2" stroke-width="0.8"></line><line x1="114.7" y1="7.1" x2="113.5" y2="10.4" stroke-width="0.8"></line><line x1="121.5" y1="9.9" x2="120.0" y2="13.0" stroke-width="0.8"></line><line x1="128.0" y1="13.3" x2="124.5" y2="19.3" stroke-width="1.4"></line><line x1="134.2" y1="17.2" x2="132.2" y2="20.1" stroke-width="0.8"></line><line x1="140.0" y1="21.7" x2="137.7" y2="24.3" stroke-width="0.8"></line><line x1="145.4" y1="26.6" x2="142.9" y2="29.1" stroke-width="0.8"></line><line x1="150.3" y1="32.0" x2="147.7" y2="34.3" stroke-width="0.8"></line><line x1="154.8" y1="37.8" x2="151.9" y2="39.8" stroke-width="0.8"></line><line x1="158.7" y1="44.0" x2="152.7" y2="47.5" stroke-width="1.4"></line><line x1="162.1" y1="50.5" x2="159.0" y2="52.0" stroke-width="0.8"></line><line x1="164.9" y1="57.3" x2="161.6" y2="58.5" stroke-width="0.8"></line><line x1="167.1" y1="64.3" x2="163.8" y2="65.2" stroke-width="0.8"></line><line x1="168.7" y1="71.4" x2="165.3" y2="72.0" stroke-width="0.8"></line><line x1="169.7" y1="78.7" x2="166.2" y2="79.0" stroke-width="0.8"></line><line x1="170.0" y1="86.0" x2="163.0" y2="86.0" stroke-width="1.4"></line><line x1="169.7" y1="93.3" x2="166.2" y2="93.0" stroke-width="0.8"></line><line x1="168.7" y1="100.6" x2="165.3" y2="100.0" stroke-width="0.8"></line><line x1="167.1" y1="107.7" x2="163.8" y2="106.8" stroke-width="0.8"></line><line x1="164.9" y1="114.7" x2="161.6" y2="113.5" stroke-width="0.8"></line><line x1="162.1" y1="121.5" x2="159.0" y2="120.0" stroke-width="0.8"></line><line x1="158.7" y1="128.0" x2="152.7" y2="124.5" stroke-width="1.4"></line><line x1="154.8" y1="134.2" x2="151.9" y2="132.2" stroke-width="0.8"></line><line x1="150.3" y1="140.0" x2="147.7" y2="137.7" stroke-width="0.8"></line><line x1="145.4" y1="145.4" x2="142.9" y2="142.9" stroke-width="0.8"></line><line x1="140.0" y1="150.3" x2="137.7" y2="147.7" stroke-width="0.8"></line><line x1="134.2" y1="154.8" x2="132.2" y2="151.9" stroke-width="0.8"></line><line x1="128.0" y1="158.7" x2="124.5" y2="152.7" stroke-width="1.4"></line><line x1="121.5" y1="162.1" x2="120.0" y2="159.0" stroke-width="0.8"></line><line x1="114.7" y1="164.9" x2="113.5" y2="161.6" stroke-width="0.8"></line><line x1="107.7" y1="167.1" x2="106.8" y2="163.8" stroke-width="0.8"></line><line x1="100.6" y1="168.7" x2="100.0" y2="165.3" stroke-width="0.8"></line><line x1="93.3" y1="169.7" x2="93.0" y2="166.2" stroke-width="0.8"></line><line x1="86.0" y1="170.0" x2="86.0" y2="163.0" stroke-width="1.4"></line><line x1="78.7" y1="169.7" x2="79.0" y2="166.2" stroke-width="0.8"></line><line x1="71.4" y1="168.7" x2="72.0" y2="165.3" stroke-width="0.8"></line><line x1="64.3" y1="167.1" x2="65.2" y2="163.8" stroke-width="0.8"></line><line x1="57.3" y1="164.9" x2="58.5" y2="161.6" stroke-width="0.8"></line><line x1="50.5" y1="162.1" x2="52.0" y2="159.0" stroke-width="0.8"></line><line x1="44.0" y1="158.7" x2="47.5" y2="152.7" stroke-width="1.4"></line><line x1="37.8" y1="154.8" x2="39.8" y2="151.9" stroke-width="0.8"></line><line x1="32.0" y1="150.3" x2="34.3" y2="147.7" stroke-width="0.8"></line><line x1="26.6" y1="145.4" x2="29.1" y2="142.9" stroke-width="0.8"></line><line x1="21.7" y1="140.0" x2="24.3" y2="137.7" stroke-width="0.8"></line><line x1="17.2" y1="134.2" x2="20.1" y2="132.2" stroke-width="0.8"></line><line x1="13.3" y1="128.0" x2="19.3" y2="124.5" stroke-width="1.4"></line><line x1="9.9" y1="121.5" x2="13.0" y2="120.0" stroke-width="0.8"></line><line x1="7.1" y1="114.7" x2="10.4" y2="113.5" stroke-width="0.8"></line><line x1="4.9" y1="107.7" x2="8.2" y2="106.8" stroke-width="0.8"></line><line x1="3.3" y1="100.6" x2="6.7" y2="100.0" stroke-width="0.8"></line><line x1="2.3" y1="93.3" x2="5.8" y2="93.0" stroke-width="0.8"></line><line x1="2.0" y1="86.0" x2="9.0" y2="86.0" stroke-width="1.4"></line><line x1="2.3" y1="78.7" x2="5.8" y2="79.0" stroke-width="0.8"></line><line x1="3.3" y1="71.4" x2="6.7" y2="72.0" stroke-width="0.8"></line><line x1="4.9" y1="64.3" x2="8.2" y2="65.2" stroke-width="0.8"></line><line x1="7.1" y1="57.3" x2="10.4" y2="58.5" stroke-width="0.8"></line><line x1="9.9" y1="50.5" x2="13.0" y2="52.0" stroke-width="0.8"></line><line x1="13.3" y1="44.0" x2="19.3" y2="47.5" stroke-width="1.4"></line><line x1="17.2" y1="37.8" x2="20.1" y2="39.8" stroke-width="0.8"></line><line x1="21.7" y1="32.0" x2="24.3" y2="34.3" stroke-width="0.8"></line><line x1="26.6" y1="26.6" x2="29.1" y2="29.1" stroke-width="0.8"></line><line x1="32.0" y1="21.7" x2="34.3" y2="24.3" stroke-width="0.8"></line><line x1="37.8" y1="17.2" x2="39.8" y2="20.1" stroke-width="0.8"></line><line x1="44.0" y1="13.3" x2="47.5" y2="19.3" stroke-width="1.4"></line><line x1="50.5" y1="9.9" x2="52.0" y2="13.0" stroke-width="0.8"></line><line x1="57.3" y1="7.1" x2="58.5" y2="10.4" stroke-width="0.8"></line><line x1="64.3" y1="4.9" x2="65.2" y2="8.2" stroke-width="0.8"></line><line x1="71.4" y1="3.3" x2="72.0" y2="6.7" stroke-width="0.8"></line><line x1="78.7" y1="2.3" x2="79.0" y2="5.8" stroke-width="0.8"></line></g>
+                <circle cx="86" cy="86" r="68" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="5"></circle>
+                <circle cx="86" cy="86" r="68" fill="none" stroke="url(#bezelGold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{ringDash}}" stroke-dashoffset="{{ringOff}}" transform="rotate(-90 86 86)" style="transition: stroke-dashoffset 0.8s ease"></circle>
               </svg>
               <div class="c"><div class="n num">{{ringNum}}</div><div class="w">{{ringWord}}</div></div>
             </div>
@@ -266,7 +311,7 @@ input, select, textarea { font: inherit; }
             <h3 class="row" style="gap: 8px; color: var(--orange)"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19zM12 10v4.5M12 17.5v.01"></path></svg><span>{{attentionTitle}}</span></h3>
             <div class="list">
               <sc-for list="{{attention}}" as="d">
-                <button class="doc tap" onClick="{{d.open}}">
+                <button class="doc tap" style="--st: {{d.color}}" onClick="{{d.open}}">
                   <span class="dot" style="background: {{d.color}}"></span>
                   <div class="grow"><div class="t">{{d.title}}</div><div class="s" style="color: {{d.color}}">{{d.status}}</div></div>
                   <span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"></path></svg></span>
@@ -311,7 +356,7 @@ input, select, textarea { font: inherit; }
         <sc-if value="{{hasDocs}}">
           <div class="list grid2">
             <sc-for list="{{docRows}}" as="d">
-              <button class="doc tap" onClick="{{d.open}}">
+              <button class="doc tap" style="--st: {{d.color}}" onClick="{{d.open}}">
                 <div class="thumb"><sc-if value="{{d.noPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"></path></svg></sc-if><sc-if value="{{d.hasPhoto}}"><img src="{{d.thumb}}" alt=""></sc-if><sc-if value="{{d.photoCount}}"><span class="plus">{{d.photoCount}}</span></sc-if></div>
                 <div class="grow">
                   <div class="t">{{d.title}}</div>
@@ -355,7 +400,7 @@ input, select, textarea { font: inherit; }
           <div class="small muted" style="margin-top: 6px">Требования к стажу зависят от диплома и государства флага. Сверься с правилами своей капитании.</div>
         </div>
         <div class="upload">
-          <label class="main-act"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v5h14v-5"></path></svg><span>Загрузить справку о плавании<br><small>PDF или фото: найду судно, должность и даты</small></span><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importSea}}"></label>
+          <label class="main-act"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 15v5h14v-5"></path></svg><span>Загрузить справки о плавании<br><small>Можно сразу все, PDF и фото: найду судно, должность и даты</small></span><input type="file" accept="application/pdf,image/*" multiple="multiple" onChange="{{importSea}}"></label>
           <label onClick="{{addCon}}"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg><span>Добавить вручную<br><small>Судно, должность, даты</small></span></label>
         </div>
         <sc-if value="{{hasContracts}}">
@@ -625,19 +670,32 @@ input, select, textarea { font: inherit; }
   <sc-if value="{{scanSea}}">
     <div class="sheet-bg">
       <div class="sheet">
-        <div class="row"><h2>Справка о плавании</h2><button class="icon-btn" onClick="{{scanClose}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
-        <sc-if value="{{scanEmpty}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M12 11v5.5M12 7.8v.01"></path></svg><span>Периоды работы не нашлись. Внеси контракт вручную, фото справки прикреплю к нему.</span></div></sc-if>
+        <div class="row"><h2>Справки о плавании</h2><button class="icon-btn" onClick="{{scanClose}}" aria-label="Закрыть"><svg class="ic s" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+        <div class="sea-sum">
+          <div class="grow"><div class="kicker">Стаж по выбранным справкам</div><div class="sea-total num">{{scanTotal}}</div><div class="small muted">{{scanSummary}}</div></div>
+        </div>
+        <sc-if value="{{scanHasOld}}"><div class="small muted" style="margin-top: 8px">Вместе с уже внесёнными контрактами: <b class="num" style="color: var(--text)">{{scanTotalAll}}</b>. Пересекающиеся периоды считаются один раз.</div></sc-if>
+        <sc-if value="{{scanEmpty}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18a9 9 0 1 0 0 18M12 11v5.5M12 7.8v.01"></path></svg><span>Периоды работы не нашлись. Нажми «Изменить» у справки и внеси судно и даты: фото справки сохранится в контракте.</span></div></sc-if>
         <div class="list" style="margin-top: 12px">
           <sc-for list="{{scanItems}}" as="c">
-            <button class="con tap row" style="align-items: flex-start" onClick="{{c.flip}}">
-              <span class="check" style="background: {{c.bg}}; margin-top: 2px">{{c.mark}}</span>
-              <div class="grow"><div class="v">{{c.vessel}}</div><div class="small muted">{{c.meta}}</div><div class="small" style="margin-top: 6px; font-weight: 650">{{c.rank}}</div><div class="row small"><span class="grow muted num">{{c.dates}}</span><b class="num" style="color: var(--accent)">{{c.dur}}</b></div></div>
-            </button>
+            <div class="sea-item {{c.cls}}">
+              <button class="sea-pick tap" onClick="{{c.flip}}">
+                <span class="check" style="background: {{c.bg}}">{{c.mark}}</span>
+                <span class="sea-thumb"><sc-if value="{{c.hasThumb}}"><img src="{{c.thumb}}" alt=""></sc-if></span>
+                <span class="grow" style="text-align: left">
+                  <span class="row" style="gap: 8px"><b class="v grow" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.vessel}}</b><sc-if value="{{c.badge}}"><span class="pill-badge {{c.badgeCls}}">{{c.badge}}</span></sc-if></span>
+                  <sc-if value="{{c.meta}}"><span class="small muted" style="display: block">{{c.meta}}</span></sc-if>
+                  <span class="small" style="display: block; margin-top: 4px; font-weight: 600">{{c.rank}}</span>
+                  <span class="row small"><span class="grow muted num">{{c.dates}}</span><b class="num" style="color: var(--accent)">{{c.dur}}</b></span>
+                </span>
+              </button>
+              <button class="sea-edit" onClick="{{c.edit}}">Изменить</button>
+            </div>
           </sc-for>
         </div>
-        <div class="small muted" style="margin-top: 10px">Распознано автоматически. После добавления проверь каждый контракт во вкладке «Стаж».</div>
+        <div class="small muted" style="margin-top: 10px">Распознано автоматически. Повторы одного периода из разных справок сняты с отметки. Проверь судно и даты перед добавлением.</div>
         <sc-if value="{{scanAddLabel}}"><button class="btn gold wide" style="margin-top: 14px" onClick="{{scanAdd}}">{{scanAddLabel}}</button></sc-if>
-        <button class="btn wide" style="margin-top: 8px" onClick="{{scanManual}}">Внести вручную</button>
+        <button class="btn wide" style="margin-top: 8px" onClick="{{scanManual}}">Внести ещё один контракт вручную</button>
       </div>
     </div>
   </sc-if>
@@ -683,8 +741,8 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.1.0';
-const PRICE = '349 ₽';
+const APP_VERSION = '1.2.0';
+const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
 const FREE_DOCS = 3, FREE_CONTRACTS = 2;
@@ -902,13 +960,62 @@ class Component extends DCLogic {
   }
   seaStats(now) {
     const cs = this.state.contracts;
-    const total = cs.reduce((s, c) => s + this.conDays(c, now), 0);
+    const total = this.unionDays(cs, null, now);
     const y5 = new Date(now.getFullYear() - 5, now.getMonth(), now.getDate() + 1), m6 = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate() + 1);
-    const last5 = cs.reduce((s, c) => s + this.clipDays(c, y5, now), 0), last6m = cs.reduce((s, c) => s + this.clipDays(c, m6, now), 0);
+    const last5 = this.unionDays(cs, y5, now), last6m = this.unionDays(cs, m6, now);
     const group = (key, list) => { const m = {}; cs.forEach((c) => { const k = c[key] || 'other'; m[k] = (m[k] || 0) + this.conDays(c, now); }); return Object.keys(m).map((k) => ({ k, name: nameOf(list, k) || 'Не указано', days: m[k] })).sort((a, b) => b.days - a.days); };
     const cur = cs.find((c) => { const a = parse(c.from), b = parse(c.to); return a && a <= now && (!b || b >= now); }) || null;
     let lastOff = null; cs.forEach((c) => { const b = parse(c.to); if (b && b < now && (!lastOff || b > lastOff)) lastOff = b; });
     return { total, last5, last6m, byRank: group('rank', RANKS), byType: group('vtype', VTYPES), cur, lastOff };
+  }
+  // ===== пачка справок о плавании: каждая справка отдельно, потом общий список =====
+  async importSea(e) {
+    const files = Array.from((e.target && e.target.files) || []).slice(0, 60); if (e.target) e.target.value = '';
+    if (!files.length) return;
+    if (!window.CrewScan) { this.setState({ note: 'Модуль распознавания не загрузился. Перезапусти приложение.' }); return; }
+    const items = [], ph = { ...this.state.photos }, N = files.length;
+    for (let i = 0; i < N; i++) {
+      const head = N > 1 ? 'Справка ' + (i + 1) + ' из ' + N + ': ' : '';
+      this.setState({ scan: { stage: 'reading', pct: Math.round((i / N) * 100), label: head + 'открываю…' } });
+      const pids = [];
+      try {
+        const r = await window.CrewScan.read(files[i], (st0, pr) => this.setState({ scan: { stage: 'reading', pct: Math.round(((i + (pr || 0)) / N) * 100), label: head + (st0 === 'pdf' ? 'читаю PDF…' : 'распознаю текст…') } }));
+        for (let j = 0; j < r.pages.length; j++) { const pid = 's' + Date.now() + '-' + i + '-' + j + '-' + Math.floor(Math.random() * 1e6); await this.idbPut(pid, r.pages[j]); pids.push(pid); ph[pid] = URL.createObjectURL(r.pages[j]); }
+        let cs = window.CrewScan.seaService(r.text);
+        if (!cs.length) cs = window.CrewScan.seaGuess(r.text);
+        if (!cs.length) items.push({ none: true, file: files[i].name, pids, vessel: '', from: '', to: '' });
+        else cs.forEach((c) => items.push({ ...c, file: files[i].name, pids }));
+      } catch (err) { console.error(err); items.push({ none: true, file: files[i].name, pids, vessel: '', from: '', to: '' }); }
+    }
+    this.lastSeaItems = items;
+    this.setState({ photos: ph, scan: { stage: 'seatime', items: this.markSea(items), files: N, empty: !items.some((x) => !x.none) } });
+  }
+  // Повторы: тот же период уже есть во внесённых контрактах или выше в списке; без дат — не отмечено
+  markSea(items) {
+    const ov = (a, b) => { const a1 = parse(a.from), a2 = parse(a.to), b1 = parse(b.from), b2 = parse(b.to); if (!a1 || !a2 || !b1 || !b2) return 0;
+      const x = Math.max(a1, b1), y = Math.min(a2, b2); if (y < x) return 0; const inter = diffDays(new Date(x), new Date(y)) + 1; return inter / Math.min(diffDays(a1, a2) + 1, diffDays(b1, b2) + 1); };
+    const seen = this.state.contracts.slice();
+    return items.map((c) => {
+      const dated = !!(parse(c.from) && parse(c.to) && c.to >= c.from);
+      const dup = dated && seen.some((x) => ov(c, x) >= 0.8);
+      const it = { ...c, id: c.id || 'sc' + Math.random().toString(36).slice(2), dated, dup, on: c.on !== undefined ? c.on && dated : dated && !dup };
+      if (dated && it.on) seen.push(it);
+      return it;
+    });
+  }
+  editScanItem(i) {
+    const sc = this.state.scan, c = sc.items[i];
+    this.scanHold = sc;
+    this.setState({ scan: null, edCon: { id: '', vessel: c.vessel || '', imo: c.imo || '', vtype: c.vtype || 'bulk', flag: c.flag || '', gt: c.gt || '', dwt: '', engine: '', kw: c.kw || '', rank: c.rank || this.state.profile.rank || '3o', company: '', from: c.from || '', to: c.to || '', pids: c.pids || [], scanIdx: i } });
+  }
+  // Стаж без двойного счёта: пересекающиеся периоды складываются один раз
+  unionDays(list, from, now) {
+    const iv = list.map((c) => { let a = parse(c.from), b = parse(c.to); if (!a) return null; if (!b || b > now) b = now; if (from && a < from) a = from; return b < a ? null : [a.getTime(), b.getTime()]; }).filter(Boolean).sort((x, y) => x[0] - y[0]);
+    let total = 0, cur = null;
+    const DAY = 86400000;
+    iv.forEach(([a, b]) => { if (!cur) cur = [a, b]; else if (a <= cur[1] + DAY) cur[1] = Math.max(cur[1], b); else { total += Math.round((cur[1] - cur[0]) / DAY) + 1; cur = [a, b]; } });
+    if (cur) total += Math.round((cur[1] - cur[0]) / DAY) + 1;
+    return total;
   }
   // ===== загрузка и распознавание PDF / фото =====
   async importFiles(e, kind) {
@@ -929,8 +1036,8 @@ class Component extends DCLogic {
       const res = window.CrewScan.parse(text);
       this.lastScanText = text;
       if (kind === 'seatime' || (res.type === 'seatime' && res.contracts.length)) {
-        const items = res.contracts.map((c, i) => ({ ...c, id: 'sc' + i, on: true }));
-        this.setState({ photos: ph, scan: { stage: 'seatime', items, pids, empty: !items.length } });
+        const items = this.markSea(res.contracts.map((c) => ({ ...c, pids })));
+        this.setState({ photos: ph, scan: { stage: 'seatime', items, files: list.length, empty: !items.length } });
         return;
       }
       const empty = !res.until && !res.issued && !res.number && res.type === 'other';
@@ -989,15 +1096,15 @@ class Component extends DCLogic {
   }
   renderVals() {
     const st = this.state, now = today0(), dark = st.theme !== 'light', TY = this.allTypes();
-    // Спокойная палитра: нейтральный фон, один акцент (латунь в тёмной теме, морской синий в светлой)
+    // Палитра экосистемы AZIMUTH: чёрный и латунное золото; светлая — жемчужная с морским синим
     const t = dark ? {
-      bg: '#0E0F11', bg2: '#141518', text: '#ECEDEF', muted: '#8E929B', card: '#17181B', card2: '#212226', edge: 'rgba(255,255,255,0.07)', hi: 'rgba(255,255,255,0.04)',
-      gold: '#D6B677', gold2: '#D6B677', accent: '#D6B677', accentSoft: 'rgba(214,182,119,0.12)', onAccent: '#16120A', green: '#5BC98A', orange: '#E5A94A', red: '#EE7474', blue: '#7AA7E8',
-      field: '#1C1D21', navBg: 'rgba(14,15,17,0.94)', shadow: 'none', sheet: '#17181B', scrim: 'rgba(0,0,0,0.6)'
+      bg: '#0A0A0B', bg2: '#111112', text: '#EFEBE3', muted: '#9C978C', card: '#141413', card2: '#1E1D1B', edge: 'rgba(217,180,108,0.13)', hi: 'rgba(255,240,210,0.035)',
+      gold: '#D9B46C', gold2: '#D9B46C', accent: '#D9B46C', accentSoft: 'rgba(217,180,108,0.12)', onAccent: '#17120A', green: '#6FCB93', orange: '#E8AE55', red: '#EE7A72', blue: '#7AA7E8',
+      field: '#191918', navBg: '#0B0B0C', shadow: 'none', sheet: '#141413', scrim: 'rgba(0,0,0,0.66)', btnBg: 'linear-gradient(180deg, #EBD39B 0%, #D9B46C 48%, #BE944B 100%)'
     } : {
-      bg: '#F3F4F6', bg2: '#FFFFFF', text: '#14171C', muted: '#6A707B', card: '#FFFFFF', card2: '#EEF0F3', edge: 'rgba(20,23,28,0.08)', hi: 'rgba(255,255,255,0)',
-      gold: '#1F4E79', gold2: '#1F4E79', accent: '#1F4E79', accentSoft: 'rgba(31,78,121,0.08)', onAccent: '#FFFFFF', green: '#1E7D47', orange: '#A65F0B', red: '#B42323', blue: '#1F4E79',
-      field: '#F6F7F9', navBg: 'rgba(255,255,255,0.96)', shadow: '0 1px 2px rgba(20,23,28,0.05), 0 4px 14px rgba(20,23,28,0.04)', sheet: '#FFFFFF', scrim: 'rgba(15,18,24,0.45)'
+      bg: '#F2EFE8', bg2: '#FFFDF8', text: '#18160F', muted: '#6F695D', card: '#FFFDF8', card2: '#EEE9DE', edge: 'rgba(120,95,50,0.14)', hi: 'rgba(255,255,255,0)',
+      gold: '#A8823E', gold2: '#A8823E', accent: '#1C3550', accentSoft: 'rgba(28,53,80,0.08)', onAccent: '#FFFFFF', green: '#1E7D47', orange: '#A65F0B', red: '#B42323', blue: '#1C3550',
+      field: '#F7F4EE', navBg: '#0B0B0C', shadow: '0 1px 2px rgba(60,45,20,0.05), 0 6px 18px rgba(60,45,20,0.05)', sheet: '#FFFDF8', scrim: 'rgba(15,14,10,0.5)', btnBg: '#1C3550'
     };
     const cssVars = Object.keys(t).map((k) => '--' + k + ': ' + t[k]).join('; ');
     const tab = st.tab;
@@ -1031,7 +1138,7 @@ class Component extends DCLogic {
     const curDays = sea.cur ? (parse(sea.cur.to) ? diffDays(now, parse(sea.cur.to)) : null) : null;
     const curTotal = sea.cur && parse(sea.cur.to) ? diffDays(parse(sea.cur.from), parse(sea.cur.to)) + 1 : 0;
     const curPct = sea.cur && curTotal ? Math.min(1, this.conDays(sea.cur, now) / curTotal) : 0;
-    const R = 76, C = 2 * Math.PI * R;
+    const R = 68, C = 2 * Math.PI * R;
     let ringNum = '', ringWord = '', ringLabel = '', ringSub = '', ringPct = 0;
     if (sea.cur && curDays !== null) { ringLabel = 'До конца контракта'; ringNum = String(Math.max(0, curDays)); ringWord = plural(curDays, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || 'Судно') + ' · ' + (nameOf(RANKS, sea.cur.rank) || ''); ringPct = curPct; }
     else if (sea.cur) { ringLabel = 'На борту'; const n = this.conDays(sea.cur, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || 'Судно') + ' · укажи дату списания'; ringPct = 0.5; }
@@ -1180,6 +1287,11 @@ class Component extends DCLogic {
         const c = this.state.edCon; if (!c) return;
         if (!parse(c.from)) { this.setState({ note: 'Укажи дату посадки на судно.' }); return; }
         if (parse(c.to) && parse(c.to) < parse(c.from)) { this.setState({ note: 'Дата списания раньше даты посадки.' }); return; }
+        if (c.scanIdx !== undefined && this.scanHold) {
+          if (!parse(c.to)) { this.setState({ note: 'Укажи дату списания: справка о плавании описывает законченный период.' }); return; }
+          const sc = this.scanHold, it = sc.items.slice(), { scanIdx, ...rest } = c; it[scanIdx] = { ...it[scanIdx], ...rest, none: false, guess: false, on: true }; this.scanHold = null;
+          this.setState({ edCon: null, note: '', scan: { ...sc, items: this.markSea(it.map((x, k) => (k === scanIdx ? x : { ...x }))) } }); return;
+        }
         const cs = this.state.contracts.slice();
         if (c.id) cs[cs.findIndex((x) => x.id === c.id)] = c; else cs.push({ ...c, id: 'con' + Date.now() });
         this.setState({ contracts: cs, edCon: null, note: '' });
@@ -1190,7 +1302,7 @@ class Component extends DCLogic {
         this.setState({ contracts: this.state.contracts.filter((x) => x.id !== c.id), edCon: null, del: '' });
       },
       delConLabel: ec && st.del === ec.id ? 'Точно удалить?' : 'Удалить', ecIsOld: !!(ec && ec.id),
-      closeCon: () => this.setState({ edCon: null, del: '', note: '' }),
+      closeCon: () => { const h = this.scanHold; this.scanHold = null; this.setState({ edCon: null, del: '', note: '', scan: h || this.state.scan }); },
       // резюме
       prof, setName: setProf('name'), setDob: setProf('dob'), setCitizen: setProf('citizenship'), setPhone: setProf('phone'), setEmail: setProf('email'),
       setCity: setProf('city'), setAvail: setProf('available'), setProfRank: setProf('rank'), setEnglish: setProf('english'), setProfNote: setProf('note'),
@@ -1218,24 +1330,34 @@ class Component extends DCLogic {
       // требования к документам по должности
       reqList, hasReq: reqList.length > 0, reqTitle: 'Для должности «' + (nameOf(RANKS, rk) || '') + '» обычно нужны', reqSub: reqMiss ? 'Не хватает: ' + reqMiss : 'Всё основное есть', noReq: !rk,
       // загрузка и распознавание
-      importDoc: (e) => this.importFiles(e, 'doc'), importSea: (e) => this.importFiles(e, 'seatime'),
+      importDoc: (e) => this.importFiles(e, 'doc'), importSea: (e) => this.importSea(e),
       scanBusy: !!st.scan && st.scan.stage === 'reading', scanLabel: st.scan ? st.scan.label : '', scanPct: st.scan && st.scan.pct ? st.scan.pct + '%' : '3%',
       scanSea: !!st.scan && st.scan.stage === 'seatime', scanEmpty: !!st.scan && !!st.scan.empty,
       scanItems: st.scan && st.scan.items ? st.scan.items.map((c, i) => ({
-        vessel: c.vessel || 'Судно не распознано', rank: nameOf(RANKS, c.rank) || 'Должность не распознана', dates: ru(c.from) + ' — ' + ru(c.to), dur: ymdText(this.conDays(c, now)),
+        vessel: c.vessel || (c.none ? 'Не удалось прочитать' : 'Судно не распознано'), rank: c.none ? (c.file || '') : nameOf(RANKS, c.rank) || 'Должность не распознана',
+        dates: c.dated ? ru(c.from) + ' — ' + ru(c.to) : c.none ? 'Внеси период вручную: нажми «Изменить»' : 'Даты не найдены: нажми «Изменить»', dur: c.dated ? ymdText(this.conDays(c, now)) : '',
         meta: [nameOf(VTYPES, c.vtype), c.flag, c.imo ? 'IMO ' + c.imo : '', c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + ' кВт' : ''].filter(Boolean).join(' · '),
-        mark: c.on ? '✓' : '', bg: c.on ? 'var(--accent)' : 'transparent',
-        flip: () => { const it = this.state.scan.items.slice(); it[i] = { ...it[i], on: !it[i].on }; this.setState({ scan: { ...this.state.scan, items: it } }); }
+        thumb: (c.pids || []).length ? st.photos[c.pids[0]] || '' : '', hasThumb: !!((c.pids || []).length && st.photos[c.pids[0]]),
+        badge: c.none ? 'Не распознано' : !c.dated ? 'Нет дат' : c.dup ? 'Повтор' : c.guess ? 'Проверь даты' : '', badgeCls: c.none || !c.dated ? 'bad' : 'warn',
+        mark: c.on ? '✓' : '', bg: c.on ? 'var(--accent)' : 'transparent', cls: c.on ? 'on' : '',
+        flip: () => { const it = this.state.scan.items.slice(); if (!it[i].dated) { this.editScanItem(i); return; } it[i] = { ...it[i], on: !it[i].on }; this.setState({ scan: { ...this.state.scan, items: it } }); },
+        edit: () => this.editScanItem(i)
       })) : [],
-      scanAddLabel: st.scan && st.scan.items && st.scan.items.length ? 'Добавить в стаж: ' + st.scan.items.filter((x) => x.on).length : '',
+      scanSummary: (() => { if (!st.scan || !st.scan.items) return ''; const it = st.scan.items, pick = it.filter((x) => x.on);
+        const parts = [st.scan.files > 1 ? 'Справок: ' + st.scan.files : '', 'периодов найдено: ' + it.filter((x) => x.dated).length]; const bad = it.filter((x) => !x.dated).length; if (bad) parts.push('без дат: ' + bad);
+        return parts.filter(Boolean).join(' · '); })(),
+      scanTotal: st.scan && st.scan.items ? ymdText(this.unionDays(st.scan.items.filter((x) => x.on), null, now)) : '',
+      scanTotalAll: st.scan && st.scan.items ? ymdText(this.unionDays(st.contracts.concat(st.scan.items.filter((x) => x.on)), null, now)) : '',
+      scanHasOld: st.contracts.length > 0,
+      scanAddLabel: st.scan && st.scan.items && st.scan.items.some((x) => x.on) ? 'Добавить в стаж: ' + st.scan.items.filter((x) => x.on).length : '',
       scanAdd: () => {
-        const sc = this.state.scan, pick = sc.items.filter((x) => x.on);
+        const sc = this.state.scan, pick = sc.items.filter((x) => x.on && x.dated);
         if (!pick.length) { this.setState({ scan: null }); return; }
         if (!this.state.pro && this.state.contracts.length + pick.length > FREE_CONTRACTS) { this.setState({ lock: 'con' }); return; }
-        const add = pick.map((c, i) => ({ id: 'con' + Date.now() + i, vessel: c.vessel, imo: c.imo, vtype: c.vtype || 'other', flag: c.flag, gt: c.gt, dwt: '', engine: '', kw: c.kw, rank: c.rank || this.state.profile.rank || 'other', company: '', from: c.from, to: c.to, pids: sc.pids }));
+        const add = pick.map((c, i) => ({ id: 'con' + Date.now() + i, vessel: c.vessel, imo: c.imo || '', vtype: c.vtype || 'other', flag: c.flag || '', gt: c.gt || '', dwt: c.dwt || '', engine: c.engine || '', kw: c.kw || '', rank: c.rank || this.state.profile.rank || 'other', company: c.company || '', from: c.from, to: c.to, pids: c.pids || [] }));
         this.setState({ contracts: this.state.contracts.concat(add), scan: null, tab: 'sea', note: 'Добавлено контрактов: ' + add.length + '. Проверь судно и должность: нажми на контракт, чтобы поправить.' });
       },
-      scanManual: () => { const pids = this.state.scan.pids; this.setState({ scan: null, edCon: { id: '', vessel: '', imo: '', vtype: 'bulk', flag: '', gt: '', dwt: '', engine: '', kw: '', rank: this.state.profile.rank || '3o', company: '', from: '', to: '', pids } }); },
+      scanManual: () => { const it = this.state.scan.items || []; const pids = (it.find((x) => x.none) || it[0] || {}).pids || []; this.setState({ scan: null, edCon: { id: '', vessel: '', imo: '', vtype: 'bulk', flag: '', gt: '', dwt: '', engine: '', kw: '', rank: this.state.profile.rank || '3o', company: '', from: '', to: '', pids } }); },
       scanClose: () => this.setState({ scan: null }),
       // настройки
       remind0: st.remind[0] !== false, remind1: st.remind[1] !== false,

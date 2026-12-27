@@ -332,6 +332,21 @@
     ['Cook Islands', /cook\s+islands|острова\s+кука/i], ['Palau', /palau|палау/i], ['Togo', /\btogo\b|того\b/i], ['Cameroon', /cameroon|камерун/i], ['Saint Kitts and Nevis', /kitts|китс/i],
     ['Madeira', /madeira|мадейр/i], ['Turkey', /turkey|турци/i], ['China', /china|китай/i], ['Vanuatu', /vanuatu|вануату/i], ['Gabon', /gabon|габон/i]];
   function findIn(list, s) { const x = list.find(([, re]) => re.test(s)); return x ? x[0] : ''; }
+  // Справка, в которой не нашлись периоды «с … по …»: берём судно и крайние даты, помечаем «проверь»
+  function seaGuess(t) {
+    const vs = findVessels(t)[0];
+    const ds = findDates(t).filter((d) => !/рождени|birth|выдачи|выдана|issued?|date\s+of\s+issue|дата\s*:?\s*$/i.test(t.slice(Math.max(0, d.i - 40), d.i))).map((d) => d.v).sort();
+    const uniq = ds.filter((v, i) => v !== ds[i - 1]);
+    if (!vs && uniq.length < 2) return [];
+    const from = uniq.length >= 2 ? uniq[0] : '', to = uniq.length >= 2 ? uniq[uniq.length - 1] : '';
+    return [{ vessel: vs ? vs.v : '', imo: (/IMO\s*(?:No\.?|№)?\s*[:.]?\s*(\d{7})/i.exec(t) || [])[1] || '', gt: '', kw: '', flag: findIn(FLAGS, t), rank: findIn(RANK_RE, t), vtype: findIn(VT_RE, t), from, to, guess: true }];
+  }
+  function findVessels(t) {
+    const vessRe = /(?:т\/х|м\/т|м\/с|т\/к|т\/с|с\/с|судн[оае]|vessel(?!s)|m\/v|m\/t|\bmv\b|\bmt\b|name\s+of\s+(?:the\s+)?(?:ship|vessel)|наименование\s+судна|название\s+судна)\s*[:.]?\s*[«"“']?([A-ZА-ЯЁ0-9][A-ZА-ЯЁ0-9 .\-]{1,30}?)(?:[»"”']|\s{2,}|,|\n|\s+(?:IMO|флаг|flag|в\s+должности|\())/gi;
+    const vessels = []; let m;
+    while ((m = vessRe.exec(t))) { const v = cleanLine(m[1]).toUpperCase(); if (v.length >= 2 && !/^(ТИП|TYPE|NAME|FLAG|ФЛАГ|IMO|RANK|SIGN|ДОЛЖНОСТЬ|S|OF|ON)$/.test(v) && !/^(IMO|FLAG|TYPE|RANK|ФЛАГ|ТИП)\b/.test(v)) vessels.push({ i: m.index, v }); }
+    return vessels;
+  }
   function seaService(t) {
     const dates = findDates(t);
     const vessRe = /(?:т\/х|м\/т|м\/с|т\/к|т\/с|с\/с|судн[оае]|vessel(?!s)|m\/v|m\/t|\bmv\b|\bmt\b|name\s+of\s+(?:the\s+)?(?:ship|vessel)|наименование\s+судна|название\s+судна)\s*[:.]?\s*[«"“']?([A-ZА-ЯЁ0-9][A-ZА-ЯЁ0-9 .\-]{1,30}?)(?:[»"”']|\s{2,}|,|\n|\s+(?:IMO|флаг|flag|в\s+должности|\())/gi;
@@ -393,5 +408,5 @@
     return res;
   }
 
-  window.CrewScan = { read, parse, findDates, warm: () => ocrWorker().then(() => true).catch(() => false) };
+  window.CrewScan = { read, parse, findDates, seaService: (x) => seaService(norm(x)), seaGuess: (x) => seaGuess(norm(x)), warm: () => ocrWorker().then(() => true).catch(() => false) };
 })();
