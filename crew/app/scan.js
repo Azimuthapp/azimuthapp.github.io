@@ -164,6 +164,19 @@
     }
     return out;
   }
+  // Номер мореходной книжки (серия 2 буквы + 7 цифр) напечатан мелко, часто на развороте боком — отдельный проход
+  const BOOK_NO = /(?<![A-ZА-Я])([MМ][KК]|[A-ZА-Я]{2})\s?[-№]?\s?(\d{7})(?!\d)/;
+  async function bookNumberPass(c, deg0) {
+    for (const deg of [deg0].concat([0, 90, 270, 180].filter((d) => d !== deg0))) {
+      const r = deg ? rotate(c, deg) : c;
+      for (const [left, psm] of [[0, 11], [0.5, 11], [0.5, 6]]) {
+        const t = await ocrCanvas(band(r, 0, 1, left), false, psm, true);
+        const m = BOOK_NO.exec(t.replace(/[О]/g, '0'));
+        if (m && /[MМ][KК]/.test(m[1])) return 'Seaman book No ' + m[0];
+      }
+    }
+    return '';
+  }
   const NO_DATES_PASS = /^(passport|seaman_id|seaman_book|seatime)$/;
   async function ocrBest(canvases, onProgress) {
     let text = '';
@@ -175,7 +188,11 @@
       const extra = await mrzPass(canvases[0], degs[0]);
       if (extra) text += '\n' + extra;
     }
-    const p1 = parse(text);
+    let p1 = parse(text);
+    if (p1.type === 'seaman_book' && !p1.number && canvases.length === 1) {
+      if (onProgress) onProgress('ocr', 0.85);
+      const extra = await bookNumberPass(canvases[0], degs[0]); if (extra) { text += '\n' + extra; p1 = parse(text); }
+    }
     if (!p1.until && !p1.unlimited && !NO_DATES_PASS.test(p1.type)) {
       if (onProgress) onProgress('ocr', 0.9);
       for (let i = 0; i < canvases.length; i++) {
@@ -244,7 +261,8 @@
   // номер (русская и английская стороны свидетельства), если на ней нет ни номера, ни даты выдачи (вторая страница
   // диплома, разворот книжки) или если тип и даты совпадают (номер не прочитался на одной из сторон).
   function langOf(t) { const ru = (String(t).match(/[а-яё]/gi) || []).length, en = (String(t).match(/[a-z]/gi) || []).length; return ru > en * 2 ? 'ru' : en > ru * 2 ? 'en' : ''; }
-  const FAM = /^(coc|gmdss|endorsement|cop)$/; // диплом и его вторая страница (подтверждение) часто распознаются разными типами
+  const FAM = /^(coc|gmdss|endorsement|cop)$/;
+  const FIVE_YEARS = /^(bst|pscrb|frb|aff|ff|mfa|mcare|sdsd|sat|ecdis|radar|imdg|gas_detect|sash|oil_basic|oil_adv|chem_adv|gas_basic|gas_adv|igf_basic|igf_adv|polar_basic|polar_adv|brm|hv|dp)$/; // диплом и его вторая страница (подтверждение) часто распознаются разными типами
   function split(texts) {
     const ID = /^(passport|seaman_id|seaman_book)$/;
     const key = (n) => { const d = String(n || '').replace(/\D/g, ''); return d.length >= 5 ? d.slice(-6) : ''; };
@@ -437,6 +455,7 @@
   const REG_TYPES = /^(coc|cop|gmdss|endorsement|sso|mcare|cook)$/;
   function findNumber(t, type) {
     const reg = regNumber(t); if (reg && REG_TYPES.test(type || '')) return reg;
+    if (type === 'seaman_book') { const b = /(?<![A-ZА-Я])([MМ][KК])\s?[-№]?\s?(\d{7})(?!\d)/.exec(t.replace(/(?<=[MМ][KК]\s?)[ОO](?=\d)/g, '0')); if (b) return 'МК ' + b[2]; }
     const sid = /(?:УЛМ|SID)[^\n]{0,40}?\b(?:RUS|РУС)\s*[«"“']?\s*((?:\d\s?){7})(?!\d)/i.exec(t) || /(?:RUS|РУС)\s*[«"“']?\s*((?:\d\s?){7})(?!\s?\d)/.exec(t.split('\n').filter((l) => !/<</.test(l)).join('\n'));
     if (sid && /удостоверени[ея]\s+личности\s+моряка|seafarer.?s\s+identity/i.test(t)) return sid[1].replace(/\s/g, '');
     const re = /(?:№|N[oº°]\.?|N[e¢]|No:|Number|Номер|Cert(?:ificate)?\.?\s*No\.?|Серия\s+и\s+номер|Series\s+and\s+number)\s*[:.]?\s*([A-ZА-Я0-9][A-ZА-Я0-9\-\/ ]{2,24}[A-ZА-Я0-9])/gi;
@@ -597,6 +616,26 @@
       return best && cnt[best] > (cnt[x.v] || 0) ? { ...x, v: best } : x;
     };
     until = vote(until); issued = vote(issued);
+    // Свидетельства о подготовке выдаются на 5 лет: «до» = выдача + 5 лет (минус день). Если одна из дат прочиталась с ошибкой
+    // (печать закрыла цифру), исправляем её по второй — той, что встретилась в тексте чаще или стоит в правильном году.
+    if (issued && until && FIVE_YEARS.test(type)) {
+      const add = (v, y, dd) => { const [Y, M, D] = v.split('-').map(Number); const e = new Date(Date.UTC(Y + y, M - 1, D + dd)); return e.toISOString().slice(0, 10); };
+      const e1 = add(issued.v, 5, -1), e2 = add(issued.v, 5, 0), n = (v) => dates.filter((d) => d.v === v).length;
+      const dy = +until.v.slice(0, 4) - +issued.v.slice(0, 4);
+      const c1 = add(until.v, -5, 1), c2 = add(until.v, -5, 0);
+      if (until.v !== e1 && until.v !== e2 && (n(e1) || n(e2))) until = { ...until, v: n(e1) ? e1 : e2 };
+      else if (until.v !== e1 && until.v !== e2 && (n(c1) || n(c2))) issued = { ...issued, v: n(c2) ? c2 : c1 };
+      else if (until.v !== e1 && until.v !== e2) {
+        if (dy === 5 && until.v.slice(0, 7) === e1.slice(0, 7)) {
+          if (n(issued.v) > n(until.v)) until = { ...until, v: e1 };
+          else if (n(until.v) > n(issued.v)) issued = { ...issued, v: add(until.v, -5, 1) };
+        } else if (dy !== 5 && (until.v.slice(5) === issued.v.slice(5) || add(until.v, 0, 1).slice(5) === issued.v.slice(5) || Math.abs(dy - 5) <= 9 && until.v.slice(5, 7) === issued.v.slice(5, 7))) {
+          // год прочитан неверно у одной из дат: верим той, что ближе к сегодняшнему дню по смыслу (окончание — в будущем, выдача — в прошлом)
+          if (until.v > today) issued = { ...issued, v: add(until.v, -5, 1) };
+          else if (issued.v <= today) until = { ...until, v: e1 };
+        }
+      }
+    }
     if (issued && !until && issued.v > today) { until = issued; issued = null; const f2 = free.filter((v) => v < until.v); if (f2.length) issued = { v: f2[0] }; }
     // «Valid for 5 years / 12 months», «действительно в течение 5 лет»
     if (!until && issued) {
@@ -634,8 +673,28 @@
     if ((res.type === 'seaman_book' || res.type === 'inland') && !(until && until.label)) { res.until = ''; res.untilCalc = false; }
     if (res.type === 'inland') { const m = /(\d{2}[.\/]\d{2}[.\/]\d{4})\s*\n?\s*дата\s+выдачи/i.exec(t); if (m) { const d = findDates(m[1])[0]; if (d) res.issued = d.v; } }
     if (res.type === 'passport' && res.until && (!res.issued || res.issued >= res.until || res.issued > today)) res.issued = (+res.until.slice(0, 4) - 10) + res.until.slice(4);
+    // Даты, которые стоит проверить глазами: у 5-летних свидетельств нет даты выдачи или срок не равен «выдача + 5 лет»; у диплома нет даты выдачи
+    if (FIVE_YEARS.test(res.type) && !res.unlimited) {
+      const plus5 = (v, dd) => { const [Y, M, D] = v.split('-').map(Number); return new Date(Date.UTC(Y + 5, M - 1, D + dd)).toISOString().slice(0, 10); };
+      res.doubt = !res.issued || !res.until || (res.until !== plus5(res.issued, -1) && res.until !== plus5(res.issued, 0));
+    } else if (/^(coc|gmdss)$/.test(res.type)) res.doubt = !res.issued;
     return res;
   }
 
-  window.CrewScan = { read, parse, split, findDates, seaService: (x) => seaService(norm(x)), seaGuess: (x) => seaGuess(norm(x)), warm: () => ocrWorker().then(() => true).catch(() => false) };
+  // Номер документа часто повторяется на других страницах того же файла (перечень свидетельств в дипломе).
+  // Если номер нигде больше не встречается, а на других страницах есть такой же, отличающийся одной цифрой, — это ошибка чтения.
+  function crossNumbers(numbers, texts) {
+    const digitsOf = (n) => (n || '').replace(/\D/g, '');
+    const all = numbers.map(digitsOf);
+    return numbers.map((n, i) => {
+      const d = all[i]; if (d.length < 6) return n;
+      const others = texts.filter((_, j) => j !== i).join(' ').replace(/(\d)[ \u00a0](?=\d)/g, '$1');
+      const runs = others.match(/\d+/g) || [];
+      if (runs.includes(d)) return n;
+      const cand = [...new Set(runs.filter((r) => r.length === d.length && r !== d && !all.includes(r) && [...r].filter((c, k) => c !== d[k]).length === 1))];
+      if (cand.length !== 1) return n;
+      let k = 0; return n.replace(/\d/g, () => cand[0][k++]);
+    });
+  }
+  window.CrewScan = { read, parse, split, crossNumbers, findDates, seaService: (x) => seaService(norm(x)), seaGuess: (x) => seaGuess(norm(x)), warm: () => ocrWorker().then(() => true).catch(() => false) };
 })();
