@@ -59,17 +59,18 @@ window.AppBack = function () {
   const DAY = 86400000;
   const at = (ymd, h) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(ymd || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], h, 0, 0).getTime() : NaN; };
   const ru = (ms) => { const d = new Date(ms); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); };
-  const days = (n) => { const a = n % 10, b = n % 100; return n + ' ' + (a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней'); };
+  const L = (ru, en) => (window.CrewI18n && window.CrewI18n.lang === 'en' ? en : ru);
+  const days = (n) => { const a = n % 10, b = n % 100; return n + ' ' + L(a === 1 && b !== 11 ? 'день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'дня' : 'дней', n === 1 ? 'day' : 'days'); };
   function compute(st, nowMs) {
     const out = [], now = nowMs || Date.now(), r = st.remind || [];
     const add = (id, t, title, text) => { if (t > now + 60000) out.push({ id, at: t, title, text }); };
     if (r[0] !== false) {
       (st.docs || []).forEach((d, i) => {
         const end = at(d.until, 10); if (isNaN(end)) return;
-        const name = d.title || d.label || 'документ';
-        [[90, 'через 3 месяца'], [30, 'через 30 дней'], [7, 'через неделю'], [0, 'сегодня']].forEach(([n, w], j) => {
-          add(1000 + i * 4 + j, end - n * DAY, 'Срок документа: ' + name,
-            n ? 'Истекает ' + w + ', ' + ru(end) + '. Начни продление заранее, чтобы не сорвать контракт.' : 'Срок истекает сегодня. Проверь продление.');
+        const name = (L('', d.titleEn) || d.title || d.label || L('документ', 'document'));
+        [[180, L('через 6 месяцев', 'in 6 months')], [90, L('через 3 месяца', 'in 3 months')], [30, L('через месяц', 'in a month')], [7, L('через неделю', 'in a week')], [0, L('сегодня', 'today')]].forEach(([n, w], j) => {
+          add(1000 + i * 5 + j, end - n * DAY, L('Срок документа: ', 'Document expiry: ') + name,
+            n ? L('Истекает ' + w + ', ' + ru(end) + '. Начни продление заранее, чтобы не сорвать контракт.', 'Expires ' + w + ', ' + ru(end) + '. Start the renewal early so it does not delay your contract.') : L('Срок истекает сегодня. Проверь продление.', 'Expires today. Check the renewal.'));
         });
       });
     }
@@ -78,9 +79,9 @@ window.AppBack = function () {
       (st.contracts || []).forEach((c, i) => {
         const s = at(c.from, 9), e = at(c.to, 9);
         if (isNaN(s) || isNaN(e) || e < today.getTime()) return;
-        const v = c.vessel || 'судно';
-        [30, 7, 1].forEach((n, j) => add(500 + i * 4 + j, e - n * DAY, 'До конца контракта ' + days(n), (n === 1 ? 'Завтра списание с ' + v + '. ' : '') + 'Проверь документы и обнови резюме для следующего контракта.'));
-        add(503 + i * 4, e, 'Сегодня списание', 'Не забудь внести контракт в стаж и сохранить справку о плавании.');
+        const v = c.vessel || L('судно', 'the vessel');
+        [30, 7, 1].forEach((n, j) => add(500 + i * 4 + j, e - n * DAY, L('До конца контракта ', 'Contract ends in ') + days(n), (n === 1 ? L('Завтра списание с ' + v + '. ', 'Tomorrow you sign off ' + v + '. ') : '') + L('Проверь документы и обнови резюме для следующего контракта.', 'Check your documents and update your CV for the next contract.')));
+        add(503 + i * 4, e, L('Сегодня списание', 'Sign-off today'), L('Не забудь внести контракт в стаж и сохранить справку о плавании.', 'Remember to add the contract to your sea service and keep the sea service testimonial.'));
       });
     }
     return out;
@@ -91,7 +92,7 @@ window.AppBack = function () {
   let last = '';
   setInterval(() => {
     const a = window.__app; if (!a || !a.state) return;
-    const st = a.state, sig = JSON.stringify([st.remind, (st.docs || []).map((d) => [d.title, d.until]), (st.contracts || []).map((c) => [c.vessel, c.from, c.to]), new Date().toDateString()]);
+    const st = a.state, sig = JSON.stringify([window.CrewI18n && window.CrewI18n.lang, st.remind, (st.docs || []).map((d) => [d.title, d.until]), (st.contracts || []).map((c) => [c.vessel, c.from, c.to]), new Date().toDateString()]);
     if (sig === last) return;
     last = sig;
     try { N.setReminders(JSON.stringify(compute(st))); } catch (e) {}

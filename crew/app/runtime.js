@@ -35,6 +35,11 @@
     return v;
   }
   const str = (v) => (v == null || v === false ? '' : v === true ? 'true' : String(v));
+  // Язык интерфейса (i18n.js): в английском режиме текст шаблона и подставленные значения переводятся по словарю
+  const I = () => window.CrewI18n && window.CrewI18n.lang === 'en' ? window.CrewI18n : null;
+  const trv = (v) => { const i = I(); return i && typeof v === 'string' ? i.tr(v) : v; };
+  const trt = (t) => { const i = I(); return i ? i.tr(t) : t; };
+  const TR_ATTR = { placeholder: 1, 'aria-label': 1, title: 1, alt: 1 };
   function interp(text, scope) {
     const m = /^\{\{([^}]*)\}\}$/.exec(text.trim());
     if (m && text.trim() === text) return look(scope, m[1]);
@@ -46,7 +51,7 @@
   // Шаблон -> массив описаний узлов
   function build(nodes, scope, out) {
     for (const n of nodes) {
-      if (n.nodeType === 3) { const t = n.nodeValue; out.push({ text: t.indexOf('{{') < 0 ? t : t.replace(HOLE, (_, e) => str(look(scope, e))) }); continue; }
+      if (n.nodeType === 3) { const t = trt(n.nodeValue); out.push({ text: t.indexOf('{{') < 0 ? t : t.replace(HOLE, (_, e) => str(trv(look(scope, e)))) }); continue; }
       if (n.nodeType !== 1) continue;
       // <select> в шаблоне пишется как <sc-select>: старые WebView и Safari выкидывают <sc-for> из настоящего <select> при разборе
       const tag = /^sc-(select|table|thead|tbody|tr|th|td)$/.test(n.localName) ? n.localName.slice(3) : n.localName;
@@ -68,7 +73,8 @@
         const name = a.name;
         if (name.startsWith('hint-')) continue;
         if (EV[name]) { const f = a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : null; if (typeof f === 'function') v.ev[EV[name]] = f; continue; }
-        const val = a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value;
+        let val = a.value.indexOf('{{') >= 0 ? interp(a.value, scope) : a.value;
+        if (TR_ATTR[name] && typeof val === 'string') val = trt(val);
         if (val === false || val == null) continue;
         v.attrs[name] = val === true ? '' : String(val);
       }

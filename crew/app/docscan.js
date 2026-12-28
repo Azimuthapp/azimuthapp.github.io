@@ -32,7 +32,8 @@
 .ds-pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 `;
   let cssDone = false;
-  function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  const T = (x) => (window.CrewI18n ? window.CrewI18n.tr(x) : x);
+  function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = T(html); return e; }
 
   // ===== поиск листа на кадре =====
   // Яркий лист на более тёмном фоне: порог Оцу, самая большая связная светлая область, 4 крайние точки.
@@ -178,7 +179,7 @@
     close.onclick = () => finish(false);
     function renderThumbs() {
       thumbs.innerHTML = ''; pages.forEach((b) => { const i = el('img'); i.src = URL.createObjectURL(b); thumbs.appendChild(i); });
-      title.textContent = pages.length ? 'Сканер · страниц: ' + pages.length : 'Сканер документов';
+      title.textContent = pages.length ? T('Сканер · страниц:') + ' ' + pages.length : T('Сканер документов');
     }
     const doneBtn = () => { const b = el('button', 'ds-btn gold', 'Готово'); b.disabled = !pages.length; b.onclick = () => finish(true); return b; };
     const fileBtn = (label, capture) => { const l = el('label', 'ds-btn ds-pick', label), inp = el('input'); inp.type = 'file'; inp.accept = 'image/*'; if (capture) inp.setAttribute('capture', 'environment');
@@ -195,7 +196,7 @@
       const v = el('video'); v.setAttribute('playsinline', ''); v.muted = true; v.srcObject = stream; stage.appendChild(v);
       const ov = el('canvas', 'ds-ov'); stage.appendChild(ov);
       const hint = el('div', 'ds-hint', 'Наведите камеру на документ'); stage.appendChild(hint);
-      const shot = el('button', 'ds-shot'); shot.setAttribute('aria-label', 'Снять');
+      const shot = el('button', 'ds-shot'); shot.setAttribute('aria-label', T('Снять'));
       bar.append(fileBtn('Из галереи'), shot, doneBtn());
       try { await v.play(); } catch (e) { /* автозапуск */ }
       const tick = () => {
@@ -207,8 +208,8 @@
           const moved = !lastQuad || q.some((p, i) => Math.hypot(p[0] - lastQuad[i][0], p[1] - lastQuad[i][1]) > 0.02); stable = moved ? 0 : stable + 1; lastQuad = q;
           g.beginPath(); q.forEach(([x, y], i) => (i ? g.lineTo(x * ov.width, y * ov.height) : g.moveTo(x * ov.width, y * ov.height))); g.closePath();
           g.fillStyle = 'rgba(226,196,138,0.16)'; g.fill(); g.lineWidth = 3; g.strokeStyle = stable > 2 ? '#7fd1a0' : '#e2c48a'; g.stroke();
-          hint.textContent = stable > 2 ? 'Держите ровно и нажмите кнопку' : 'Лист найден';
-        } else { lastQuad = null; stable = 0; hint.textContent = 'Положите документ на тёмный фон, весь лист в кадре'; }
+          hint.textContent = T(stable > 2 ? 'Держите ровно и нажмите кнопку' : 'Лист найден');
+        } else { lastQuad = null; stable = 0; hint.textContent = T('Положите документ на тёмный фон, весь лист в кадре'); }
         loop = setTimeout(tick, 220);
       };
       tick();
@@ -257,8 +258,8 @@
       const again = el('button', 'ds-btn', 'Переснять'), ok = el('button', 'ds-btn gold', 'Сохранить');
       again.onclick = () => { window.removeEventListener('resize', draw); thumbs.style.display = ''; camera(); };
       ok.onclick = async () => {
-        if (!convex(quad)) { hint.textContent = 'Углы перепутаны: поставьте их по краям листа'; return; }
-        ok.disabled = true; hint.textContent = 'Выравниваю…';
+        if (!convex(quad)) { hint.textContent = T('Углы перепутаны: поставьте их по краям листа'); return; }
+        ok.disabled = true; hint.textContent = T('Выравниваю…');
         await new Promise((r) => setTimeout(r, 30));
         let out = warp(img, iw, ih, quad, 2400);
         if (mode === 'doc') out = enhance(out);
@@ -266,7 +267,7 @@
         if (opts.single) { finish(true); return; }
         camera();
       };
-      const rot = el('button', 'ds-btn', '↻'); rot.title = 'Повернуть';
+      const rot = el('button', 'ds-btn', '↻'); rot.title = T('Повернуть');
       rot.onclick = () => { const c = rotate90(img instanceof HTMLCanvasElement ? img : (() => { const t = document.createElement('canvas'); t.width = iw; t.height = ih; t.getContext('2d').drawImage(img, 0, 0); return t; })()); window.removeEventListener('resize', draw); edit(c, c.width, c.height); };
       const tools = el('div', 'ds-tools'); tools.append(seg, rot);
       bar.append(tools, again, ok);

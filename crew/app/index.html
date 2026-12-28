@@ -77,6 +77,8 @@ input, select, textarea { font: inherit; }
 .doc { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 14px; background: var(--card); border: 1px solid var(--edge); width: 100%; text-align: left; box-shadow: var(--shadow); }
 .thumb { width: 48px; height: 48px; border-radius: 10px; flex: none; background: var(--card2); display: grid; place-items: center; position: relative; overflow: hidden; color: var(--muted); }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.doc .thumb svg { color: var(--accent); }
+.doc .thumb:not(:has(img)) { background: var(--accentSoft); }
 .thumb .plus { position: absolute; right: 3px; bottom: 3px; font-size: 10px; background: rgba(0,0,0,0.6); color: #fff; border-radius: 6px; padding: 1px 4px; }
 .doc .t { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .doc .s { font-size: 13px; font-weight: 600; margin-top: 3px; }
@@ -156,7 +158,20 @@ input, select, textarea { font: inherit; }
 .add-photo { width: 80px; height: 80px; border-radius: 10px; border: 1.5px dashed var(--edge); background: var(--field); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; color: var(--muted); font-size: 12px; font-weight: 600; }
 .add-photo input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; }
 .viewer { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,0.92); display: grid; place-items: center; }
-.viewer img { max-width: 96%; max-height: 92%; border-radius: 6px; }
+.viewer { grid-template-rows: 1fr auto; place-items: stretch; }
+.viewer .vstage { position: relative; overflow: hidden; display: grid; place-items: center; touch-action: none; }
+.viewer .vimg { max-width: 96%; max-height: 96%; border-radius: 6px; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; cursor: zoom-in; will-change: transform; }
+.viewer .vimg.zoomed { cursor: grab; }
+.viewer .vbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); color: #E8EBF0; }
+.viewer .vbtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.viewer .vpos { font-variant-numeric: tabular-nums; font-size: 14px; }
+.viewer .vhint { font-size: 12px; opacity: 0.55; }
+@media (max-width: 520px) { .viewer .vhint { display: none; } }
+.search { position: relative; margin-top: 10px; }
+.search input { width: 100%; padding: 11px 38px 11px 38px; border-radius: 14px; border: 1px solid var(--edge); background: var(--field); color: var(--text); font: inherit; font-size: 15px; }
+.search input:focus { outline: none; border-color: var(--accent); }
+.search .ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); width: 18px; height: 18px; }
+.search .clr { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--muted); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
 .note { padding: 12px 14px; border-radius: 12px; background: var(--accentSoft); font-size: 14px; line-height: 1.45; }
 .switch { width: 46px; height: 28px; border-radius: 14px; position: relative; border: 0; flex: none; transition: background 0.2s; }
 .switch i { position: absolute; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.25); }
@@ -180,6 +195,13 @@ input, select, textarea { font: inherit; }
 .req .req-ok i { background: var(--green); color: #fff; }
 .req .req-no { color: var(--muted); }
 .req .req-no i { border: 1.5px solid var(--muted); opacity: 0.6; }
+.req span.req-no { cursor: pointer; }
+.req span.req-no:hover { color: var(--text); }
+.req .req-warn { color: var(--orange); }
+.req .req-warn i { background: var(--orange); color: #fff; }
+.req-ends { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--orange) 12%, transparent); font-size: 13px; line-height: 1.45; }
+.ready-card { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; }
+.ready-card .bulb { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent); }
 @media (max-width: 380px) { .req { grid-template-columns: 1fr; } }
 .busy { position: fixed; inset: 0; z-index: 45; background: rgba(7,12,22,0.94); display: grid; place-items: center; color: #fff; }
 .busy .box { width: min(320px, 86vw); text-align: center; }
@@ -305,6 +327,7 @@ input, select, textarea { font: inherit; }
   .cv-annex .cap { font: 11px Arial, sans-serif; color: #333; margin-bottom: 6px; }
   .cv-r { page-break-inside: avoid; break-inside: avoid; }
 }
+  .lang-seg { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; }
 </style>
 </head><body>
 <div id="app"></div>
@@ -364,11 +387,14 @@ input, select, textarea { font: inherit; }
             </div>
           </div>
         </sc-if>
+        <sc-if value="{{readyShow}}">
+          <button class="card tap ready-card" onClick="{{goDocs}}"><span class="bulb" style="background: {{readyColor}}; color: {{readyColor}}"></span><div class="grow"><div style="font-weight: 700">{{readyTitle}}</div><div class="small muted" style="margin-top: 2px">{{readyText}}</div></div><span class="chev muted"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
+        </sc-if>
         <sc-if value="{{docsOk}}">
           <div class="card row"><span style="color: var(--green)"><svg class="ic l" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M9 12l2 2 4-4"></path></svg></span><div class="grow"><div style="font-weight: 700">Все документы в порядке</div><div class="small muted">{{docsCount}}, ближайшие сроки не ранее чем через 3 месяца</div></div></div>
         </sc-if>
         <sc-if value="{{noDocs}}">
-          <button class="card tap row" style="text-align: left; width: 100%" onClick="{{addDoc}}"><span style="color: var(--accent)"><svg class="ic l" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg></span><div class="grow"><div style="font-weight: 700">Добавь первый документ</div><div class="small muted">Загрузи PDF или фото: название и сроки распознаются сами, напомню о продлении за 3 месяца</div></div><span class="chev muted"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
+          <button class="card tap row" style="text-align: left; width: 100%" onClick="{{addDoc}}"><span style="color: var(--accent)"><svg class="ic l" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg></span><div class="grow"><div style="font-weight: 700">Добавь первый документ</div><div class="small muted">Загрузи PDF или фото: название и сроки распознаются сами, напомню о продлении заранее</div></div><span class="chev muted"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
         </sc-if>
 
         <div class="stat-grid">
@@ -397,6 +423,8 @@ input, select, textarea { font: inherit; }
           <span class="grow"></span>
           <button class="chip" style="border: 0; background: transparent; color: var(--muted); padding: 0 4px" onClick="{{toggleSort}}"><svg class="ic s" viewBox="0 0 24 24"><path d="M21 16l-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"></path></svg>{{sortLabel}}</button>
         </div>
+        <sc-if value="{{showSearch}}"><div class="search"><svg class="ic" viewBox="0 0 24 24"><path d="M21 21l-4.3-4.3M11 19a8 8 0 1 0 0-16a8 8 0 1 0 0 16"></path></svg><input type="search" placeholder="Поиск: название, номер, BST, ECDIS…" value="{{q}}" onInput="{{setQ}}"><sc-if value="{{hasQ}}"><button class="clr" onClick="{{clearQ}}" aria-label="Очистить">✕</button></sc-if></div></sc-if>
+        <sc-if value="{{qEmpty}}"><div class="card small muted" style="text-align: center">Ничего не найдено. Попробуй часть названия или номера.</div></sc-if>
         <button class="card tap pkg-cta" onClick="{{openPkg}}"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"></path></svg><span class="grow"><b>Пакет для отдела кадров</b><br><span class="small muted">Отметь документы и анкету, получишь один ZIP для письма</span></span><span class="chev"><svg class="ic s" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></span></button>
         <sc-if value="{{hasDocs}}">
           <sc-for list="{{docSections}}" as="g">
@@ -404,7 +432,7 @@ input, select, textarea { font: inherit; }
           <div class="list grid2">
             <sc-for list="{{g.items}}" as="d">
               <button class="doc tap" style="--st: {{d.color}}" onClick="{{d.open}}">
-                <div class="thumb"><sc-if value="{{d.noPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path></svg></sc-if><sc-if value="{{d.hasPhoto}}"><img src="{{d.thumb}}" alt=""></sc-if><sc-if value="{{d.photoCount}}"><span class="plus">{{d.photoCount}}</span></sc-if></div>
+                <div class="thumb"><sc-if value="{{d.noPhoto}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{d.icon}}"></path></svg></sc-if><sc-if value="{{d.hasPhoto}}"><img src="{{d.thumb}}" alt=""></sc-if><sc-if value="{{d.photoCount}}"><span class="plus">{{d.photoCount}}</span></sc-if></div>
                 <div class="grow">
                   <div class="t">{{d.title}}</div>
                   <sc-if value="{{d.sub}}"><div class="small muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.sub}}</div></sc-if>
@@ -426,7 +454,10 @@ input, select, textarea { font: inherit; }
           <div class="card">
             <h3>{{reqTitle}}</h3>
             <div class="small" style="font-weight: 650">{{reqSub}}</div>
-            <div class="req"><sc-for list="{{reqList}}" as="r"><span class="{{r.cls}}"><i>{{r.mark}}</i>{{r.name}}</span></sc-for></div>
+            <label class="field" style="margin-top: 10px"><span>Следующее судно</span><sc-select value="{{prof.nextVtype}}" onChange="{{setNextVt}}"><sc-for list="{{vtOptions}}" as="o"><option value="{{o.v}}">{{o.l}}</option></sc-for></sc-select></label>
+            <div class="req"><sc-for list="{{reqList}}" as="r"><span class="{{r.cls}}" title="{{r.title}}" onClick="{{r.pick}}"><i>{{r.mark}}</i>{{r.name}}</span></sc-for></div>
+            <sc-if value="{{hasReqEnds}}"><div class="req-ends"><b>Истекут {{reqHorizon}}:</b><sc-for list="{{reqEndsList}}" as="e"><div>{{e.name}}: {{e.when}}</div></sc-for></div></sc-if>
+            <div class="small muted" style="margin-top: 8px">Нажми на документ, которого нет, чтобы сразу его добавить.</div>
             <div class="small muted" style="margin-top: 8px">Ориентир по ПДНВ. Точный список зависит от флага, типа судна и компании.</div>
           </div>
         </sc-if>
@@ -644,8 +675,11 @@ input, select, textarea { font: inherit; }
           </sc-if>
         </div>
         <div class="card">
+          <div class="row"><h3 class="grow" style="margin: 0">Язык</h3><div class="seg"><sc-for list="{{langs}}" as="f"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div></div>
+        </div>
+        <div class="card">
           <h3>Напоминания</h3>
-          <button class="row tap" style="width: 100%; border: 0; background: transparent; padding: 6px 0; text-align: left" onClick="{{flip0}}"><span class="grow"><b>Сроки документов</b><br><span class="small muted">За 90, 30 и 7 дней и в день окончания</span></span><span class="switch" style="background: {{sw0.track}}"><i style="left: {{sw0.knob}}"></i></span></button>
+          <button class="row tap" style="width: 100%; border: 0; background: transparent; padding: 6px 0; text-align: left" onClick="{{flip0}}"><span class="grow"><b>Сроки документов</b><br><span class="small muted">За 6, 3 и 1 месяц, за неделю и в день окончания</span></span><span class="switch" style="background: {{sw0.track}}"><i style="left: {{sw0.knob}}"></i></span></button>
           <button class="row tap" style="width: 100%; border: 0; background: transparent; padding: 6px 0; text-align: left; margin-top: 6px" onClick="{{flip1}}"><span class="grow"><b>Конец контракта</b><br><span class="small muted">За 30, 7 и 1 день до списания</span></span><span class="switch" style="background: {{sw1.track}}"><i style="left: {{sw1.knob}}"></i></span></button>
           <div class="small muted" style="margin-top: 8px">Уведомления приходят в Android-приложении. На iPhone в браузере их нет: проверяй главный экран.</div>
         </div>
@@ -843,7 +877,9 @@ input, select, textarea { font: inherit; }
     </div>
   </sc-if>
 
-  <sc-if value="{{viewerOpen}}"><div class="viewer" onClick="{{closeViewer}}"><img src="{{viewerUrl}}" alt=""></div></sc-if>
+  <sc-if value="{{viewerOpen}}"><div class="viewer"><div class="vstage"><img class="vimg" src="{{viewerUrl}}" alt=""></div>
+    <div class="vbar"><sc-if value="{{viewerMany}}"><button class="vbtn" onClick="{{viewerPrev}}" aria-label="Предыдущая"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"></path></svg></button><span class="vpos">{{viewerPos}}</span><button class="vbtn" onClick="{{viewerNext}}" aria-label="Следующая"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"></path></svg></button></sc-if>
+      <span class="grow"></span><span class="vhint">Двойное нажатие или колесо — увеличить</span><button class="vbtn" onClick="{{closeViewer}}" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></div></sc-if>
 
   <sc-if value="{{lockOpen}}">
     <div class="sheet-bg">
@@ -860,7 +896,7 @@ input, select, textarea { font: inherit; }
   <sc-if value="{{showOb}}">
     <div class="ob">
       <div class="in">
-        <div><div class="logo">AZIMUTH CREW</div>
+        <div><div class="seg lang-seg"><sc-for list="{{langs}}" as="f"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div><div class="logo">AZIMUTH CREW</div>
         <h2>Документы и стаж моряка</h2>
         <div class="muted">Помощник для контрактов: сроки, стаж и резюме в одном месте.</div></div><div>
         <div class="feat"><span class="i"><svg class="ic" viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path></svg></span><div><b>Документы под рукой</b><div class="small muted">PDF и фото сертификатов: название и сроки распознаются сами. Напомним о продлении за 3 месяца.</div></div></div>
@@ -874,18 +910,20 @@ input, select, textarea { font: inherit; }
   </sc-if>
 </div>
 </template>
+<script src="i18n.js"></script>
 <script src="nacl-fast.min.js"></script>
 <script src="native.js"></script>
 <script src="vendor/tesseract/tesseract.min.js"></script>
 <script src="scan.js"></script>
 <script src="docscan.js"></script>
+<script src="viewer.js"></script>
 <script src="runtime.js"></script>
 <script>
 // AZIMUTH Crew — документы и морской стаж моряка. Всё хранится на телефоне, без интернета.
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.5.2';
+const APP_VERSION = '1.6.0';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -975,13 +1013,32 @@ const VTYPES = [
   ['offshore', 'Оффшор (PSV/AHTS)', 'Offshore'], ['tug', 'Буксир', 'Tug'], ['fishing', 'Рыболовное', 'Fishing'], ['other', 'Другое', 'Other']
 ];
 const ENGLISH = ['', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Upper-Intermediate', 'Advanced', 'Fluent'];
-const nameOf = (list, k, en) => { const x = list.find((r) => r[0] === k); return x ? x[en ? 2 : 1] : ''; };
+// язык интерфейса (i18n.js): L('по-русски', 'in English'); названия из списков без третьего аргумента берутся на языке интерфейса
+const EN = () => !!(window.CrewI18n && window.CrewI18n.lang === 'en');
+const L = (ru, en) => (EN() ? en : ru);
+// название документа для списков на языке интерфейса
+const docTitle = (d) => EN() ? (nice(d.titleEn) || (/[a-z]/i.test(d.title || '') ? d.title : '') || nameOf(TY_ALL(), d.type, true) || d.title || d.titleRu) : (d.titleRu || d.title || nameOf(TY_ALL(), d.type, false));
+let TY_ALL = () => DOC_TYPES;
+const nameOf = (list, k, en) => { const x = list.find((r) => r[0] === k); return x ? x[(en === undefined ? EN() : en) ? 2 : 1] || x[1] : ''; };
+// названия из списков (должности, типы судов и документов) попадают в словарь перевода интерфейса
+if (window.CrewI18n) [RANKS, VTYPES, DOC_TYPES].forEach((l) => l.forEach((r) => { if (!window.CrewI18n.dict[r[1]]) window.CrewI18n.dict[r[1]] = r[2]; }));
+// значки разделов документов в списке
+const GROUP_ICON = {
+  id: 'M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',
+  comp: 'M12 14a6 6 0 1 0 0-12a6 6 0 1 0 0 12M8.5 12.9L7 22l5-3 5 3-1.5-9.1',
+  stcw: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24',
+  ship: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+  med: 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
+  other: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'
+};
+GROUP_ICON.mine = GROUP_ICON.other;
+const PL_EN = { 'день': ['day', 'days'], 'год': ['year', 'years'], 'документ': ['document', 'documents'] };
 
 const p2 = (n) => String(n).padStart(2, '0');
 const ymd = (d) => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
 const parse = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
 const ru = (s) => { const d = parse(s); return d ? p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() : ''; };
-const plural = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y === 1 ? a : y >= 2 && y <= 4 ? b : c; };
+const plural = (n, a, b, c) => { if (EN() && PL_EN[a]) return Math.abs(n) === 1 ? PL_EN[a][0] : PL_EN[a][1]; const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y === 1 ? a : y >= 2 && y <= 4 ? b : c; };
 const daysW = (n) => n + ' ' + plural(n, 'день', 'дня', 'дней');
 const today0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const diffDays = (a, b) => Math.round((b - a) / DAY);
@@ -990,7 +1047,7 @@ const ymdText = (days) => {
   const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), d = days % 365 % 30;
   const out = [];
   if (y) out.push(y + ' ' + plural(y, 'год', 'года', 'лет'));
-  if (m) out.push(m + ' мес');
+  if (m) out.push(m + L(' мес', ' mo'));
   if (d || !out.length) out.push(d + ' ' + plural(d, 'день', 'дня', 'дней'));
   return out.join(' ');
 };
@@ -1007,7 +1064,7 @@ class Component extends DCLogic {
       docs: [], contracts: [], remind: [true, true],
       pro: false, rawId: (() => { const a = '0123456789abcdef'; let s = ''; for (let i = 0; i < 16; i++) s += a.charAt(Math.floor(Math.random() * 16)); return s; })(),
       devCode: 'AN-…', codeInput: '', codeMsg: '', codeOk: false, agree: false,
-      customTypes: [], edDoc: null, edCon: null, scan: null, withScans: true, cvOpen: 'main', viewer: '', del: '', note: '', docFilter: 'all', sort: 'until', photos: {}, lock: '', pkg: null
+      customTypes: [], edDoc: null, edCon: null, scan: null, withScans: true, cvOpen: 'main', viewer: '', viewerList: [], q: '', del: '', note: '', docFilter: 'all', sort: 'until', photos: {}, lock: '', pkg: null
     };
     this.loaded = false;
   }
@@ -1066,13 +1123,21 @@ class Component extends DCLogic {
       const blob = new Blob([JSON.stringify({ app: 'azimuth-crew', v: 1, at: new Date().toISOString(), data, files })], { type: 'application/json' });
       const name = 'azimuth-crew-' + ymd(new Date()) + '.json';
       if (window.AzimuthNative && window.AzimuthNative.saveFile) {
-        window.AzimuthNative.saveFile(name, 'application/json', (await this.blobToData(blob)).split(',')[1]);
-        this.setState({ lastBackup: ymd(new Date()), note: 'Копия сохранена в «Загрузки / AZIMUTH Crew»: ' + name + '. Перешли её себе в облако или на почту: из неё всё восстановится на новом телефоне.' });
+        const b64 = (await this.blobToData(blob)).split(',')[1];
+        // сохранить в «Загрузки» и сразу предложить отправить копию в облако или на почту
+        if (window.AzimuthNative.shareFile) window.AzimuthNative.shareFile(name, 'application/json', b64, name); else window.AzimuthNative.saveFile(name, 'application/json', b64);
+        this.setState({ lastBackup: ymd(new Date()), note: L('Копия сохранена в «Загрузки / AZIMUTH Crew»: ' + name + '. Перешли её себе в облако или на почту: из неё всё восстановится на новом телефоне.', 'Backup saved to Downloads / AZIMUTH Crew: ' + name + '. Send it to your cloud or email: everything can be restored from it on a new phone.') });
         return;
+      }
+      // телефон в браузере (iPhone): сразу меню «Поделиться» — iCloud Drive, Google Диск, почта, мессенджер
+      const file = new File([blob], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+        try { await navigator.share({ files: [file], title: name }); this.setState({ lastBackup: ymd(new Date()), note: L('Копия отправлена: ' + name + '. Из неё всё восстановится на новом телефоне.', 'Backup sent: ' + name + '. Everything can be restored from it on a new phone.') }); return; }
+        catch (e) { if (e && e.name === 'AbortError') return; }
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); a.remove();
-      this.setState({ lastBackup: ymd(new Date()), note: 'Копия сохранена в файл ' + name + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.' });
+      this.setState({ lastBackup: ymd(new Date()), note: L('Копия сохранена в файл ' + name + '. Сохрани его в облако или на компьютер: из него всё восстановится на новом телефоне.', 'Backup saved to ' + name + '. Keep it in the cloud or on a computer: everything can be restored from it on a new phone.') });
     } catch (e) { this.setState({ note: 'Не получилось сохранить копию. Попробуй ещё раз.' }); }
   }
   importBackup(e) {
@@ -1084,9 +1149,9 @@ class Component extends DCLogic {
         if (!j || j.app !== 'azimuth-crew' || !j.data) throw new Error('bad');
         for (const id of Object.keys(j.files || {})) { const blob = await (await fetch(j.files[id])).blob(); await this.idbPut(id, blob); }
         const patch = {}; this.saveKeys().forEach((k) => { if (j.data[k] !== undefined && k !== 'rawId' && k !== 'pro') patch[k] = j.data[k]; }); patch.lastBackup = String(j.at || '').slice(0, 10) || ymd(new Date()); patch.backupSnooze = '';
-        this.setState({ ...patch, note: 'Данные восстановлены из копии от ' + ru(String(j.at || '').slice(0, 10)) + '.' });
+        this.setState({ ...patch, note: L('Данные восстановлены из копии от ', 'Data restored from the backup of ') + ru(String(j.at || '').slice(0, 10)) + '.' });
         setTimeout(() => this.loadPhotos(), 50);
-      } catch (err) { this.setState({ note: 'Это не файл копии ' + APP_NAME + '.' }); }
+      } catch (err) { this.setState({ note: L('Это не файл копии ', 'This is not a backup file of ') + APP_NAME + '.' }); }
     };
     r.readAsText(f); e.target.value = '';
   }
@@ -1096,12 +1161,12 @@ class Component extends DCLogic {
     const u = parse(d.until);
     if (!u) return { key: 'none', label: 'Бессрочный', short: 'бессрочно', color: 'var(--muted)', left: Infinity };
     const left = diffDays(now, u);
-    if (left < 0) return { key: 'expired', label: 'Истёк ' + ru(d.until), short: 'истёк', color: 'var(--red)', left };
+    if (left < 0) return { key: 'expired', label: L('Истёк ', 'Expired ') + ru(d.until), short: 'истёк', color: 'var(--red)', left };
     if (left === 0) return { key: 'soon', label: 'Истекает сегодня', short: 'сегодня', color: 'var(--red)', left };
-    if (left <= 90) return { key: 'soon', label: 'Осталось ' + daysW(left), short: daysW(left), color: 'var(--orange)', left };
-    if (hz && u < hz.d) return { key: 'contract', label: (hz.on ? 'Истечёт до конца контракта: ' : 'Истечёт во время следующего рейса: ') + ru(d.until), short: 'на рейсе', color: 'var(--orange)', left };
+    if (left <= 90) return { key: 'soon', label: L('Осталось ' + daysW(left), daysW(left) + ' left'), short: daysW(left), color: 'var(--orange)', left };
+    if (hz && u < hz.d) return { key: 'contract', label: (hz.on ? L('Истечёт до конца контракта: ', 'Expires before the contract ends: ') : L('Истечёт во время следующего рейса: ', 'Expires during the next voyage: ')) + ru(d.until), short: 'на рейсе', color: 'var(--orange)', left };
     const m = Math.floor(left / 30.4);
-    return { key: 'ok', label: 'Действует до ' + ru(d.until), short: m >= 12 ? Math.floor(m / 12) + ' ' + plural(Math.floor(m / 12), 'год', 'года', 'лет') + (m % 12 ? ' ' + (m % 12) + ' мес' : '') : m + ' мес', color: 'var(--green)', left };
+    return { key: 'ok', label: L('Действует до ', 'Valid until ') + ru(d.until), short: m >= 12 ? Math.floor(m / 12) + ' ' + plural(Math.floor(m / 12), 'год', 'года', 'лет') + (m % 12 ? ' ' + (m % 12) + L(' мес', ' mo') : '') : m + L(' мес', ' mo'), color: 'var(--green)', left };
   }
   conDays(c, now) {
     const a = parse(c.from); if (!a) return 0;
@@ -1131,11 +1196,11 @@ class Component extends DCLogic {
     if (!window.CrewScan) { this.setState({ note: 'Модуль распознавания не загрузился. Перезапусти приложение.' }); return; }
     const items = [], ph = { ...this.state.photos }, N = files.length;
     for (let i = 0; i < N; i++) {
-      const head = N > 1 ? 'Справка ' + (i + 1) + ' из ' + N + ': ' : '';
-      this.setState({ scan: { stage: 'reading', pct: Math.round((i / N) * 100), label: head + 'открываю…' } });
+      const head = N > 1 ? L('Справка ', 'Testimonial ') + (i + 1) + L(' из ', ' of ') + N + ': ' : '';
+      this.setState({ scan: { stage: 'reading', pct: Math.round((i / N) * 100), label: head + L('открываю…', 'opening…') } });
       const pids = [];
       try {
-        const r = await window.CrewScan.read(files[i], (st0, pr) => this.setState({ scan: { stage: 'reading', pct: Math.round(((i + (pr || 0)) / N) * 100), label: head + (st0 === 'pdf' ? 'читаю PDF…' : 'распознаю текст…') } }));
+        const r = await window.CrewScan.read(files[i], (st0, pr) => this.setState({ scan: { stage: 'reading', pct: Math.round(((i + (pr || 0)) / N) * 100), label: head + (st0 === 'pdf' ? L('читаю PDF…', 'reading PDF…') : L('распознаю текст…', 'recognising text…')) } }));
         for (let j = 0; j < r.pages.length; j++) { const pid = 's' + Date.now() + '-' + i + '-' + j + '-' + Math.floor(Math.random() * 1e6); await this.idbPut(pid, r.pages[j]); pids.push(pid); ph[pid] = URL.createObjectURL(r.pages[j]); }
         let cs = window.CrewScan.seaService(r.text);
         if (!cs.length) cs = window.CrewScan.seaGuess(r.text);
@@ -1197,7 +1262,7 @@ class Component extends DCLogic {
       const list = files.slice(0, 60);
       for (let i = 0; i < list.length; i++) {
         const r = await window.CrewScan.read(list[i], (st, pr, info) => {
-          const head = info && info.pages > 1 ? 'Страница ' + info.page + ' из ' + info.pages + ': ' : list.length > 1 ? 'Файл ' + (i + 1) + ' из ' + list.length + ': ' : '';
+          const head = info && info.pages > 1 ? L('Страница ', 'Page ') + info.page + L(' из ', ' of ') + info.pages + ': ' : list.length > 1 ? L('Файл ', 'File ') + (i + 1) + L(' из ', ' of ') + list.length + ': ' : '';
           const t = label[st] || 'распознаю…';
           this.setState({ scan: { stage: 'reading', pct: Math.round(((i + (pr || 0)) / list.length) * 100), label: head ? head + t : t.charAt(0).toUpperCase() + t.slice(1) } });
         });
@@ -1263,11 +1328,11 @@ class Component extends DCLogic {
       if (window.AzimuthNative && window.AzimuthNative.saveFile) {
         const data = (await this.blobToData(blob)).split(',')[1];
         window.AzimuthNative.saveFile(name, 'application/msword', data);
-        this.setState({ note: 'Анкета сохранена в «Загрузки / AZIMUTH Crew»: ' + name });
+        this.setState({ note: L('Анкета сохранена в «Загрузки / AZIMUTH Crew»: ', 'Application form saved to Downloads / AZIMUTH Crew: ') + name });
         return;
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      this.setState({ note: 'Анкета сохранена: ' + name + '. Её можно открыть и поправить в Word.' });
+      this.setState({ note: L('Анкета сохранена: ' + name + '. Её можно открыть и поправить в Word.', 'Application form saved: ' + name + '. You can open and edit it in Word.') });
     } catch (e) { this.setState({ note: 'Не получилось сохранить анкету в Word.' }); }
   }
   // анкета Application for Employment в виде .doc (берётся с листа анкеты; если он не на экране — открывается на миг)
@@ -1359,7 +1424,7 @@ class Component extends DCLogic {
       const grp = (d) => { const r = TY.find((x) => x[0] === d.type); return DOC_GROUPS.findIndex((g) => g[0] === (r ? r[3] : 'other')); };
       for (const d of docs.slice().sort((a, b) => grp(a) - grp(b))) {
         n++;
-        const en = nice(d.titleEn) || nameOf(TY.map((r) => [r[0], r[2]]), d.type) || this.translit(d.titleRu || d.title) || 'Document';
+        const en = nice(d.titleEn) || nameOf(TY, d.type, true) || this.translit(d.titleRu || d.title) || 'Document';
         const k = await addScans(d.pids, p2(n) + '_' + safe(en) + (d.number ? '_' + safe(d.number) : ''));
         list.push(p2(n) + '. ' + en + (d.number ? ', No ' + d.number : '') + (d.issued ? ', issued ' + ru(d.issued) : '') + (d.until ? ', valid until ' + ru(d.until) : ', unlimited') + (k ? '' : ' (no scan)'));
       }
@@ -1376,15 +1441,15 @@ class Component extends DCLogic {
       const subject = 'Documents: ' + who + (rank ? ', ' + rank : '');
       if (window.AzimuthNative && window.AzimuthNative.shareFile) {
         window.AzimuthNative.shareFile(name, 'application/zip', (await this.blobToData(blob)).split(',')[1], subject);
-        this.setState({ pkg: null, note: 'Архив ' + name + ' сохранён в «Загрузки / AZIMUTH Crew». Выбери почту, чтобы отправить его в отдел кадров.' });
+        this.setState({ pkg: null, note: L('Архив ' + name + ' сохранён в «Загрузки / AZIMUTH Crew». Выбери почту, чтобы отправить его в отдел кадров.', 'Archive ' + name + ' saved to Downloads / AZIMUTH Crew. Choose your email app to send it to HR.') });
         return;
       }
       const file = new File([blob], name, { type: 'application/zip' });
       if (navigator.canShare && navigator.share && /iPhone|iPad|Android/i.test(navigator.userAgent) && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: subject }); this.setState({ pkg: null, note: 'Архив ' + name + ' готов.' }); return; } catch (e) { if (e && e.name === 'AbortError') { this.setState({ pkg: { ...this.state.pkg, busy: false } }); return; } }
+        try { await navigator.share({ files: [file], title: subject }); this.setState({ pkg: null, note: L('Архив ' + name + ' готов.', 'Archive ' + name + ' is ready.') }); return; } catch (e) { if (e && e.name === 'AbortError') { this.setState({ pkg: { ...this.state.pkg, busy: false } }); return; } }
       }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      this.setState({ pkg: null, note: 'Архив ' + name + ' сохранён. Прикрепи его к письму в отдел кадров.' });
+      this.setState({ pkg: null, note: L('Архив ' + name + ' сохранён. Прикрепи его к письму в отдел кадров.', 'Archive ' + name + ' saved. Attach it to an email to HR.') });
     } catch (e) { console.error(e); this.setState({ pkg: { ...this.state.pkg, busy: false }, note: 'Не получилось собрать архив. Попробуй ещё раз.' }); }
   }
   canAddDoc() { return this.state.pro || this.state.docs.length < FREE_DOCS; }
@@ -1418,7 +1483,7 @@ class Component extends DCLogic {
     return 'ok';
   }
   renderVals() {
-    const st = this.state, now = today0(), dark = st.theme !== 'light', TY = this.allTypes();
+    const st = this.state, now = today0(), dark = st.theme !== 'light', TY = this.allTypes(); TY_ALL = () => TY;
     // Палитра «морской синий и латунь»; светлая тема — слоновая кость с тёмно-синим
     const t = dark ? {
       bg: '#0B1422', bg2: '#0F1A2B', text: '#F1ECE1', muted: '#A2ABBA', card: '#111C2E', card2: '#17243A', edge: 'rgba(201,168,107,0.15)', hi: 'rgba(255,245,225,0.03)',
@@ -1433,26 +1498,29 @@ class Component extends DCLogic {
     const tab = st.tab;
     const go = (x) => () => { try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) {} this.setState({ tab: x, del: '', note: '' }); const m = document.querySelector('.main'); if (m) m.scrollTop = 0; };
     const prof = st.profile;
-    const first = (prof.name || '').trim().split(/\s+/)[0] || '';
+    // в поле «Фамилия и имя»: обращаемся по имени (второе слово), заглавные — обычным регистром
+    const nm = (prof.name || '').trim().split(/\s+/), first = ((nm.length > 1 ? nm[1] : nm[0]) || '').replace(/^(.)(.*)$/, (_, a, b) => a.toUpperCase() + (b === b.toUpperCase() ? b.toLowerCase() : b));
     const hr = new Date().getHours();
     // напоминание о резервной копии: раз в 30 дней, если есть что сохранять; «Позже» — ещё через 7 дней
     const dayN = (s) => s ? Math.round((today0() - new Date(s + 'T00:00:00')) / 864e5) : Infinity;
     const hasData = this.state.docs.length + this.state.contracts.length > 0;
     const backupDue = hasData && dayN(this.state.lastBackup) >= 30 && dayN(this.state.backupSnooze) >= 7;
-    const backupText = this.state.lastBackup ? 'Последняя копия была ' + ru(this.state.lastBackup) + '. Сохрани новую, чтобы документы не пропали при потере телефона.' : 'Копия ещё ни разу не сохранялась. Если телефон потеряется, документы и стаж пропадут. Сохрани копию и перешли её себе в облако или на почту.';
-    const greeting = (hr < 5 ? 'Доброй ночи' : hr < 12 ? 'Доброе утро' : hr < 18 ? 'Добрый день' : 'Добрый вечер') + (first ? ', ' + first : '') + '!';
+    const backupText = this.state.lastBackup ? L('Последняя копия была ' + ru(this.state.lastBackup) + '. Сохрани новую, чтобы документы не пропали при потере телефона.', 'Last backup: ' + ru(this.state.lastBackup) + '. Save a new one so your documents are safe if you lose the phone.') : L('Копия ещё ни разу не сохранялась. Если телефон потеряется, документы и стаж пропадут. Сохрани копию и перешли её себе в облако или на почту.', 'No backup yet. If the phone is lost, your documents and sea service will be lost too. Save a backup and send it to your cloud or email.');
+    const greeting = (hr < 5 ? L('Доброй ночи', 'Good night') : hr < 12 ? L('Доброе утро', 'Good morning') : hr < 18 ? L('Добрый день', 'Good afternoon') : L('Добрый вечер', 'Good evening')) + (first ? ', ' + first : '') + '!';
 
     // документы
     const hz = this.horizon(now);
     const docsAll = st.docs.map((d) => ({ d, s: this.docStatus(d, now, hz) }));
     const expired = docsAll.filter((x) => x.s.key === 'expired'), soon = docsAll.filter((x) => x.s.key === 'soon' || x.s.key === 'contract');
-    const filt = st.docFilter;
+    const filt = st.docFilter, q = (st.q || '').trim().toLowerCase().replace(/ё/g, 'е');
+    const hay = (d) => [d.type.replace('_', ' '), d.titleRu, d.title, d.titleEn, d.number, d.note, d.place, nameOf(TY, d.type), nameOf(TY, d.type, true)].filter(Boolean).join(' ').toLowerCase().replace(/ё/g, 'е');
     let docsList = docsAll.filter((x) => filt === 'all' || (filt === 'attention' ? (x.s.key === 'expired' || x.s.key === 'soon' || x.s.key === 'contract') : true));
+    if (q) docsList = docsList.filter((x) => q.split(/\s+/).every((w) => hay(x.d).includes(w) || hay(x.d).replace(/\s/g, '').includes(w)));
     docsList = docsList.slice().sort((a, b) => (st.sort === 'name' ? (a.d.title || '').localeCompare(b.d.title || '') : a.s.left - b.s.left));
     const docRow = ({ d, s }) => {
       const pids = d.pids || [];
       return {
-        id: d.id, title: d.titleRu || d.title || nameOf(TY, d.type), sub: d.titleEn || '', number: d.number ? '№ ' + d.number : '', status: s.label, color: s.color, short: s.short,
+        id: d.id, icon: GROUP_ICON[(TY.find((r) => r[0] === d.type) || [])[3]] || GROUP_ICON.other, title: docTitle(d), sub: EN() ? (d.titleRu && d.titleRu !== docTitle(d) ? d.titleRu : '') : d.titleEn || '', number: d.number ? L('№ ', 'No. ') + d.number : '', status: s.label, color: s.color, short: s.short,
         hasPhoto: pids.length > 0 && !!st.photos[pids[0]], noPhoto: !(pids.length > 0 && st.photos[pids[0]]), thumb: pids.length ? st.photos[pids[0]] || '' : '', photoCount: pids.length > 1 ? '+' + (pids.length - 1) : '',
         bar: s.left === Infinity ? '100%' : Math.max(4, Math.min(100, Math.round((s.left / 365) * 100))) + '%',
         open: () => this.setState({ edDoc: { ...d, pids: (d.pids || []).slice() }, del: '' })
@@ -1473,18 +1541,18 @@ class Component extends DCLogic {
     const curPct = sea.cur && curTotal ? Math.min(1, this.conDays(sea.cur, now) / curTotal) : 0;
     const R = 68, C = 2 * Math.PI * R;
     let ringNum = '', ringWord = '', ringLabel = '', ringSub = '', ringPct = 0;
-    if (sea.cur && curDays !== null) { ringLabel = 'До конца контракта'; ringNum = String(Math.max(0, curDays)); ringWord = plural(curDays, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || 'Судно') + ' · ' + (nameOf(RANKS, sea.cur.rank) || ''); ringPct = curPct; }
-    else if (sea.cur) { ringLabel = 'На борту'; const n = this.conDays(sea.cur, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || 'Судно') + ' · укажи дату списания'; ringPct = 0.5; }
-    else if (sea.lastOff) { ringLabel = 'На берегу'; const n = diffDays(sea.lastOff, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = 'с последнего списания ' + ru(ymd(sea.lastOff)); ringPct = Math.min(1, n / 120); }
-    else { ringLabel = 'Морской стаж'; ringNum = '0'; ringWord = 'дней'; ringSub = 'Добавь первый контракт во вкладке «Стаж»'; ringPct = 0; }
+    if (sea.cur && curDays !== null) { ringLabel = L('До конца контракта', 'Until end of contract'); ringNum = String(Math.max(0, curDays)); ringWord = plural(curDays, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || L('Судно', 'Vessel')) + ' · ' + (nameOf(RANKS, sea.cur.rank) || ''); ringPct = curPct; }
+    else if (sea.cur) { ringLabel = L('На борту', 'On board'); const n = this.conDays(sea.cur, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = (sea.cur.vessel || L('Судно', 'Vessel')) + L(' · укажи дату списания', ' · set the sign-off date'); ringPct = 0.5; }
+    else if (sea.lastOff) { ringLabel = L('На берегу', 'Ashore'); const n = diffDays(sea.lastOff, now); ringNum = String(n); ringWord = plural(n, 'день', 'дня', 'дней'); ringSub = L('с последнего списания ', 'since the last sign-off ') + ru(ymd(sea.lastOff)); ringPct = Math.min(1, n / 120); }
+    else { ringLabel = 'Морской стаж'; ringNum = '0'; ringWord = L('дней', 'days'); ringSub = L('Добавь первый контракт во вкладке «Стаж»', 'Add your first contract on the Sea service tab'); ringPct = 0; }
     const revalOk = sea.last5 >= 365 || sea.last6m >= 90;
     const maxRank = Math.max(1, ...sea.byRank.map((x) => x.days)), maxType = Math.max(1, ...sea.byType.map((x) => x.days));
     const bars = (list, max) => list.map((x) => ({ name: x.name, text: ymdText(x.days), w: Math.max(3, Math.round((x.days / max) * 100)) + '%' }));
     const contracts = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || '')).map((c) => {
       const dd = this.conDays(c, now), isCur = sea.cur && sea.cur.id === c.id;
       return {
-        vessel: c.vessel || 'Без названия', meta: [nameOf(VTYPES, c.vtype), c.flag, c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + ' кВт' : ''].filter(Boolean).join(' · '),
-        rank: nameOf(RANKS, c.rank) || 'Должность не указана', dates: ru(c.from) + ' — ' + (c.to ? ru(c.to) : 'сейчас'), dur: ymdText(dd), isCur,
+        vessel: c.vessel || 'Без названия', meta: [nameOf(VTYPES, c.vtype), c.flag, c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + L(' кВт', ' kW') : ''].filter(Boolean).join(' · '),
+        rank: nameOf(RANKS, c.rank) || 'Должность не указана', dates: ru(c.from) + ' — ' + (c.to ? ru(c.to) : L('сейчас', 'now')), dur: ymdText(dd), isCur,
         open: () => this.setState({ edCon: { ...c }, del: '' })
       };
     });
@@ -1495,7 +1563,7 @@ class Component extends DCLogic {
     const setCon = (k) => (e) => this.setState({ edCon: { ...this.state.edCon, [k]: e.target.value } });
     const setProf = (k) => (e) => this.setState({ profile: { ...this.state.profile, [k]: e.target.value } });
     const opt = (list, cur) => list.map((r) => ({ v: r[0], label: r[1], sel: r[0] === cur ? 'selected' : false }));
-    const edPhotos = ed ? (ed.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid }), del: () => this.setState({ edDoc: { ...this.state.edDoc, pids: this.state.edDoc.pids.filter((x) => x !== pid) } }) })) : [];
+    const edPhotos = ed ? (ed.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid, viewerList: (ed.pids || []).slice() }), del: () => this.setState({ edDoc: { ...this.state.edDoc, pids: this.state.edDoc.pids.filter((x) => x !== pid) } }) })) : [];
     const quick = (years) => () => { const base = parse(this.state.edDoc.issued) || now; const d = new Date(base.getFullYear() + years, base.getMonth(), base.getDate() - (parse(this.state.edDoc.issued) ? 1 : 0)); this.setState({ edDoc: { ...this.state.edDoc, until: ymd(d) } }); };
 
     // резюме (CV)
@@ -1516,27 +1584,34 @@ class Component extends DCLogic {
       eto: ['passport', 'seaman_id', 'seaman_book', 'coc', 'endorsement', 'bst', 'pscrb', 'aff', 'mfa', 'sdsd', 'hv', 'medical', 'peme', 'drug', 'yellow'],
       rating: ['passport', 'seaman_id', 'seaman_book', 'cop', 'bst', 'pscrb', 'sdsd', 'medical', 'peme', 'drug', 'yellow'],
       basic: ['passport', 'seaman_id', 'seaman_book', 'bst', 'sat', 'medical', 'peme', 'drug', 'yellow'] };
-    const rk = prof.rank, grp = ['master', 'co', '2o', '3o'].includes(rk) ? 'deck' : ['ce', '2e', '3e', '4e'].includes(rk) ? 'eng' : rk === 'eto' ? 'eto' : ['bosun', 'ab', 'motorman', 'fitter', 'oiler'].includes(rk) ? 'rating' : rk ? 'basic' : '';
+    const lastV = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0];
+    const rk = prof.rank || this.rankFromCoc() || (lastV && lastV.rank) || '', grp = ['master', 'co', '2o', '3o'].includes(rk) ? 'deck' : ['ce', '2e', '3e', '4e'].includes(rk) ? 'eng' : rk === 'eto' ? 'eto' : ['bosun', 'ab', 'motorman', 'fitter', 'oiler'].includes(rk) ? 'rating' : rk ? 'basic' : '';
     let need = grp ? RQ[grp].slice() : [];
     const mgmt = ['master', 'co', 'ce', '2e'].includes(rk);
     if (['master', 'co'].includes(rk)) need.splice(need.indexOf('mfa'), 1, 'mcare');
     if (mgmt) need.push('leadership');
     if (rk === 'master' || rk === 'co') need.push('sso');
-    const lastV = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0];
-    const vt = lastV && lastV.vtype;
+    const vt = prof.nextVtype || (lastV && lastV.vtype);
     if (vt === 'oil' || vt === 'chem') { need.push('oil_basic'); if (mgmt) need.push(vt === 'oil' ? 'oil_adv' : 'chem_adv'); }
     if (vt === 'gas') { need.push('gas_basic'); if (mgmt) need.push('gas_adv'); }
     if (vt === 'passenger') need.push('passenger');
     if (vt === 'offshore' && grp === 'deck') need.push('dp');
+    if (!rk) need = [];
     const have = new Set(st.docs.filter((d) => this.docStatus(d, now).key !== 'expired').map((d) => d.type));
     // что покрывает что: SSO включает охрану по назначенным обязанностям, та — начальную
     const covers = { sdsd: ['sso', 'security'], sat: ['sdsd', 'sso', 'security'], oil_basic: ['tanker', 'oil_adv', 'chem_adv'], gas_basic: ['tanker', 'gas_adv'], seaman_id: ['seaman_book'], cop: ['coc'], mfa: ['mcare'] };
+    const curC = st.contracts.find((c) => c.from && c.from <= ymd(now) && c.to && c.to >= ymd(now)) || st.contracts.filter((c) => c.from && c.from > ymd(now)).sort((a, b) => a.from.localeCompare(b.from))[0];
+    const horizon = curC && curC.to ? curC.to : ymd(new Date(now.getTime() + 183 * DAY)), horizonText = curC && curC.to ? L('до конца контракта (', 'before the end of the contract (') + ru(curC.to) + ')' : L('в ближайшие полгода', 'in the next 6 months');
     const reqList = need.filter((k) => k !== 'seaman_book').map((k) => {
       const ok = have.has(k) || (covers[k] || []).some((x) => have.has(x));
-      const name = k === 'seaman_id' ? 'Паспорт моряка или мореходная книжка' : k === 'endorsement' ? 'Подтверждение диплома (для иностранного флага)' : nameOf(TY, k);
-      return { name, ok, mark: ok ? '✓' : '', cls: ok ? 'req-ok' : 'req-no' };
+      // документ есть, но закончится раньше, чем контракт (или в ближайшие полгода, если контракта нет)
+      const mine = st.docs.filter((d) => [k].concat(covers[k] || []).includes(d.type) && d.until && !d.unlimited).sort((a, b) => b.until.localeCompare(a.until))[0];
+      const ends = ok && mine && (!st.docs.some((d) => [k].concat(covers[k] || []).includes(d.type) && (d.unlimited || (!d.until && this.docStatus(d, now).key !== 'expired'))) && mine.until < horizon) ? mine.until : '';
+      const name = k === 'seaman_id' ? L('Паспорт моряка или мореходная книжка', "Seafarer's ID or Record Book") : k === 'endorsement' ? L('Подтверждение диплома (для иностранного флага)', 'Flag State Endorsement (foreign flag)') : nameOf(TY, k);
+      return { name, ok, ends, mark: ok ? (ends ? '!' : '✓') : '', cls: ok ? (ends ? 'req-warn' : 'req-ok') : 'req-no', title: ends ? L('Истекает ', 'Expires ') + ru(ends) : '',
+        pick: () => { if (ok) return; if (!this.canAddDoc()) { this.setState({ lock: 'doc' }); return; } this.setState({ edDoc: { id: '', type: k === 'seaman_id' ? 'seaman_id' : k, title: '', number: '', issued: '', until: '', note: '', pids: [] }, del: '' }); } };
     });
-    const reqMiss = reqList.filter((x) => !x.ok).length;
+    const reqMiss = reqList.filter((x) => !x.ok).length, reqEnds = reqList.filter((x) => x.ends);
     // перечень документов анкеты: обязательные для должности строки видны всегда, остальные — если документ есть
     const core = new Set(need.length ? need : ['passport', 'seaman_id', 'seaman_book', 'coc', 'endorsement', 'bst', 'pscrb', 'aff', 'mfa', 'sdsd', 'medical', 'peme', 'drug', 'yellow']);
     ['passport', 'seaman_id', 'seaman_book'].forEach((k) => core.add(k));
@@ -1553,10 +1628,10 @@ class Component extends DCLogic {
     const eduFrom = yrs[0] || '', eduTill = yrs[1] || '';
     const refList = [0, 1, 2].map((i) => (prof.refList || [])[i] || { c: '', r: '', x: '' });
     const setRef = (i, k) => (e) => { const l = [0, 1, 2].map((j) => ({ ...((this.state.profile.refList || [])[j] || { c: '', r: '', x: '' }) })); l[i][k] = e.target.value; this.setState({ profile: { ...this.state.profile, refList: l } }); };
-    const refRows = refList.map((r, i) => ({ ...r, phC: 'Компания ' + (i + 1), setC: setRef(i, 'c'), setR: setRef(i, 'r'), setX: setRef(i, 'x') }));
+    const refRows = refList.map((r, i) => ({ ...r, phC: L('Компания ', 'Company ') + (i + 1), setC: setRef(i, 'c'), setR: setRef(i, 'r'), setX: setRef(i, 'x') }));
     const filledRefs = refList.filter((r) => r.c || r.r || r.x).map((r) => ({ c: this.translit(r.c) || '', r: r.r || '', x: r.x || '' }));
     const cvRefRows = (filledRefs.length ? filledRefs : prof.refs ? [{ c: prof.refs, r: '', x: '' }] : []).concat([0, 1, 2].map(() => ({ c: '', r: '', x: '' }))).slice(0, Math.max(3, filledRefs.length));
-    const lockText = { doc: 'В бесплатной версии можно хранить ' + FREE_DOCS + ' документа.', con: 'В бесплатной версии можно записать ' + FREE_CONTRACTS + ' контракта.', cv: 'Сохранение резюме в PDF входит в полную версию.', pkg: 'Сборка пакета документов для отдела кадров входит в полную версию.' }[st.lock] || '';
+    const lockText = { doc: L('В бесплатной версии можно хранить ' + FREE_DOCS + ' документа.', 'The free version keeps up to ' + FREE_DOCS + ' documents.'), con: L('В бесплатной версии можно записать ' + FREE_CONTRACTS + ' контракта.', 'The free version keeps up to ' + FREE_CONTRACTS + ' contracts.'), cv: 'Сохранение резюме в PDF входит в полную версию.', pkg: 'Сборка пакета документов для отдела кадров входит в полную версию.' }[st.lock] || '';
 
     const tabs = [['home', 'Главная', 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'], ['docs', 'Документы', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'],
       ['sea', 'Стаж', 'M12 10.19V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 20A11.6 11.6 0 0 0 21 14l-8.19-3.64a2 2 0 0 0-1.62 0L3 14a11.6 11.6 0 0 0 2.81 7.76M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1'], ['cv', 'Резюме', 'M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'], ['more', 'Ещё', 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0']];
@@ -1571,42 +1646,43 @@ class Component extends DCLogic {
         badge: k === 'docs' && (expired.length + soon.length) > 0, pick: go(k) })),
       // главная
       greeting, backupDue, backupText, backupNow: () => this.exportBackup(), backupLater: () => this.setState({ backupSnooze: ymd(new Date()) }), ringLabel, ringNum, ringWord, ringSub, ringDash: C.toFixed(1), ringOff: (C * (1 - ringPct)).toFixed(1),
-      hasAttention: attention.length > 0, attention, attentionTitle: expired.length ? 'Истекли: ' + expired.length + (soon.length ? ' · скоро: ' + soon.length : '') : 'Скоро истекают: ' + soon.length,
+      hasAttention: attention.length > 0, attention, attentionTitle: expired.length ? L('Истекли: ', 'Expired: ') + expired.length + (soon.length ? L(' · скоро: ', ' · soon: ') + soon.length : '') : L('Скоро истекают: ', 'Expiring soon: ') + soon.length,
       docsOk: st.docs.length > 0 && attention.length === 0, noDocs: st.docs.length === 0, docsCount: st.docs.length + ' ' + plural(st.docs.length, 'документ', 'документа', 'документов'),
       seaTotal: ymdText(sea.total), seaTotalDays: daysW(sea.total), last5Text: ymdText(sea.last5), last5Pct: Math.min(100, Math.round((sea.last5 / 365) * 100)) + '%',
-      revalText: revalOk ? 'Стажа хватает для подтверждения диплома' : 'Для подтверждения диплома нужно 12 мес. за 5 лет: не хватает ' + daysW(365 - sea.last5),
+      revalText: revalOk ? 'Стажа хватает для подтверждения диплома' : L('Для подтверждения диплома нужно 12 мес. за 5 лет: не хватает ', 'CoC revalidation needs 12 months in 5 years: missing ') + daysW(365 - sea.last5),
       revalColor: revalOk ? 'var(--green)' : 'var(--orange)',
       goDocs: go('docs'), goSea: go('sea'), goCv: go('cv'), goMore: go('more'),
       addDoc: () => { if (!this.canAddDoc()) { this.setState({ lock: 'doc' }); return; } this.setState({ edDoc: { id: '', type: 'bst', title: '', number: '', issued: '', until: '', note: '', pids: [] }, del: '' }); },
       addCon: () => { if (!this.canAddCon()) { this.setState({ lock: 'con' }); return; } const last = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0] || {}; this.setState({ edCon: { id: '', vessel: '', imo: '', vtype: last.vtype || 'bulk', flag: last.flag || '', gt: '', kw: '', rank: last.rank || prof.rank || '3o', company: last.company || '', from: '', to: '', dwt: '', engine: '', pids: [] }, del: '' }); },
       // документы
-      docRows, docSections, hasDocs: docRows.length > 0, openPkg: () => this.openPkg(),
+      docRows, docSections, hasDocs: docRows.length > 0, q: st.q || '', setQ: (e) => this.setState({ q: e.target.value }), clearQ: () => this.setState({ q: '' }), hasQ: !!q, qEmpty: !!q && !docRows.length, showSearch: st.docs.length > 3, openPkg: () => this.openPkg(),
       pkgOpen: !!st.pkg, pkgBusy: !!(st.pkg && st.pkg.busy), pkgBtn: st.pkg && st.pkg.busy ? 'Собираю архив…' : 'Собрать ZIP и отправить',
       pkgCv: { mark: st.pkg && st.pkg.cv ? '✓' : '', bg: st.pkg && st.pkg.cv ? 'var(--accent)' : 'transparent', flip: () => this.setState({ pkg: { ...this.state.pkg, cv: !this.state.pkg.cv } }) },
       pkgGroups: st.pkg ? DOC_GROUPS.map(([g, label]) => ({ label, items: st.docs.filter((d) => docGrp(d) === g || (g === 'other' && !DOC_GROUPS.some((G) => G[0] === docGrp(d)))).map((d) => {
         const on = !!st.pkg.sel[d.id], s = this.docStatus(d, now, hz);
-        return { title: d.titleRu || d.title || nameOf(TY, d.type), sub: [d.number ? '№ ' + d.number : '', s.label].filter(Boolean).join(' · '), color: s.color, mark: on ? '✓' : '', bg: on ? 'var(--accent)' : 'transparent', scan: (d.pids || []).length ? '' : 'без скана',
+        return { title: docTitle(d), sub: [d.number ? L('№ ', 'No. ') + d.number : '', s.label].filter(Boolean).join(' · '), color: s.color, mark: on ? '✓' : '', bg: on ? 'var(--accent)' : 'transparent', scan: (d.pids || []).length ? '' : 'без скана',
           flip: () => this.setState({ pkg: { ...this.state.pkg, sel: { ...this.state.pkg.sel, [d.id]: !this.state.pkg.sel[d.id] } } }) };
       }) })).concat([{ label: 'Справки о плавании', items: st.contracts.filter((c) => (c.pids || []).length).map((c) => {
         const on = !!st.pkg.sel[c.id];
-        return { title: c.vessel || 'Судно', sub: ru(c.from) + ' — ' + (c.to ? ru(c.to) : 'сейчас'), color: 'var(--muted)', mark: on ? '✓' : '', bg: on ? 'var(--accent)' : 'transparent', scan: '',
+        return { title: c.vessel || 'Судно', sub: ru(c.from) + ' — ' + (c.to ? ru(c.to) : L('сейчас', 'now')), color: 'var(--muted)', mark: on ? '✓' : '', bg: on ? 'var(--accent)' : 'transparent', scan: '',
           flip: () => this.setState({ pkg: { ...this.state.pkg, sel: { ...this.state.pkg.sel, [c.id]: !this.state.pkg.sel[c.id] } } }) };
       }) }]).filter((g) => g.items.length) : [],
       pkgCount: st.pkg ? String(Object.values(st.pkg.sel).filter(Boolean).length + (st.pkg.cv ? 1 : 0)) : '0',
       pkgAll: () => { const sel = {}; Object.keys(this.state.pkg.sel).forEach((k) => { sel[k] = true; }); this.setState({ pkg: { ...this.state.pkg, sel, cv: true } }); },
       pkgNone: () => { const sel = {}; Object.keys(this.state.pkg.sel).forEach((k) => { sel[k] = false; }); this.setState({ pkg: { ...this.state.pkg, sel, cv: false } }); },
       closePkg: () => this.setState({ pkg: null }), buildPkg: () => this.buildPkg(), emptyDocs: st.docs.length === 0,
+      langs: [['ru', 'RU'], ['en', 'EN']].map(([k, l]) => ({ label: l, cls: (window.CrewI18n ? window.CrewI18n.lang : 'ru') === k ? 'on' : '', pick: () => { if (window.CrewI18n) window.CrewI18n.set(k); this.setState({ note: '' }); } })),
       filters: [['all', 'Все'], ['attention', 'Требуют внимания']].map(([k, l]) => ({ label: l, cls: filt === k ? 'on' : '', pick: () => this.setState({ docFilter: k }) })),
       sortLabel: st.sort === 'name' ? 'По названию' : 'По сроку', toggleSort: () => this.setState({ sort: st.sort === 'name' ? 'until' : 'name' }),
-      freeDocsNote: st.pro ? '' : 'Бесплатно: ' + Math.min(st.docs.length, FREE_DOCS) + ' из ' + FREE_DOCS + ' документов.',
+      freeDocsNote: st.pro ? '' : L('Бесплатно: ', 'Free: ') + Math.min(st.docs.length, FREE_DOCS) + L(' из ', ' of ') + FREE_DOCS + L(' документов.', ' documents.'),
       // редактор документа
-      edDocOpen: !!ed, edDocTitle: ed && ed.id ? 'Документ' : 'Новый документ', ed: ed || {}, docGroups: DOC_GROUPS.map(([g, label]) => ({ label, items: TY.filter((r) => r[3] === g).map((r) => ({ v: r[0], label: r[1] })) })).filter((g) => g.items.length),
+      edDocOpen: !!ed, edDocTitle: ed && ed.id ? 'Документ' : 'Новый документ', ed: ed || {}, docGroups: DOC_GROUPS.map(([g, label]) => ({ label, items: TY.filter((r) => r[3] === g).map((r) => ({ v: r[0], label: nameOf([r], r[0]) })) })).filter((g) => g.items.length),
       edNeedTitle: !!ed && (ed.type === 'other' || ed.type === 'visa'), edIsNew: !!ed && ed.type === '__new', edPhotos, edHasPhotos: edPhotos.length > 0,
       setDocType: (e) => this.setState({ edDoc: { ...this.state.edDoc, type: e.target.value, untilNote: '' } }), setDocTitle: setDoc('title'), setDocNum: setDoc('number'), setDocIssued: setDoc('issued'), setDocUntil: setDoc('until'), setDocPlace: setDoc('place'), setDocNote: setDoc('note'),
       q1: quick(1), q2: quick(2), q5: quick(5), q10: quick(10), noUntil: () => this.setState({ edDoc: { ...this.state.edDoc, until: '' } }),
       edUntilHint: ed ? (ed.until ? this.docStatus(ed, now, hz).label : 'Срок не указан: документ бессрочный') : '',
-      edUntilNote: !ed || !ed.until ? '' : ed.untilNote === 'calc' ? 'Срок посчитан по сроку действия, указанному в документе. Проверь.' : /^default/.test(ed.untilNote || '') ? 'В документе нет даты окончания. Поставил обычный срок для этого документа (' + ({ 12: '1 год', 24: '2 года' }[ed.untilNote.slice(7)] || ed.untilNote.slice(7) + ' мес.') + '). Проверь у крюинга.' : '',
-      setDocRu: setDoc('titleRu'), setDocEn: setDoc('titleEn'), edDefRu: ed ? nameOf(TY, ed.type) : '', edDefEn: ed ? nameOf(TY, ed.type, true) : '',
+      edUntilNote: !ed || !ed.until ? '' : ed.untilNote === 'calc' ? 'Срок посчитан по сроку действия, указанному в документе. Проверь.' : /^default/.test(ed.untilNote || '') ? L('В документе нет даты окончания. Поставил обычный срок для этого документа (' + ({ 12: '1 год', 24: '2 года' }[ed.untilNote.slice(7)] || ed.untilNote.slice(7) + ' мес.') + '). Проверь у крюинга.', 'The document has no expiry date. The usual validity for this document was set (' + ({ 12: '1 year', 24: '2 years' }[ed.untilNote.slice(7)] || ed.untilNote.slice(7) + ' months') + '). Check with the crewing agency.') : '',
+      setDocRu: setDoc('titleRu'), setDocEn: setDoc('titleEn'), edDefRu: ed ? nameOf(TY, ed.type, false) : '', edDefEn: ed ? nameOf(TY, ed.type, true) : '',
       edScanOk: !!ed && ed.scanned === 'ok', edScanNone: !!ed && ed.scanned === 'none',
       addDocPhoto: (e) => {
         const files = Array.from(e.target.files || []); e.target.value = '';
@@ -1632,7 +1708,7 @@ class Component extends DCLogic {
           it[scanIdx] = { ...it[scanIdx], ...rest, on: true, doubt: false };
           this.setState({ customTypes, edDoc: null, note: '', scan: { ...sc, items: it } }); return;
         }
-        const rec = { ...d, label: d.title || nameOf(TY.concat(customTypes.map((c) => [c.v, c.ru, c.en, 'mine'])), d.type) };
+        const rec = { ...d, label: d.title || nameOf(TY.concat(customTypes.map((c) => [c.v, c.ru, c.en, 'mine'])), d.type, false) };
         if (d.id) { const i = docs.findIndex((x) => x.id === d.id); const old = docs[i]; (old.pids || []).filter((p) => !(d.pids || []).includes(p)).forEach((p) => this.idbDel(p)); docs[i] = rec; }
         else docs.push({ ...rec, id: 'doc' + Date.now() });
         this.setState({ docs, customTypes, edDoc: null, note: '' });
@@ -1645,16 +1721,19 @@ class Component extends DCLogic {
       },
       delDocLabel: ed && st.del === ed.id ? 'Точно удалить?' : 'Удалить', edIsOld: !!(ed && ed.id),
       closeDoc: () => { const d = this.state.edDoc; if (d && d.scanIdx !== undefined && this.docHold) { const sc = this.docHold; this.docHold = null; this.setState({ edDoc: null, del: '', note: '', scan: sc }); return; } this.setState({ edDoc: null, del: '', note: '' }); },
-      viewerOpen: !!st.viewer, viewerUrl: st.photos[st.viewer] || '', closeViewer: () => this.setState({ viewer: '' }),
+      viewerOpen: !!st.viewer, viewerUrl: st.photos[st.viewer] || '', closeViewer: () => this.setState({ viewer: '', viewerList: [] }),
+      viewerMany: (st.viewerList || []).length > 1, viewerPos: ((st.viewerList || []).indexOf(st.viewer) + 1) + ' / ' + (st.viewerList || []).length,
+      viewerPrev: () => { const l = this.state.viewerList || [], i = l.indexOf(this.state.viewer); if (l.length > 1) this.setState({ viewer: l[(i - 1 + l.length) % l.length] }); },
+      viewerNext: () => { const l = this.state.viewerList || [], i = l.indexOf(this.state.viewer); if (l.length > 1) this.setState({ viewer: l[(i + 1) % l.length] }); },
       // стаж
       contracts, hasContracts: contracts.length > 0, noContracts: contracts.length === 0,
       byRank: bars(sea.byRank, maxRank), byType: bars(sea.byType, maxType), last6Text: ymdText(sea.last6m),
       last6Pct: Math.min(100, Math.round((sea.last6m / 90) * 100)) + '%', revalOk,
-      freeConNote: st.pro ? '' : 'Бесплатно: ' + Math.min(st.contracts.length, FREE_CONTRACTS) + ' из ' + FREE_CONTRACTS + ' контрактов.',
+      freeConNote: st.pro ? '' : L('Бесплатно: ', 'Free: ') + Math.min(st.contracts.length, FREE_CONTRACTS) + L(' из ', ' of ') + FREE_CONTRACTS + L(' контрактов.', ' contracts.'),
       edConOpen: !!ec, edConTitle: ec && ec.id ? 'Контракт' : 'Новый контракт', ec: ec || {}, ranks: opt(RANKS, ec && ec.rank), vtypes: opt(VTYPES, ec && ec.vtype),
       setConVessel: setCon('vessel'), setConImo: setCon('imo'), setConType: setCon('vtype'), setConFlag: setCon('flag'), setConGt: setCon('gt'), setConKw: setCon('kw'),
-      setConRank: setCon('rank'), setConBuilt: setCon('built'), setConDwt: setCon('dwt'), setConEngine: setCon('engine'), ecPhotos: ec ? (ec.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid }) })).filter((x) => x.url) : [], setConCompany: setCon('company'), setConFrom: setCon('from'), setConTo: setCon('to'),
-      conDur: ec && parse(ec.from) ? (parse(ec.to) && parse(ec.to) < parse(ec.from) ? 'Дата списания раньше даты посадки' : ymdText(this.conDays(ec, parse(ec.to) || now)) + (ec.to && parse(ec.to) > now ? ' (план, в стаж идёт по сегодняшний день)' : '')) : 'Укажи дату посадки',
+      setConRank: setCon('rank'), setConBuilt: setCon('built'), setConDwt: setCon('dwt'), setConEngine: setCon('engine'), ecPhotos: ec ? (ec.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid, viewerList: (ec.pids || []).slice() }) })).filter((x) => x.url) : [], setConCompany: setCon('company'), setConFrom: setCon('from'), setConTo: setCon('to'),
+      conDur: ec && parse(ec.from) ? (parse(ec.to) && parse(ec.to) < parse(ec.from) ? L('Дата списания раньше даты посадки', 'Sign-off is earlier than sign-on') : ymdText(this.conDays(ec, parse(ec.to) || now)) + (ec.to && parse(ec.to) > now ? L(' (план, в стаж идёт по сегодняшний день)', ' (planned; sea service counts up to today)') : '')) : L('Укажи дату посадки', 'Enter the sign-on date'),
       saveCon: () => {
         const c = this.state.edCon; if (!c) return;
         if (!parse(c.from)) { this.setState({ note: 'Укажи дату посадки на судно.' }); return; }
@@ -1709,7 +1788,13 @@ class Component extends DCLogic {
       cvSecMain: st.cvOpen === 'main', cvSecMore: st.cvOpen === 'more', cvSecKin: st.cvOpen === 'kin',
       cvTabs: [['main', 'Основное'], ['more', 'Анкета'], ['kin', 'Родные, учёба']].map(([k, l]) => ({ label: l, cls: st.cvOpen === k ? 'on' : '', pick: () => this.setState({ cvOpen: k }) })),
       // требования к документам по должности
-      reqList, hasReq: reqList.length > 0, reqTitle: 'Для должности «' + (nameOf(RANKS, rk) || '') + '» обычно нужны', reqSub: reqMiss ? 'Не хватает: ' + reqMiss : 'Всё основное есть', noReq: !rk,
+      reqList, hasReq: reqList.length > 0, reqTitle: L('Для должности «' + (nameOf(RANKS, rk) || '') + '» обычно нужны', 'Usually required for ' + (nameOf(RANKS, rk) || '')), reqSub: [reqMiss ? L('Не хватает: ', 'Missing: ') + reqMiss : L('Всё основное есть', 'All the main ones are there'), reqEnds.length ? L('истекают ', 'expire ') + horizonText + ': ' + reqEnds.length : ''].filter(Boolean).join(' · '),
+      reqEndsList: reqEnds.map((x) => ({ name: x.name, when: L('истекает ', 'expires ') + ru(x.ends) })), hasReqEnds: reqEnds.length > 0, reqHorizon: horizonText,
+      readyShow: !!rk, readyMiss: reqMiss, readyEnds: reqEnds.length, readyOk: !!rk && !reqMiss && !reqEnds.length,
+      readyText: !rk ? '' : (reqMiss || reqEnds.length) ? [reqMiss ? L('не хватает ', 'missing: ') + reqMiss : '', reqEnds.length ? reqEnds.length + L(reqEnds.length % 10 === 1 && reqEnds.length % 100 !== 11 ? ' истечёт ' : ' истекут ', reqEnds.length === 1 ? ' expires ' : ' expire ') + horizonText : ''].filter(Boolean).join(', ') : L('Все основные документы для должности есть и действуют ', 'All the main documents for the rank are present and valid ') + horizonText,
+      readyTitle: L('Готовность: ', 'Readiness: ') + (nameOf(RANKS, rk) || '') + (vt ? ' · ' + nameOf(VTYPES, vt) : ''), readyColor: (reqMiss ? 'var(--red)' : reqEnds.length ? 'var(--orange)' : 'var(--green)'),
+      vtOptions: [['', 'Тип судна: как в последнем контракте']].concat(VTYPES.map((v) => [v[0], nameOf([v], v[0])])).map(([v, l]) => ({ v, l, sel: (prof.nextVtype || '') === v })),
+      setNextVt: (e) => this.setState({ profile: { ...this.state.profile, nextVtype: e.target.value } }), noReq: !rk,
       // загрузка и распознавание
       importDoc: (e) => this.importFiles(e, 'doc'),
       scanCam: () => {
@@ -1722,7 +1807,7 @@ class Component extends DCLogic {
       scanItems: st.scan && st.scan.items ? st.scan.items.map((c, i) => ({
         vessel: c.vessel || (c.none ? 'Не удалось прочитать' : 'Судно не распознано'), rank: c.none ? (c.file || '') : nameOf(RANKS, c.rank) || 'Должность не распознана',
         dates: c.dated ? ru(c.from) + ' — ' + ru(c.to) : c.none ? 'Внеси период вручную: нажми «Изменить»' : 'Даты не найдены: нажми «Изменить»', dur: c.dated ? ymdText(this.conDays(c, now)) : '',
-        meta: [nameOf(VTYPES, c.vtype), c.flag, c.imo ? 'IMO ' + c.imo : '', c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + ' кВт' : ''].filter(Boolean).join(' · '),
+        meta: [nameOf(VTYPES, c.vtype), c.flag, c.imo ? 'IMO ' + c.imo : '', c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + L(' кВт', ' kW') : ''].filter(Boolean).join(' · '),
         thumb: (c.pids || []).length ? st.photos[c.pids[0]] || '' : '', hasThumb: !!((c.pids || []).length && st.photos[c.pids[0]]),
         badge: c.none ? 'Не распознано' : !c.dated ? 'Нет дат' : c.dup ? 'Повтор' : c.guess ? 'Проверь даты' : '', badgeCls: c.none || !c.dated ? 'bad' : 'warn',
         mark: c.on ? '✓' : '', bg: c.on ? 'var(--accent)' : 'transparent', cls: c.on ? 'on' : '',
@@ -1730,18 +1815,18 @@ class Component extends DCLogic {
         edit: () => this.editScanItem(i)
       })) : [],
       scanSummary: (() => { if (!st.scan || !st.scan.items) return ''; const it = st.scan.items, pick = it.filter((x) => x.on);
-        const parts = [st.scan.files > 1 ? 'Справок: ' + st.scan.files : '', 'периодов найдено: ' + it.filter((x) => x.dated).length]; const bad = it.filter((x) => !x.dated).length; if (bad) parts.push('без дат: ' + bad);
+        const parts = [st.scan.files > 1 ? L('Справок: ', 'Testimonials: ') + st.scan.files : '', L('периодов найдено: ', 'periods found: ') + it.filter((x) => x.dated).length]; const bad = it.filter((x) => !x.dated).length; if (bad) parts.push(L('без дат: ', 'without dates: ') + bad);
         return parts.filter(Boolean).join(' · '); })(),
       scanTotal: st.scan && st.scan.items ? ymdText(this.unionDays(st.scan.items.filter((x) => x.on), null, now)) : '',
       scanTotalAll: st.scan && st.scan.items ? ymdText(this.unionDays(st.contracts.concat(st.scan.items.filter((x) => x.on)), null, now)) : '',
       scanHasOld: st.contracts.length > 0,
-      scanAddLabel: st.scan && st.scan.items && st.scan.items.some((x) => x.on) ? 'Добавить в стаж: ' + st.scan.items.filter((x) => x.on).length : '',
+      scanAddLabel: st.scan && st.scan.items && st.scan.items.some((x) => x.on) ? L('Добавить в стаж: ', 'Add to sea service: ') + st.scan.items.filter((x) => x.on).length : '',
       scanAdd: () => {
         const sc = this.state.scan, pick = sc.items.filter((x) => x.on && x.dated);
         if (!pick.length) { this.setState({ scan: null }); return; }
         if (!this.state.pro && this.state.contracts.length + pick.length > FREE_CONTRACTS) { this.setState({ lock: 'con' }); return; }
         const add = pick.map((c, i) => ({ id: 'con' + Date.now() + i, vessel: c.vessel, imo: c.imo || '', vtype: c.vtype || 'other', flag: c.flag || '', gt: c.gt || '', dwt: c.dwt || '', engine: c.engine || '', kw: c.kw || '', rank: c.rank || this.state.profile.rank || 'other', company: c.company || '', from: c.from, to: c.to, pids: c.pids || [] }));
-        this.setState({ contracts: this.state.contracts.concat(add), scan: null, tab: 'sea', note: 'Добавлено контрактов: ' + add.length + '. Проверь судно и должность: нажми на контракт, чтобы поправить.' });
+        this.setState({ contracts: this.state.contracts.concat(add), scan: null, tab: 'sea', note: L('Добавлено контрактов: ' + add.length + '. Проверь судно и должность: нажми на контракт, чтобы поправить.', 'Contracts added: ' + add.length + '. Check the vessel and rank: tap a contract to correct it.') });
       },
       scanManual: () => { const it = this.state.scan.items || []; const pids = (it.find((x) => x.none) || it[0] || {}).pids || []; this.setState({ scan: null, edCon: { id: '', vessel: '', imo: '', vtype: 'bulk', flag: '', gt: '', dwt: '', engine: '', kw: '', rank: this.state.profile.rank || '3o', company: '', from: '', to: '', pids } }); },
       scanClose: () => this.setState({ scan: null }),
@@ -1750,9 +1835,9 @@ class Component extends DCLogic {
       scanDocItems: st.scan && st.scan.stage === 'docs' ? st.scan.items.map((d, i) => {
         const s = this.docStatus(d, now, hz), noDate = !d.until && !d.unlimited;
         return {
-          title: d.titleRu || nameOf(TY, d.type), sub: [d.number ? '№ ' + d.number : 'Номер не найден', d.issued ? 'выдан ' + ru(d.issued) : ''].filter(Boolean).join(' · '),
+          title: docTitle(d), sub: [d.number ? L('№ ', 'No. ') + d.number : L('Номер не найден', 'Number not found'), d.issued ? L('выдан ', 'issued ') + ru(d.issued) : ''].filter(Boolean).join(' · '),
           until: noDate ? 'Срок не найден: нажми «Изменить»' : s.label, untilColor: noDate ? 'var(--orange)' : s.color,
-          pages: (d.pages.length > 1 ? 'Страницы ' : 'Страница ') + d.pages.join(', '),
+          pages: (d.pages.length > 1 ? L('Страницы ', 'Pages ') : L('Страница ', 'Page ')) + d.pages.join(', '),
           thumb: (d.pids || []).length ? st.photos[d.pids[0]] || '' : '', hasThumb: !!((d.pids || []).length && st.photos[d.pids[0]]),
           badge: d.dup ? 'Уже есть' : d.type === 'other' ? 'Тип не определён' : noDate ? 'Проверь срок' : d.doubt ? 'Проверь даты' : '', badgeCls: d.dup || d.type === 'other' ? 'bad' : 'warn',
           mark: d.on ? '✓' : '', bg: d.on ? 'var(--accent)' : 'transparent', cls: d.on ? 'on' : '',
@@ -1760,15 +1845,15 @@ class Component extends DCLogic {
           edit: () => { this.docHold = this.state.scan; const { sid, pages, dup, on, doubt, ...rest } = d; this.setState({ scan: null, edDoc: { ...rest, pids: (d.pids || []).slice(), scanIdx: i }, del: '' }); }
         };
       }) : [],
-      scanDocSummary: st.scan && st.scan.stage === 'docs' ? 'Страниц: ' + st.scan.pages + ' · документов: ' + st.scan.items.length + (st.scan.items.some((x) => !x.until && !x.unlimited) ? ' · без срока: ' + st.scan.items.filter((x) => !x.until && !x.unlimited).length : '') : '',
-      scanDocAddLabel: st.scan && st.scan.stage === 'docs' && st.scan.items.some((x) => x.on) ? 'Добавить документов: ' + st.scan.items.filter((x) => x.on).length : '',
+      scanDocSummary: st.scan && st.scan.stage === 'docs' ? L('Страниц: ', 'Pages: ') + st.scan.pages + L(' · документов: ', ' · documents: ') + st.scan.items.length + (st.scan.items.some((x) => !x.until && !x.unlimited) ? L(' · без срока: ', ' · no expiry: ') + st.scan.items.filter((x) => !x.until && !x.unlimited).length : '') : '',
+      scanDocAddLabel: st.scan && st.scan.stage === 'docs' && st.scan.items.some((x) => x.on) ? L('Добавить документов: ', 'Add documents: ') + st.scan.items.filter((x) => x.on).length : '',
       scanDocAdd: () => {
         const sc = this.state.scan, pick = sc.items.filter((x) => x.on);
         if (!this.state.pro && this.state.docs.length + pick.length > FREE_DOCS) { this.setState({ lock: 'doc' }); return; }
         sc.items.filter((x) => !x.on).forEach((x) => (x.pids || []).forEach((p) => this.idbDel(p)));
         const t = Date.now();
-        const add = pick.map((d, k) => { const { sid, pages, dup, on, scanIdx, doubt, ...rest } = d; return { ...rest, id: 'doc' + t + '-' + k, label: nameOf(TY, d.type) }; });
-        this.setState({ docs: this.state.docs.concat(add), scan: null, tab: 'docs', note: 'Добавлено документов: ' + add.length + '. Проверь сроки: нажми на документ, чтобы поправить.' });
+        const add = pick.map((d, k) => { const { sid, pages, dup, on, scanIdx, doubt, ...rest } = d; return { ...rest, id: 'doc' + t + '-' + k, label: nameOf(TY, d.type, false) }; });
+        this.setState({ docs: this.state.docs.concat(add), scan: null, tab: 'docs', note: L('Добавлено документов: ' + add.length + '. Проверь сроки: нажми на документ, чтобы поправить.', 'Documents added: ' + add.length + '. Check the dates: tap a document to correct it.') });
       },
       scanDocClose: () => { const sc = this.state.scan; (sc && sc.items || []).forEach((x) => (x.pids || []).forEach((p) => this.idbDel(p))); this.setState({ scan: null }); },
       // настройки
@@ -1787,11 +1872,11 @@ class Component extends DCLogic {
         if (!got) { this.setState({ codeOk: false, codeMsg: 'Вставь код из письма.' }); return; }
         if (!this.state.agree) { this.setState({ codeOk: false, codeMsg: 'Отметь согласие с договором-офертой.' }); return; }
         this.verifyCode(got).then((r) => {
-          const msg = { format: 'Это не код активации. Скопируй его из письма целиком, он начинается с AZG.', signature: 'Код не настоящий или в нём опечатка. Скопируй его из письма ещё раз.', device: 'Этот код выдан для другого телефона. Напиши на ' + SUPPORT + ', пришлём новый.', nocrypto: 'Телефон не смог проверить код. Обнови Android System WebView и попробуй снова.' }[r];
+          const msg = { format: 'Это не код активации. Скопируй его из письма целиком, он начинается с AZG.', signature: 'Код не настоящий или в нём опечатка. Скопируй его из письма ещё раз.', device: L('Этот код выдан для другого телефона. Напиши на ' + SUPPORT + ', пришлём новый.', 'This code was issued for another phone. Write to ' + SUPPORT + ' and we will send a new one.'), nocrypto: 'Телефон не смог проверить код. Обнови Android System WebView и попробуй снова.' }[r];
           if (r === 'ok') this.setState({ pro: true, codeOk: true, codeMsg: '', lock: '' }); else this.setState({ codeOk: false, codeMsg: msg });
         });
       },
-      mailHref: 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent(APP_NAME + ': полная версия') + '&body=' + encodeURIComponent('Здравствуйте! Хочу купить полную версию ' + APP_NAME + ' за ' + PRICE + '.\nКод моего телефона: ' + st.devCode + '\n'),
+      mailHref: 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent(APP_NAME + L(': полная версия', ': full version')) + '&body=' + encodeURIComponent(L('Здравствуйте! Хочу купить полную версию ' + APP_NAME + ' за ' + PRICE + '.\nКод моего телефона: ', 'Hello! I would like to buy the full version of ' + APP_NAME + ' for ' + PRICE + '.\nMy phone code: ') + st.devCode + '\n'),
       note: st.note, hasNote: !!st.note && !st.edDoc && !st.edCon, sheetNote: st.note, hasSheetNote: !!st.note && !!(st.edDoc || st.edCon),
       lockOpen: !!st.lock, lockText, closeLock: () => this.setState({ lock: '' }), lockGo: () => this.setState({ lock: '', tab: 'more' }),
       // знакомство
