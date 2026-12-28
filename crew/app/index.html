@@ -885,7 +885,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.5.1';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -1267,6 +1267,15 @@ class Component extends DCLogic {
     } catch (e) { this.setState({ note: 'Не получилось сохранить анкету в Word.' }); }
   }
   // анкета Application for Employment в виде .doc (берётся с листа анкеты; если он не на экране — открывается на миг)
+  // должность по диплому, если в анкете она ещё не выбрана
+  rankFromCoc() {
+    const c = this.state.docs.find((d) => d.type === 'coc'); if (!c) return '';
+    const t = (c.titleRu || '') + ' ' + (c.titleEn || '');
+    const R = [[/старш[а-яё]*\s+помощник|chief\s+mate/i, 'co'], [/капитан|master/i, 'master'], [/старш[а-яё]*\s+механик|chief\s+engineer/i, 'ce'],
+      [/втор[а-яё]*\s+механик|second\s+engineer/i, '2e'], [/вахтенн[а-яё]*\s+помощник|officer\s+in\s+charge\s+of\s+a\s+navigational/i, '3o'],
+      [/вахтенн[а-яё]*\s+механик|officer\s+in\s+charge\s+of\s+an\s+engineering/i, '3e'], [/электромеханик|electro/i, 'eto']];
+    const r = R.find(([re]) => re.test(t)); return r ? r[1] : '';
+  }
   async buildWord() {
     let back = '';
     if (!document.querySelector('.cv-paper')) { back = this.state.tab; this.setState({ tab: 'cv' }); await new Promise((r) => setTimeout(r, 120)); }
@@ -1356,7 +1365,7 @@ class Component extends DCLogic {
         const k = await addScans(c.pids, base);
         list.push(p2(n) + '. Sea service testimonial: ' + (this.translit(c.vessel) || 'vessel') + ', ' + ru(c.from) + ' - ' + (c.to ? ru(c.to) : 'present') + (k ? '' : ' (no scan)'));
       }
-      const who = this.translit(prof.name) || 'Seafarer', rank = (RANKS.find((r) => r[0] === prof.rank) || [])[2] || '';
+      const who = this.translit(prof.name) || 'Seafarer', rank = (RANKS.find((r) => r[0] === (prof.rank || this.rankFromCoc())) || [])[2] || '';
       const head = 'Documents of ' + who + (rank ? ', ' + rank : '') + '\r\nPrepared ' + ru(ymd(new Date())) + ' with AZIMUTH Crew\r\n\r\n';
       files.unshift({ name: '00_List_of_documents.txt', data: enc.encode('\ufeff' + head + list.join('\r\n') + '\r\n') });
       const blob = this.zip(files), name = 'Documents_' + (safe(who) || 'seafarer') + '_' + ymd(new Date()) + '.zip';
@@ -1666,7 +1675,7 @@ class Component extends DCLogic {
       prof, setName: setProf('name'), setDob: setProf('dob'), setCitizen: setProf('citizenship'), setPhone: setProf('phone'), setEmail: setProf('email'),
       setCity: setProf('city'), setAvail: setProf('available'), setProfRank: setProf('rank'), setEnglish: setProf('english'), setProfNote: setProf('note'),
       profRanks: opt(RANKS, prof.rank), englishOpts: ENGLISH.map((x) => ({ v: x, label: x || 'Не указан', sel: x === prof.english ? 'selected' : false })),
-      cvName: (prof.name || 'Your Name').toUpperCase(), cvRank: nameOf(RANKS, prof.rank, true) || '—', cvDob: ru(prof.dob) || '—', cvCitizen: prof.citizenship || '—',
+      cvName: (prof.name || 'Your Name').toUpperCase(), cvRank: nameOf(RANKS, prof.rank || this.rankFromCoc(), true) || '—', cvDob: ru(prof.dob) || '—', cvCitizen: prof.citizenship || '—',
       cvPhone: prof.phone || '—', cvEmail: prof.email || '—', cvCity: prof.city || '—', cvEnglish: prof.english || '—', cvAvail: ru(prof.available) || '—',
       cvTotal: ymdEn(sea.total), cvDocs, cvSea, cvHasDocs: cvDocs.length > 0, cvHasSea: cvSea.length > 0, cvNote: prof.note || '', cvHasNote: !!prof.note,
       cvDate: ru(ymd(now)), printCv: () => this.printCv(), wordCv: () => this.wordCv(), cvLocked: !st.pro,
