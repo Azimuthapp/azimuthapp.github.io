@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AZIMUTH Crew — документы и морской стаж моряка</title>
+<meta name="description" content="Сертификаты ПДНВ, дипломы и медкомиссии со сроками и напоминаниями, морской стаж по справкам о плавании, анкета для крюинга в Word и PDF. Распознаёт PDF и фото, работает без интернета.">
+<meta name="theme-color" content="#0B1422">
+<meta property="og:title" content="AZIMUTH Crew — документы и стаж моряка">
+<meta property="og:description" content="Сроки сертификатов с напоминаниями, морской стаж, анкета для крюинга. Android и iPhone, без интернета.">
+<meta property="og:image" content="https://azimuthapp.github.io/crew/img/screen-home.webp">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<style>
+@font-face{font-family:"Cinzel";src:url(app/assets/Cinzel.woff) format("woff");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(app/assets/Cormorant.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(app/assets/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(app/assets/Inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter";src:url(app/assets/Inter-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#0B1422;--navy2:#111D30;--brass:#C9A86B;--brass2:#E2C68E;--ivory:#F3EDE0;--mute:#B9B4A8;--mute2:#D8D1C2;--hair:rgba(243,237,224,.12);--green:#7CC79A;--orange:#E3AD5C;--red:#E8817A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 640px at 80% -10%,#18284A,transparent),var(--navy);color:var(--ivory);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brass2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:14px;padding:22px 0}
+header img{width:40px;height:40px;border-radius:11px}
+.brand{font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.26em;color:var(--brass)}.brand small{font:600 11px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--mute);margin-left:8px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:15px}header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ivory)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:36px 0 64px}
+h1,h2,.price .sum,ol.steps li::before{font-variant-numeric:lining-nums}
+h1{font:600 clamp(38px,6vw,64px)/1.03 Cormorant,Georgia,serif;margin:0 0 18px}
+h1 em{font-style:normal;color:var(--brass2)}
+h2{font:600 clamp(30px,4vw,40px)/1.1 Cormorant,Georgia,serif;margin:0 0 18px}
+.lead{font-size:18px;color:var(--mute2);margin:0 0 26px;max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:16px;font-weight:600;text-decoration:none;border:1px solid var(--hair);color:var(--ivory);background:rgba(243,237,224,.04)}
+.btn:hover{border-color:rgba(201,168,107,.5)}
+.btn.p{background:linear-gradient(180deg,#E2C68E,#BF9A57);color:#16202F;border-color:transparent;box-shadow:0 10px 30px rgba(201,168,107,.25)}
+.note{font-size:14.5px;color:var(--mute);margin-top:14px}
+.shots{position:relative;height:560px}
+.phone{position:absolute;width:250px;aspect-ratio:390/844;border-radius:38px;border:1px solid rgba(201,168,107,.35);background:#070d18;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 7px #060b14;overflow:hidden;padding:7px}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:31px;display:block}
+.phone.a{left:6%;top:30px;transform:rotate(-4deg)}.phone.b{right:4%;top:0;transform:rotate(3deg)}
+section{padding:60px 0;border-top:1px solid var(--hair)}
+.k{display:inline-block;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.3em;color:var(--brass);margin-bottom:14px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--hair);background:rgba(243,237,224,.03);border-radius:20px;padding:22px}
+.card .i{width:42px;height:42px;border-radius:12px;background:rgba(201,168,107,.12);display:grid;place-items:center;color:var(--brass2);margin-bottom:14px}
+.card .i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card b{display:block;font-size:16.5px;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split .phone{position:relative;margin:0 auto;transform:none}
+ul.ticks{list-style:none;padding:0;margin:0}ul.ticks li{padding:9px 0 9px 32px;position:relative;color:var(--mute2);border-bottom:1px solid var(--hair)}
+ul.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:8px;border-left:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(-45deg)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+ol.steps li{border:1px solid var(--hair);border-radius:20px;padding:22px;color:var(--mute2);font-size:15px}
+ol.steps li::before{counter-increment:s;content:counter(s);display:block;font:600 40px/1 Cormorant,Georgia,serif;color:var(--brass);margin-bottom:10px}
+ol.steps b{display:block;color:var(--ivory);font-size:16px;margin-bottom:4px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.price .card.full{border-color:rgba(201,168,107,.55);background:linear-gradient(180deg,rgba(201,168,107,.09),rgba(201,168,107,.02))}
+.price .sum{font:600 48px/1.05 Cormorant,Georgia,serif;margin:6px 0 4px}
+.price ul{margin:14px 0 18px;padding-left:18px;color:var(--mute2);font-size:15px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+details{border:1px solid var(--hair);border-radius:16px;padding:0 20px;margin-bottom:10px;background:rgba(243,237,224,.02)}
+details summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none}details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--brass);font-size:20px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mute)}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14.5px;border-top:1px solid var(--hair)}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:12px}footer a{color:var(--mute2)}
+@media(max-width:860px){.hero,.split,.price,.dl{grid-template-columns:1fr}.grid,ol.steps{grid-template-columns:1fr}header nav{display:none}.shots{height:470px}.phone{width:210px}.phone.a{left:2%}.phone.b{right:2%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="img/icon-192.png" alt=""><div class="brand">AZIMUTH<small>CREW</small></div>
+<nav><a href="#what">Возможности</a><a href="#download">Скачать</a><a href="#buy">Покупка</a><a href="#faq">Вопросы</a><a href="../">Все приложения</a></nav></header>
+
+<div class="hero">
+  <div>
+    <h1>Документы и морской стаж <em>в одном телефоне</em></h1>
+    <p class="lead">Сфотографируй или загрузи PDF, и AZIMUTH Crew сам прочитает название, номер и срок действия. Напомнит о продлении заранее, посчитает стаж по справкам о плавании и соберёт анкету для крюинга.</p>
+    <div class="btns"><a class="btn p" href="#download">Скачать бесплатно</a><a class="btn" href="app/">Открыть веб-версию</a></div>
+    <p class="note">Android и iPhone · работает без интернета · полная версия 1 490 ₽ навсегда</p>
+  </div>
+  <div class="shots"><div class="phone a"><img src="img/screen-docs.webp" alt="Список документов"></div><div class="phone b"><img src="img/screen-home.webp" alt="Главный экран"></div></div>
+</div>
+
+<section id="what">
+  <span class="k">Возможности</span>
+  <h2>Всё, что спрашивает крюинг, под рукой</h2>
+  <div class="grid">
+    <div class="card"><div class="i"><svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 13h6M9 17h4"/></svg></div><b>Распознавание PDF и фото</b><p>Дипломы, сертификаты ПДНВ, медкомиссии, паспорт моряка. Один PDF с пачкой документов приложение само разделит.</p></div>
+    <div class="card"><div class="i"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 12h8"/></svg></div><b>Сканер документов</b><p>Камера находит края листа, выравнивает перспективу и делает скан чистым, как в сканере.</p></div>
+    <div class="card"><div class="i"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><b>Напоминания о сроках</b><p>За 6, 3 и 1 месяц, за неделю и в день окончания. Отдельно предупредит, если документ истечёт во время контракта.</p></div>
+    <div class="card"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 22V8M5 12H2a10 10 0 0 0 20 0h-3M9 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg></div><b>Морской стаж</b><p>По контрактам и справкам о плавании, по должностям и типам судов. Подскажет, хватает ли стажа для подтверждения диплома.</p></div>
+    <div class="card"><div class="i"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><b>Чего не хватает для должности</b><p>Выбери должность и тип судна: приложение покажет, какие сертификаты обычно нужны и каких нет.</p></div>
+    <div class="card"><div class="i"><svg viewBox="0 0 24 24"><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></div><b>Анкета для крюинга</b><p>Application Form с фото в Word и PDF, перечень документов на английском и ZIP-пакет для отдела кадров.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div class="phone"><img src="img/screen-sea.webp" alt="Морской стаж"></div>
+    <div>
+      <span class="k">Стаж и контракт</span>
+      <h2>Сколько до списания и сколько уже наплавал</h2>
+      <ul class="ticks">
+        <li>Отсчёт дней до конца контракта на главном экране</li>
+        <li>Стаж за всё время, за 5 лет и за 6 месяцев, без двойного счёта пересекающихся периодов</li>
+        <li>Справки о плавании читаются с фото и PDF: судно, должность, даты</li>
+        <li>Разбивка по должностям и типам судов</li>
+        <li>Все данные хранятся только на телефоне, копию можно сохранить в облако</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="split">
+    <div>
+      <span class="k">Резюме</span>
+      <h2>Анкета по общепринятой форме за минуту</h2>
+      <ul class="ticks">
+        <li>Данные документов переносятся в анкету сами</li>
+        <li>Русские названия судов и городов переводятся в латиницу</li>
+        <li>Сохранение в PDF и Word, сканы документов можно приложить в конце</li>
+        <li>Интерфейс на русском и английском</li>
+      </ul>
+    </div>
+    <div class="phone"><img src="img/screen-cv.webp" alt="Анкета для крюинга"></div>
+  </div>
+</section>
+
+<section id="download">
+  <span class="k">Скачать</span>
+  <h2>Бесплатная версия</h2>
+  <p class="lead">Бесплатно: 3 документа и 2 контракта, все функции видно сразу. Полная версия снимает ограничения.</p>
+  <div class="dl">
+    <div class="card"><b>Android</b><p>Скачай файл и открой его. Если телефон спросит, разреши установку из этого источника.</p><p style="margin-top:16px"><a class="btn p" href="files/AZIMUTH-Crew-1.6.6.apk" download>Скачать APK</a></p></div>
+    <div class="card"><b>iPhone и компьютер</b><p>Открой веб-версию в Safari, нажми «Поделиться» и выбери «На экран „Домой“». Работает и без интернета.</p><p style="margin-top:16px"><a class="btn" href="app/">Открыть веб-версию</a></p></div>
+  </div>
+</section>
+
+<section id="buy">
+  <span class="k">Покупка</span>
+  <h2>Одна покупка, без подписки</h2>
+  <div class="price">
+    <div class="card"><b>Бесплатно</b><div class="sum">0 ₽</div><ul><li>3 документа и 2 контракта</li><li>Распознавание и сканер</li><li>Напоминания о сроках</li><li>Анкета без выгрузки</li></ul></div>
+    <div class="card full"><b>Полная версия</b><div class="sum">1 490 ₽</div><ul><li>Документы и контракты без ограничений</li><li>Анкета в PDF и Word</li><li>Пакет для отдела кадров в ZIP</li><li>Навсегда, на одном телефоне</li></ul>
+      <a class="btn p" href="mailto:azimuthseahelp@yandex.ru?subject=AZIMUTH%20Crew%3A%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D1%8E%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8E%20AZIMUTH%20Crew%20%D0%B7%D0%B0%201%20490%20%E2%82%BD.%0A%D0%9A%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D1%82%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%D0%B0%20%28%D0%95%D1%89%D1%91%20%E2%86%92%20%D0%9F%D0%BE%D0%BB%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F%29%3A%20%0A">Купить</a></div>
+  </div>
+  <ol class="steps" style="margin-top:16px">
+    <li><b>Код телефона</b>В приложении открой «Ещё», раздел «Полная версия», и скопируй код телефона.</li>
+    <li><b>Письмо и оплата</b>Напиши на azimuthseahelp@yandex.ru и пришли код. Мы ответим с реквизитами для оплаты.</li>
+    <li><b>Код активации</b>После оплаты придёт письмо с кодом. Вставь его в приложение, и ограничения исчезнут.</li>
+  </ol>
+</section>
+
+<section id="faq">
+  <span class="k">Вопросы</span>
+  <h2>Частые вопросы</h2>
+  <details><summary>Куда уходят мои документы?</summary><p>Никуда. Распознавание работает прямо на телефоне, без интернета и без сервера. Документы, фото и стаж хранятся только у тебя. Резервную копию ты сохраняешь сам, в облако или на компьютер.</p></details>
+  <details><summary>Какие документы приложение понимает?</summary><p>Дипломы и подтверждения, сертификаты ПДНВ (BST, PSCRB, AFF, MFA, SSO, ECDIS, танкерные и другие), медкомиссии ПДНВ и PEME, тест на наркотики, паспорт моряка, мореходную книжку, загранпаспорт, визы, прививки. Русские и английские документы. Тип можно поправить вручную или добавить свой.</p></details>
+  <details><summary>А если распознало неточно?</summary><p>Каждое поле можно исправить. Если дата выглядит сомнительно, приложение пометит документ «Проверь даты».</p></details>
+  <details><summary>Работают ли напоминания на iPhone?</summary><p>На Android приходят уведомления. В веб-версии на iPhone системных уведомлений нет: документы с близким сроком показываются на главном экране.</p></details>
+  <details><summary>Можно ли перенести данные на новый телефон?</summary><p>Да. В разделе «Ещё» сохрани копию данных вместе с фото документов и восстанови её на новом телефоне. Код активации для нового телефона пришлём по письму.</p></details>
+  <details><summary>Расчёт стажа официальный?</summary><p>Нет, справочный. Официальный стаж подтверждают справки о плавании и записи в мореходной книжке. Требования к стажу зависят от диплома и государства флага.</p></details>
+</section>
+
+<footer>
+  <div class="links"><a href="legal/offer.html">Договор-оферта</a><a href="legal/privacy.html">Политика конфиденциальности</a><a href="legal/consent.html">Согласие на обработку данных</a><a href="../">Все приложения AZIMUTH</a></div>
+  <div>Поддержка: <a href="mailto:azimuthseahelp@yandex.ru">azimuthseahelp@yandex.ru</a></div>
+  <div style="margin-top:8px">AZIMUTH Crew — вспомогательный инструмент. Он не заменяет судовую документацию и официальные требования флага и компании.</div>
+</footer>
+</div>
+</body>
+</html>
