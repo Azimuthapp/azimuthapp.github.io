@@ -35,7 +35,7 @@
     '</div>' +
     '<div class="pl-foot">' +
       '<svg viewBox="56 30 400 360" aria-hidden="true">' + MARK.slice(0, 5).map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</svg>' +
-      '<div><b>AZIMUTH NAVIGATOR</b><span>' + (ru ? 'экосистема приложений для моряков' : 'apps for seafarers') + '</span></div>' +
+      '<div><b>AZIMUTH</b><span>' + (ru ? 'экосистема приложений для моряков' : 'an ecosystem of apps for seafarers') + '</span></div>' +
     '</div>';
 
   var css = document.createElement('style');

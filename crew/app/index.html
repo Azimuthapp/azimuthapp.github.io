@@ -11,6 +11,7 @@
 <title>AZIMUTH Crew</title>
 <style>html,body{height:100%;margin:0;overflow:hidden;background:#0B1422;overscroll-behavior:none}#app{height:100%}#preloader{position:fixed;inset:0;z-index:100;background:#0B1422}*{-webkit-tap-highlight-color:transparent}</style>
 <style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @font-face { font-family: 'Cinzel'; src: url('assets/Cinzel.woff') format('woff'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('assets/Inter-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('assets/Inter-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
@@ -30,9 +31,9 @@ input, select, textarea { font: inherit; }
 .top { grid-area: top; display: flex; align-items: flex-end; gap: 10px; padding: calc(env(safe-area-inset-top) + 14px) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); }
 .top .grow { max-width: 1040px; }
 .brand { display: flex; align-items: baseline; gap: 8px; line-height: 1; }
-.wm { font-family: 'Cinzel', Georgia, serif; font-weight: 600; font-size: 14px; letter-spacing: 0.2em; background: linear-gradient(180deg, #fbeec6 0%, #e2c07a 46%, #b98c42 56%, #f1d898 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.light .wm { background: linear-gradient(180deg, #c9a25a 0%, #9c7633 55%, #7d5d26 100%); -webkit-background-clip: text; background-clip: text; }
-.wm2 { font-size: 10px; font-weight: 700; letter-spacing: 0.32em; color: var(--muted); }
+.wm { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 15px; letter-spacing: 0.2em; color: #EBCB86; -webkit-font-smoothing: antialiased; }
+.light .wm { color: #8A6526; }
+.wm2 { font-size: 10.5px; font-weight: 700; letter-spacing: 0.32em; color: var(--text); opacity: 0.72; }
 .top h1 { margin: 2px 0 0; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
 .icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--edge); background: var(--card); color: var(--text); display: grid; place-items: center; flex: none; padding: 0; }
 .main { grid-area: main; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left)); }
@@ -222,7 +223,8 @@ input, select, textarea { font: inherit; }
 .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .face input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; z-index: 2; }
 /* резюме */
-.cv-wrap { overflow-x: auto; margin: 0 -4px; padding: 4px; }
+.cv-wrap { overflow: hidden; margin: 0 -4px; padding: 4px; }
+.cv-wrap.fit .cv-paper { width: 640px; min-width: 640px; transform-origin: 0 0; }
 .cv-paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; width: 100%; min-width: 560px; background: #fff; color: #111; border-radius: 4px; padding: 26px 26px 20px; font-family: 'Inter', Arial, sans-serif; font-size: 11px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
 .cv-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #1F2A44; padding-bottom: 10px; }
 .cv-head .n { font-size: 21px; font-weight: 800; color: #1F2A44; letter-spacing: 0.01em; }
@@ -322,8 +324,8 @@ input, select, textarea { font: inherit; }
   html, body, #app, .app, .main { height: auto !important; overflow: visible !important; background: #fff !important; display: block !important; }
   .top, .nav, .no-print, .sheet-bg, .ob { display: none !important; }
   .main { padding: 0 !important; }
-  .cv-wrap { overflow: visible; margin: 0; padding: 0; }
-  .cv-paper { min-width: 0; box-shadow: none; padding: 0; border-radius: 0; zoom: 1 !important; }
+  .cv-wrap, .cv-wrap.fit { overflow: visible; margin: 0; padding: 0; height: auto !important; }
+  .cv-paper { min-width: 0; box-shadow: none; padding: 0; border-radius: 0; zoom: 1 !important; transform: none !important; width: auto !important; min-width: 0 !important; }
   .cv-annex { display: block; }
   .cv-annex .pg { page-break-before: always; text-align: center; }
   .cv-annex img { max-width: 100%; max-height: 255mm; }
@@ -606,7 +608,7 @@ input, select, textarea { font: inherit; }
           </sc-if>
         </div>
         <div class="cv-wrap">
-          <div class="cv-paper af" style="{{cvZoom}}">
+          <div class="cv-paper af">
             <div class="af-title">APPLICATION FOR EMPLOYMENT</div>
             <div class="af-top">
               <div class="af-pos">
@@ -932,7 +934,23 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.6.5';
+const APP_VERSION = '1.6.6';
+// Анкета на узком экране: лист постоянной ширины 640 px уменьшается целиком (transform), как страница A4,
+// а не сжимается по ширине (иначе текст в ячейках не помещается). При печати и в Word масштаб снимается.
+function fitCv() {
+  document.querySelectorAll('.cv-wrap').forEach((w) => {
+    const p = w.querySelector('.cv-paper'); if (!p) return;
+    const avail = w.clientWidth - 8; const s = Math.min(1, avail / 640);
+    if (s >= 1) { if (w.classList.contains('fit')) { w.classList.remove('fit'); p.style.transform = ''; w.style.height = ''; } return; }
+    w.classList.add('fit'); p.style.transform = 'scale(' + s.toFixed(4) + ')'; w.style.height = Math.ceil(p.offsetHeight * s + 8) + 'px';
+  });
+}
+if (typeof window !== 'undefined') {
+  let fitQ = 0; const q = () => { if (!fitQ) fitQ = requestAnimationFrame(() => { fitQ = 0; fitCv(); }); };
+  window.addEventListener('resize', q); window.addEventListener('orientationchange', () => setTimeout(fitCv, 300));
+  const start = () => { try { new MutationObserver(q).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {} q(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+}
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -1357,6 +1375,20 @@ class Component extends DCLogic {
       return { ...d, dup, on: d.on !== undefined ? d.on : !dup };
     });
   }
+  toEn(x) {
+    const W = { 'россия': 'Russia', 'российская федерация': 'Russian Federation', 'рф': 'Russia', 'украина': 'Ukraine', 'беларусь': 'Belarus', 'казахстан': 'Kazakhstan', 'грузия': 'Georgia', 'латвия': 'Latvia', 'эстония': 'Estonia', 'литва': 'Lithuania', 'азербайджан': 'Azerbaijan',
+      'жена': 'Wife', 'муж': 'Husband', 'мать': 'Mother', 'мама': 'Mother', 'отец': 'Father', 'папа': 'Father', 'сын': 'Son', 'дочь': 'Daughter', 'брат': 'Brother', 'сестра': 'Sister', 'супруга': 'Wife', 'супруг': 'Husband',
+      'женат': 'Married', 'замужем': 'Married', 'холост': 'Single', 'не женат': 'Single', 'не замужем': 'Single', 'разведен': 'Divorced', 'разведён': 'Divorced', 'разведена': 'Divorced', 'вдовец': 'Widowed', 'вдова': 'Widowed',
+      'карие': 'Brown', 'голубые': 'Blue', 'синие': 'Blue', 'зеленые': 'Green', 'зелёные': 'Green', 'серые': 'Grey', 'серо-голубые': 'Grey-blue', 'серо-зеленые': 'Grey-green', 'серо-зелёные': 'Grey-green',
+      'русые': 'Light brown', 'темные': 'Dark', 'тёмные': 'Dark', 'светлые': 'Fair', 'черные': 'Black', 'чёрные': 'Black', 'рыжие': 'Red', 'седые': 'Grey', 'каштановые': 'Brown', 'блондин': 'Blond', 'нет': 'None', 'есть': 'Yes', 'да': 'Yes',
+      'русский': 'Russian', 'английский': 'English', 'украинский': 'Ukrainian', 'немецкий': 'German', 'французский': 'French', 'испанский': 'Spanish',
+      'отличный': 'Excellent', 'хороший': 'Good', 'средний': 'Intermediate', 'удовлетворительный': 'Fair', 'базовый': 'Basic', 'начальный': 'Basic', 'свободный': 'Fluent', 'родной': 'Native',
+      'по договоренности': 'Negotiable', 'по договорённости': 'Negotiable', 'то же': 'Same', 'тот же': 'Same', 'совпадает': 'Same' };
+    const s = String(x || '').trim(), k = s.toLowerCase().replace(/\s+/g, ' ');
+    if (W[k]) return W[k];
+    const out = s.replace(/[а-яё]+(?:[\s-][а-яё]+)?/gi, (m) => { const w = W[m.toLowerCase()]; return w || m; });
+    return this.translit(out);
+  }
   translit(x) {
     const T = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: 'ie', ы: 'y', ь: '', э: 'e', ю: 'iu', я: 'ia' };
     return String(x || '').replace(/[а-яё]/gi, (c) => { const l = c.toLowerCase(), r = T[l] || ''; return c === l ? r : r.charAt(0).toUpperCase() + r.slice(1); });
@@ -1694,7 +1726,7 @@ class Component extends DCLogic {
     const tabs = [['home', 'Главная', 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'], ['docs', 'Документы', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'],
       ['sea', 'Стаж', 'M12 10.19V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 20A11.6 11.6 0 0 0 21 14l-8.19-3.64a2 2 0 0 0-1.62 0L3 14a11.6 11.6 0 0 0 2.81 7.76M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1'], ['cv', 'Резюме', 'M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'], ['more', 'Ещё', 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0']];
 
-    return {
+    const V = {
       cssVars, dark, light: !dark, themeClass: dark ? '' : 'light', codeColor: st.codeOk ? 'var(--green)' : 'var(--orange)',
       cvBtn: st.pro ? 'Сохранить в PDF / печать' : 'Сохранить в PDF (полная версия)', wordBtn: st.pro ? 'Скачать анкету в Word' : 'Скачать в Word (полная версия)', appName: APP_NAME, version: APP_VERSION, price: PRICE, support: SUPPORT,
       isHome: tab === 'home', isDocs: tab === 'docs', isSea: tab === 'sea', isCv: tab === 'cv', isMore: tab === 'more',
@@ -1843,7 +1875,6 @@ class Component extends DCLogic {
       cvSalary: prof.salary || '—', cvHeight: prof.height ? prof.height + ' cm' : '—', cvWeight: prof.weight ? prof.weight + ' kg' : '—', cvOverall: prof.overall || '—', cvShoes: prof.shoes || '—',
       cvKin: [this.translit(prof.kinName), prof.kinRel, prof.kinPhone].filter(Boolean).join(', ') || '—', cvEdu: [this.translit(prof.eduName), prof.eduYears, this.translit(prof.eduSpec)].filter(Boolean).join(', ') || '—',
       cvRefs: prof.refs || '', cvHasRefs: !!prof.refs, cvSects, annex, cvHasAnnex: annex.length > 0,
-      cvZoom: 'zoom: ' + Math.min(1, Math.max(0.5, ((typeof window !== 'undefined' ? window.innerWidth : 800) - 40) / 640)).toFixed(3),
       scansMark: st.withScans ? '✓' : '', scansBg: st.withScans ? 'var(--accent)' : 'transparent', toggleScans: () => this.setState({ withScans: !this.state.withScans }),
       cvSecMain: st.cvOpen === 'main', cvSecMore: st.cvOpen === 'more', cvSecKin: st.cvOpen === 'kin',
       cvTabs: [['main', 'Основное'], ['more', 'Анкета'], ['kin', 'Родные, учёба']].map(([k, l]) => ({ label: l, cls: st.cvOpen === k ? 'on' : '', pick: () => this.setState({ cvOpen: k }) })),
@@ -1944,6 +1975,12 @@ class Component extends DCLogic {
       obDone: () => this.setState({ onboarded: true, tab: 'home' }),
       year: new Date().getFullYear()
     };
+    // Анкета для крюинга — только на английском: свободный текст переводится по словарю частых значений или транслитерируется
+    const cvEn = (x) => (typeof x === 'string' && /[а-яё]/i.test(x)) ? this.toEn(x) : x;
+    const cvEnRow = (o) => { const r = {}; Object.keys(o).forEach((k) => { r[k] = cvEn(o[k]); }); return r; };
+    Object.keys(V).forEach((k) => { if (/^cv[A-Z]/.test(k) && !/^cv(Btn|Locked|Open|FaceCls|Photo)$/.test(k) && typeof V[k] === 'string') V[k] = cvEn(V[k]); });
+    ['afDocs', 'cvSea', 'cvRefRows', 'cvDocs'].forEach((k) => { if (Array.isArray(V[k])) V[k] = V[k].map((o) => (o && typeof o === 'object' ? cvEnRow(o) : cvEn(o))); });
+    return V;
   }
 }
 
