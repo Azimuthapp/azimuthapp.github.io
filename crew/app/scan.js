@@ -481,8 +481,9 @@
     ['bosun', /bosun|boatswain|боцман/i], ['ab', /\bAB\b|able\s+seam|матрос\s+1/i], ['os', /\bOS\b|ordinary\s+seam|матрос\s+2|матрос/i], ['motorman', /motorman|моторист/i],
     ['oiler', /\boiler\b/i], ['fitter', /fitter|сварщик/i], ['cook', /\bcook\b|повар|кок\b/i], ['steward', /steward|буфетчи/i], ['dcadet', /deck\s+cadet|курсант|практикант/i], ['master', /\bmaster\b|капитан/i]
   ];
-  const VT_RE = [['bulk', /bulk|балкер|навалочн/i], ['container', /container|контейнер/i], ['oil', /oil\s+tanker|crude|product\s+tanker|нефтеналивн|танкер/i], ['chem', /chemical|химовоз/i],
-    ['gas', /lpg|lng|gas\s+carrier|газовоз/i], ['roro', /ro-?ro|pctc|car\s+carrier|автомобилевоз/i], ['reefer', /reefer|рефрижератор/i], ['general', /general\s+cargo|сухогруз|генгруз/i],
+  // «Сухогруз» раньше «балкера»: в справках сухогрузом называют и универсальные суда, балкер пишут явно
+  const VT_RE = [['general', /general\s+cargo|сухогруз|генгруз|dry\s+cargo|multi-?purpose|многоцелев/i], ['bulk', /bulk|балкер|навалочн/i], ['container', /container|контейнер/i], ['oil', /oil\s+tanker|crude|product\s+tanker|нефтеналивн|танкер/i], ['chem', /chemical|химовоз/i],
+    ['gas', /lpg|lng|gas\s+carrier|газовоз/i], ['roro', /ro-?ro|pctc|car\s+carrier|автомобилевоз/i], ['reefer', /reefer|рефрижератор/i],
     ['passenger', /passenger|cruise|пассажир/i], ['offshore', /offshore|psv|ahts|снабжен/i], ['tug', /\btug\b|буксир/i], ['fishing', /fishing|trawler|рыболов|траулер/i]];
   const FLAGS = [['Liberia', /liberia|либери/i], ['Panama', /panama|панам/i], ['Marshall Islands', /marshall|маршалл/i], ['Malta', /malta|мальт/i], ['Bahamas', /bahamas|багам/i],
     ['Cyprus', /cyprus|кипр/i], ['Russia', /russia|росси[ия]|РФ\b/i], ['Singapore', /singapore|сингапур/i], ['Hong Kong', /hong\s*kong|гонконг/i], ['Antigua and Barbuda', /antigua|антигуа/i],
@@ -491,6 +492,14 @@
     ['Cook Islands', /cook\s+islands|острова\s+кука/i], ['Palau', /palau|палау/i], ['Togo', /\btogo\b|того\b/i], ['Cameroon', /cameroon|камерун/i], ['Saint Kitts and Nevis', /kitts|китс/i],
     ['Madeira', /madeira|мадейр/i], ['Turkey', /turkey|турци/i], ['China', /china|китай/i], ['Vanuatu', /vanuatu|вануату/i], ['Gabon', /gabon|габон/i]];
   function findIn(list, s) { const x = list.find(([, re]) => re.test(s)); return x ? x[0] : ''; }
+  // Поле справки «Должность: …», «Тип судна: …» (в той же строке или в следующей)
+  function fieldIn(list, t, label) {
+    const re = new RegExp('(?:' + label + ')\\s*[:\\-–—]?\\s*([^\\n]{0,70}(?:\\n[^\\n]{0,70})?)', 'ig'); let m;
+    while ((m = re.exec(t))) { const v = findIn(list, m[1]); if (v) return v; }
+    return '';
+  }
+  const RANK_LBL = 'должност[ьи]|в\\s+качестве|rank|capacity|position';
+  const VT_LBL = 'тип\\s+судна|назначение\\s+судна|type\\s+of\\s+(?:the\\s+)?(?:ship|vessel)|ship\\s+type|vessel\\s+type';
   // Справка, в которой не нашлись периоды «с … по …»: берём судно и крайние даты, помечаем «проверь»
   function seaGuess(t) {
     const vs = findVessels(t)[0];
@@ -498,7 +507,7 @@
     const uniq = ds.filter((v, i) => v !== ds[i - 1]);
     if (!vs && uniq.length < 2) return [];
     const from = uniq.length >= 2 ? uniq[0] : '', to = uniq.length >= 2 ? uniq[uniq.length - 1] : '';
-    return [{ vessel: vs ? vs.v : '', imo: (/IMO\s*(?:No\.?|№)?\s*[:.]?\s*(\d{7})/i.exec(t) || [])[1] || '', gt: '', kw: '', flag: findIn(FLAGS, t), rank: findIn(RANK_RE, t), vtype: findIn(VT_RE, t), from, to, guess: true }];
+    return [{ vessel: vs ? vs.v : '', imo: (/IMO\s*(?:No\.?|№)?\s*[:.]?\s*(\d{7})/i.exec(t) || [])[1] || '', gt: '', kw: '', flag: findIn(FLAGS, t), rank: fieldIn(RANK_RE, t, RANK_LBL) || findIn(RANK_RE, t), vtype: fieldIn(VT_RE, t, VT_LBL) || findIn(VT_RE, t), from, to, guess: true }];
   }
   function findVessels(t) {
     const vessRe = /(?:т\/х|м\/т|м\/с|т\/к|т\/с|с\/с|судн[оае]|vessel(?!s)|m\/v|m\/t|\bmv\b|\bmt\b|name\s+of\s+(?:the\s+)?(?:ship|vessel)|наименование\s+судна|название\s+судна)\s*[:.]?\s*[«"“']?([A-ZА-ЯЁ0-9][A-ZА-ЯЁ0-9 .\-]{1,30}?)(?:[»"”']|\s{2,}|,|\n|\s+(?:IMO|флаг|flag|в\s+должности|\())/gi;
@@ -533,8 +542,13 @@
       const gt = /(?:GT|GRT|валовая\s+вместимость|ВВ)\s*[:.]?\s*(\d[\d ]{2,7}\d)/i.exec(row);
       const kw = /(?<!\d)(\d{1,3} \d{3}|\d{3,5})(?!\d)\s*\n?\s*(?:kW|кВт)/i.exec(row);
       out.push({ vessel: vs ? vs.v : '', imo: imo ? imo[1] : '', gt: gt ? gt[1].replace(/\s/g, '') : '', kw: kw ? kw[1].replace(/\s/g, '') : '', flag: findIn(FLAGS, row),
-        rank: findIn(RANK_RE, row), vtype: findIn(VT_RE, row), from: a.v, to: b.v });
+        rank: fieldIn(RANK_RE, row, RANK_LBL) || findIn(RANK_RE, row), vtype: fieldIn(VT_RE, row, VT_LBL) || findIn(VT_RE, row), from: a.v, to: b.v });
       prevEnd = end; k++;
+    }
+    // справка на одно судно: должность и тип, не найденные в строке периода, берём из всей справки
+    if (out.length && new Set(out.map((x) => x.vessel)).size <= 1) {
+      const rk = fieldIn(RANK_RE, t, RANK_LBL) || findIn(RANK_RE, t), vtF = fieldIn(VT_RE, t, VT_LBL), vt = vtF || findIn(VT_RE, t);
+      out.forEach((x) => { if (!x.rank) x.rank = rk; if (vtF) x.vtype = vtF; else if (!x.vtype) x.vtype = vt; });
     }
     return out;
   }
@@ -655,7 +669,20 @@
       res.until = z.until; res.untilCalc = false;
       if (z.number) res.number = res.type === 'passport' && /^\d{9}$/.test(z.number) ? z.number.slice(0, 2) + ' ' + z.number.slice(2) : z.number;
     }
+    // Паспорт и УЛМ: в MRZ даты выдачи нет. Ищем её среди дат документа: раньше окончания не больше чем на 10 лет
+    // с небольшим запасом, не дата рождения (она обычно на десятилетия раньше), ближайшая к «окончание − 10 или 5 лет»
+    if (!res.issued && res.until && (res.type === 'seaman_id' || res.type === 'passport')) {
+      const [Y, M, D] = res.until.split('-').map(Number), U = Date.UTC(Y, M - 1, D), yr = 365.25 * 86400000;
+      const cand = findDates(t).filter((d) => !/рождени|birth/i.test(t.slice(Math.max(0, d.i - 50), d.i))).map((d) => d.v).filter((v) => {
+        const [y, m, dd] = v.split('-').map(Number), x = Date.UTC(y, m - 1, dd); return x < U && U - x <= 10.1 * yr && U - x >= 4.9 * yr; });
+      const score = (v) => { const [y, m, dd] = v.split('-').map(Number), age = (U - Date.UTC(y, m - 1, dd)) / yr; return Math.min(Math.abs(age - 10), Math.abs(age - 5)); };
+      cand.sort((a2, b2) => score(a2) - score(b2));
+      if (cand.length && score(cand[0]) < 0.05) res.issued = cand[0];
+    }
     if (res.issued && res.until && !res.untilCalc) res.until = fixYear(res.issued, res.until);
+    // место выдачи: «Место выдачи: Новороссийск», «Place of issue: Saint Petersburg»
+    { const pm = /(?:место\s+выдачи|выдан[оа]?\s+в\s+г(?:ороде|\.)|place\s+of\s+issue)\s*[:\/.\-–]?\s*(?:(?:place\s+of\s+issue|место\s+выдачи)\s*[:.]?\s*)?(?:г(?:ород|\.)\s*)?([A-ZА-ЯЁ][A-Za-zА-Яа-яЁё\-]+(?:[ \-][A-ZА-ЯЁ][A-Za-zА-Яа-яЁё\-]+){0,2})/i.exec(t);
+      if (pm && !/^(date|дата|number|номер|the|of)$/i.test(pm[1])) res.place = pm[1].replace(/\s+(Date|Дата|Valid|Действ).*$/i, '').trim(); }
     // У известного типа название берётся из справочника типов (в приложении); строка с распознанным названием —
     // только у «другого» документа, визы и общих типов, где название из справочника слишком общее
     if (!KEEP_TITLE.test(res.type)) { res.titleRu = ''; res.titleEn = ''; }

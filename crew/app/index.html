@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AZIMUTH Crew">
 <title>AZIMUTH Crew</title>
-<style>html,body{height:100%;margin:0;overflow:hidden;background:#0B1422;overscroll-behavior:none}#app{height:100%}*{-webkit-tap-highlight-color:transparent}</style>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:#0B1422;overscroll-behavior:none}#app{height:100%}#preloader{position:fixed;inset:0;z-index:100;background:#0B1422}*{-webkit-tap-highlight-color:transparent}</style>
 <style>
 @font-face { font-family: 'Cinzel'; src: url('assets/Cinzel.woff') format('woff'); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: 'Inter'; src: url('assets/Inter-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -97,11 +97,14 @@ input, select, textarea { font: inherit; }
 .field input, .field select, .field textarea { display: block; width: 100%; height: 46px; border-radius: 11px; border: 1px solid var(--edge); background: var(--field); color: var(--text); padding: 0 12px; font-size: 16px; outline: none; -webkit-appearance: none; appearance: none; }
 .field select { padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 17px) 20px, calc(100% - 12px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
 .field textarea { height: 84px; padding: 10px 12px; resize: none; }
+.field input[type="date"] { display: flex; align-items: center; line-height: 46px; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; line-height: 44px; }
+.field input[type="date"]::-webkit-datetime-edit { padding: 0; line-height: 44px; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentSoft); }
 .field .hint { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 500; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
 @media (max-width: 430px) { .two.rk { grid-template-columns: 1fr; } }
-.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 10px; }
+.three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
 .ref-row { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; gap: 6px; margin-top: 6px; }
 .ref-row input { height: 44px; border-radius: 10px; border: 1px solid var(--edge); background: var(--field); color: var(--text); padding: 0 10px; font-size: 15px; min-width: 0; }
 @media (max-width: 560px) { .ref-row { grid-template-columns: 1fr 1fr; } .ref-row input:last-child { grid-column: 1 / -1; } .three { grid-template-columns: 1fr 1fr; } }
@@ -331,6 +334,8 @@ input, select, textarea { font: inherit; }
 </style>
 </head><body>
 <div id="app"></div>
+<div id="preloader" role="img" aria-label="AZIMUTH Crew"></div>
+<script src="intro.js"></script>
 <template id="tpl">
 <div class="app {{themeClass}}" style="{{cssVars}}">
   <div class="top">
@@ -351,6 +356,7 @@ input, select, textarea { font: inherit; }
       <!-- ===== Главная ===== -->
       <sc-if value="{{isHome}}">
         <div class="greet">{{greeting}}</div>
+        <sc-if value="{{iosHint}}"><div class="card backup-card" style="margin-bottom: 14px"><b>Установи на экран «Домой»</b><div style="font-size: 14px; line-height: 1.45; margin: 6px 0 12px; color: var(--muted)">Нажми «Поделиться» внизу Safari и выбери «На экран „Домой“». Так приложение работает без интернета, а Safari не удалит твои документы.</div><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn sm" onClick="{{iosHintHide}}">Понятно</button></div></div></sc-if>
         <sc-if value="{{backupDue}}"><div class="card backup-card" style="margin-bottom: 14px"><b>Резервная копия</b><div style="font-size: 14px; line-height: 1.45; margin: 6px 0 12px; color: var(--muted)">{{backupText}}</div><div style="display: flex; gap: 8px; flex-wrap: wrap"><button class="btn sm gold" onClick="{{backupNow}}">Сохранить копию</button><button class="btn sm" onClick="{{backupLater}}">Позже</button></div></div></sc-if>
         <div class="bridge">
           <div class="hero">
@@ -748,7 +754,7 @@ input, select, textarea { font: inherit; }
         <label class="field"><span>Название по-английски (для резюме)</span><input type="text" value="{{ed.titleEn}}" onChange="{{setDocEn}}" placeholder="{{edDefEn}}"></label>
         <div class="two">
           <label class="field"><span>Номер</span><input type="text" value="{{ed.number}}" onChange="{{setDocNum}}" placeholder="Номер документа"></label>
-          <label class="field"><span>Место выдачи</span><input type="text" value="{{ed.place}}" onChange="{{setDocPlace}}" placeholder="Новороссийск"></label>
+          <label class="field"><span>Место выдачи</span><input type="text" value="{{ed.place}}" onChange="{{setDocPlace}}" placeholder="Город"></label>
         </div>
         <div class="two">
           <label class="field"><span>Дата выдачи</span><input type="date" value="{{ed.issued}}" onChange="{{setDocIssued}}"></label>
@@ -757,12 +763,15 @@ input, select, textarea { font: inherit; }
         <div class="quick"><span class="small muted">Срок от даты выдачи:</span><button onClick="{{q1}}">1 год</button><button onClick="{{q2}}">2 года</button><button onClick="{{q5}}">5 лет</button><button onClick="{{q10}}">10 лет</button><button onClick="{{noUntil}}">бессрочно</button></div>
         <div class="status-line">{{edUntilHint}}</div>
         <sc-if value="{{edUntilNote}}"><div class="warn-banner"><svg class="ic s" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20a10 10 0 1 0 0 20M12 16v-4M12 8h.01"></path></svg><span>{{edUntilNote}}</span></div></sc-if>
+        <sc-if value="{{edPhotoOk}}">
         <div class="field"><span>Фото документа</span>
           <div class="photos">
             <sc-for list="{{edPhotos}}" as="p"><div class="p"><img src="{{p.url}}" alt="" onClick="{{p.open}}"><button class="x" onClick="{{p.del}}" aria-label="Убрать фото"><svg class="ic s" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div></sc-for>
             <label class="add-photo"><svg class="ic" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0"></path></svg><span>Добавить</span><input type="file" accept="image/*" multiple="multiple" onChange="{{addDocPhoto}}"></label>
           </div>
         </div>
+        </sc-if>
+        <sc-if value="{{edNoPhoto}}"><div class="note" style="margin-top: 14px">Этот документ хранится без фото и сканов. Номер и сроки внеси вручную, в анкету они попадут сами.</div></sc-if>
         <label class="field"><span>Заметка</span><textarea value="{{ed.note}}" onChange="{{setDocNote}}" placeholder="Где продлевать, сколько стоит…"></textarea></label>
         <div class="row" style="margin-top: 16px">
           <sc-if value="{{edIsOld}}"><button class="btn danger" onClick="{{delDoc}}">{{delDocLabel}}</button></sc-if>
@@ -923,7 +932,7 @@ input, select, textarea { font: inherit; }
 // Экран: шаблон markup.html (дырки {{…}}, <sc-if>, <sc-for>) + этот класс; движок — runtime.js.
 
 const APP_NAME = 'AZIMUTH Crew';
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.6.5';
 const PRICE = '1 490 ₽';
 const SUPPORT = 'azimuthseahelp@yandex.ru';
 const SAVE_KEY = 'crew-save-v1';
@@ -1006,6 +1015,9 @@ const RANKS = [
   ['ecadet', 'Курсант (машина)', 'Engine Cadet'], ['eto', 'Электромеханик (ETO)', 'ETO'], ['fitter', 'Моторист-сварщик', 'Fitter'], ['motorman', 'Моторист', 'Motorman'],
   ['oiler', 'Моторист 2 кл.', 'Oiler'], ['cook', 'Повар', 'Cook'], ['steward', 'Буфетчик', 'Steward'], ['other', 'Другая', 'Other']
 ];
+// Загранпаспорт и мореходная книжка: в анкете и списке есть, но вносятся вручную, без фото и сканов
+const NO_PHOTO = new Set(['passport', 'seaman_book']);
+const NO_PHOTO_NOTE = () => L('Загранпаспорт и мореходная книжка сохраняются без фото и сканов: их страницы пропущены. Внеси номер и сроки вручную: «Документы» → «Добавить вручную».', 'International passports and seaman\'s record books are kept without photos or scans: those pages were skipped. Enter the number and dates by hand: Documents → Add manually.');
 const VTYPES = [
   ['bulk', 'Балкер', 'Bulk carrier'], ['container', 'Контейнеровоз', 'Container ship'], ['general', 'Генгруз', 'General cargo'],
   ['oil', 'Нефтяной танкер', 'Oil tanker'], ['chem', 'Химовоз', 'Chemical tanker'], ['gas', 'Газовоз', 'LPG / LNG carrier'],
@@ -1042,44 +1054,61 @@ const plural = (n, a, b, c) => { if (EN() && PL_EN[a]) return Math.abs(n) === 1 
 const daysW = (n) => n + ' ' + plural(n, 'день', 'дня', 'дней');
 const today0 = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const diffDays = (a, b) => Math.round((b - a) / DAY);
-// стаж в виде «1 г 4 мес 12 дн» (месяц = 30 дней, год = 365 дней, как в справках о стаже)
-const ymdText = (days) => {
-  const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), d = days % 365 % 30;
+// Стаж по календарю, как в справках о плавании: 01.09.2024–23.01.2025 = 4 мес 23 дня (оба дня включительно).
+// Периоды складываются по годам, месяцам и дням; 30 дней = месяц, 12 месяцев = год (так суммируют стаж).
+const calSpan = (a, b) => {
+  const end = new Date(b.getFullYear(), b.getMonth(), b.getDate() + 1);
+  let mo = (end.getFullYear() - a.getFullYear()) * 12 + end.getMonth() - a.getMonth();
+  const at = (k) => { const last = new Date(a.getFullYear(), a.getMonth() + k + 1, 0).getDate(); return new Date(a.getFullYear(), a.getMonth() + k, Math.min(a.getDate(), last)); };
+  let anchor = at(mo);
+  if (anchor > end) { mo--; anchor = at(mo); }
+  return normSpan({ y: 0, m: mo, d: Math.max(0, Math.round((end - anchor) / DAY)) });
+};
+const normSpan = (s) => { let d = s.d, m = s.m + Math.floor(d / 30), y = s.y; d %= 30; y += Math.floor(m / 12); m %= 12; return { y, m, d }; };
+const addSpan = (s1, s2) => normSpan({ y: s1.y + s2.y, m: s1.m + s2.m, d: s1.d + s2.d });
+const ZERO = { y: 0, m: 0, d: 0 };
+const asSpan = (x) => typeof x === 'object' && x ? x : { y: Math.floor(x / 365), m: Math.floor((x % 365) / 30), d: x % 365 % 30 };
+const ymdText = (x) => {
+  const { y, m, d } = asSpan(x);
   const out = [];
   if (y) out.push(y + ' ' + plural(y, 'год', 'года', 'лет'));
   if (m) out.push(m + L(' мес', ' mo'));
   if (d || !out.length) out.push(d + ' ' + plural(d, 'день', 'дня', 'дней'));
   return out.join(' ');
 };
-const ymdEn = (days) => { const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), d = days % 365 % 30; return (y ? y + 'y ' : '') + (m ? m + 'm ' : '') + d + 'd'; };
+const ymdEn = (x) => { const { y, m, d } = asSpan(x); return (y ? y + 'y ' : '') + (m ? m + 'm ' : '') + d + 'd'; };
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      tab: 'home', theme: 'dark', onboarded: false, obStep: 0, lastBackup: '', backupSnooze: '',
+      tab: 'home', theme: 'dark', onboarded: false, obStep: 0, lastBackup: '', backupSnooze: '', iosHintOff: false,
       profile: { name: '', rank: '', dob: '', pob: '', citizenship: 'Russia', marital: '', phone: '', email: '', city: '', address: '', airport: '', english: '', marlins: '', available: '', salary: '',
         height: '', weight: '', overall: '', shoes: '', kinName: '', kinRel: '', kinPhone: '', eduName: '', eduYears: '', eduSpec: '', refs: '', note: '', photo: '',
         altRank: '', addressRes: '', children: '', eyes: '', hair: '', blood: '', visaUsa: '', visaSch: '', visaOther: '', langs: '', eduDegree: '', areas: '', mixed: '', refList: [] },
       docs: [], contracts: [], remind: [true, true],
-      pro: false, rawId: (() => { const a = '0123456789abcdef'; let s = ''; for (let i = 0; i < 16; i++) s += a.charAt(Math.floor(Math.random() * 16)); return s; })(),
+      pro: false, lic: '', rawId: (() => { const a = '0123456789abcdef'; let s = ''; for (let i = 0; i < 16; i++) s += a.charAt(Math.floor(Math.random() * 16)); return s; })(),
       devCode: 'AN-…', codeInput: '', codeMsg: '', codeOk: false, agree: false,
       customTypes: [], edDoc: null, edCon: null, scan: null, withScans: true, cvOpen: 'main', viewer: '', viewerList: [], q: '', del: '', note: '', docFilter: 'all', sort: 'until', photos: {}, lock: '', pkg: null
     };
     this.loaded = false;
   }
-  saveKeys() { return ['theme', 'onboarded', 'profile', 'docs', 'contracts', 'remind', 'pro', 'rawId', 'withScans', 'customTypes', 'lastBackup', 'backupSnooze']; }
+  saveKeys() { return ['theme', 'onboarded', 'profile', 'docs', 'contracts', 'remind', 'lic', 'rawId', 'withScans', 'customTypes', 'lastBackup', 'backupSnooze', 'iosHintOff']; }
   allTypes() { return DOC_TYPES.concat((this.state.customTypes || []).map((c) => [c.v, c.ru, c.en || this.translit(c.ru), 'mine'])); }
   componentDidMount() {
     try { const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (d && typeof d === 'object') this.saveKeys().forEach((k) => { if (d[k] !== undefined && d[k] !== null) this.state[k] = d[k]; }); } catch (e) {}
     { const nid = window.AzimuthDeviceId && window.AzimuthDeviceId(); if (nid) this.state.rawId = nid; }
+    // фото загранпаспорта и мореходной книжки, сохранённые прежними версиями, удаляются; сами записи остаются
+    if (Array.isArray(this.state.docs)) this.state.docs = this.state.docs.map((d) => { if (!NO_PHOTO.has(d.type) || !(d.pids || []).length) return d; d.pids.forEach((p) => this.idbDel(p)); return { ...d, pids: [] }; });
     this.makeDeviceCode();
     const set = this.setState.bind(this);
     this.setState = (p, cb) => { set(p, cb); if (this.loaded) this.persist(); };
     this.loaded = true;
     this.loadPhotos();
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     this.timer = setInterval(() => { const d = ymd(new Date()); if (d !== this.day) { this.day = d; this.forceUpdate(); } }, 30000);
     this.day = ymd(new Date());
+    this.licTimer = setInterval(() => this.recheckLicense(), 5 * 60 * 1000);
     window.addEventListener('resize', () => { clearTimeout(this.rz); this.rz = setTimeout(() => this.forceUpdate(), 150); });
     this.forceUpdate();
   }
@@ -1148,7 +1177,7 @@ class Component extends DCLogic {
         const j = JSON.parse(r.result);
         if (!j || j.app !== 'azimuth-crew' || !j.data) throw new Error('bad');
         for (const id of Object.keys(j.files || {})) { const blob = await (await fetch(j.files[id])).blob(); await this.idbPut(id, blob); }
-        const patch = {}; this.saveKeys().forEach((k) => { if (j.data[k] !== undefined && k !== 'rawId' && k !== 'pro') patch[k] = j.data[k]; }); patch.lastBackup = String(j.at || '').slice(0, 10) || ymd(new Date()); patch.backupSnooze = '';
+        const patch = {}; this.saveKeys().forEach((k) => { if (j.data[k] !== undefined && k !== 'rawId' && k !== 'lic') patch[k] = j.data[k]; }); if (Array.isArray(patch.docs)) patch.docs = patch.docs.map((d) => NO_PHOTO.has(d.type) ? { ...d, pids: [] } : d); patch.lastBackup = String(j.at || '').slice(0, 10) || ymd(new Date()); patch.backupSnooze = '';
         this.setState({ ...patch, note: L('Данные восстановлены из копии от ', 'Data restored from the backup of ') + ru(String(j.at || '').slice(0, 10)) + '.' });
         setTimeout(() => this.loadPhotos(), 50);
       } catch (err) { this.setState({ note: L('Это не файл копии ', 'This is not a backup file of ') + APP_NAME + '.' }); }
@@ -1168,6 +1197,11 @@ class Component extends DCLogic {
     const m = Math.floor(left / 30.4);
     return { key: 'ok', label: L('Действует до ', 'Valid until ') + ru(d.until), short: m >= 12 ? Math.floor(m / 12) + ' ' + plural(Math.floor(m / 12), 'год', 'года', 'лет') + (m % 12 ? ' ' + (m % 12) + L(' мес', ' mo') : '') : m + L(' мес', ' mo'), color: 'var(--green)', left };
   }
+  conSpan(c, now) {
+    const a = parse(c.from); if (!a) return ZERO;
+    let b = parse(c.to); if (!b || b > now) b = now;
+    return b < a ? ZERO : calSpan(a, b);
+  }
   conDays(c, now) {
     const a = parse(c.from); if (!a) return 0;
     let b = parse(c.to); if (!b || b > now) b = now;
@@ -1184,10 +1218,10 @@ class Component extends DCLogic {
     const total = this.unionDays(cs, null, now);
     const y5 = new Date(now.getFullYear() - 5, now.getMonth(), now.getDate() + 1), m6 = new Date(now.getFullYear(), now.getMonth() - 6, now.getDate() + 1);
     const last5 = this.unionDays(cs, y5, now), last6m = this.unionDays(cs, m6, now);
-    const group = (key, list) => { const m = {}; cs.forEach((c) => { const k = c[key] || 'other'; m[k] = (m[k] || 0) + this.conDays(c, now); }); return Object.keys(m).map((k) => ({ k, name: nameOf(list, k) || 'Не указано', days: m[k] })).sort((a, b) => b.days - a.days); };
+    const group = (key, list) => { const m = {}, sp = {}; cs.forEach((c) => { const k = c[key] || 'other'; m[k] = (m[k] || 0) + this.conDays(c, now); sp[k] = addSpan(sp[k] || ZERO, this.conSpan(c, now)); }); return Object.keys(m).map((k) => ({ k, name: nameOf(list, k) || 'Не указано', days: m[k], span: sp[k] })).sort((a, b) => b.days - a.days); };
     const cur = cs.find((c) => { const a = parse(c.from), b = parse(c.to); return a && a <= now && (!b || b >= now); }) || null;
     let lastOff = null; cs.forEach((c) => { const b = parse(c.to); if (b && b < now && (!lastOff || b > lastOff)) lastOff = b; });
-    return { total, last5, last6m, byRank: group('rank', RANKS), byType: group('vtype', VTYPES), cur, lastOff };
+    return { total, last5, last6m, totalS: this.unionSpan(cs, null, now), last5S: this.unionSpan(cs, y5, now), last6S: this.unionSpan(cs, m6, now), byRank: group('rank', RANKS), byType: group('vtype', VTYPES), cur, lastOff };
   }
   // ===== пачка справок о плавании: каждая справка отдельно, потом общий список =====
   async importSea(e) {
@@ -1227,9 +1261,17 @@ class Component extends DCLogic {
   editScanItem(i) {
     const sc = this.state.scan, c = sc.items[i];
     this.scanHold = sc;
-    this.setState({ scan: null, edCon: { id: '', vessel: c.vessel || '', imo: c.imo || '', vtype: c.vtype || 'bulk', flag: c.flag || '', gt: c.gt || '', dwt: '', engine: '', kw: c.kw || '', rank: c.rank || this.state.profile.rank || '3o', company: '', from: c.from || '', to: c.to || '', pids: c.pids || [], scanIdx: i } });
+    this.setState({ scan: null, edCon: { id: '', vessel: c.vessel || '', imo: c.imo || '', vtype: c.vtype || 'other', flag: c.flag || '', gt: c.gt || '', dwt: '', engine: '', kw: c.kw || '', rank: c.rank || this.state.profile.rank || '3o', company: '', from: c.from || '', to: c.to || '', pids: c.pids || [], scanIdx: i } });
   }
   // Стаж без двойного счёта: пересекающиеся периоды складываются один раз
+  unionSpan(list, from, now) {
+    const iv = list.map((c) => { let a = parse(c.from), b = parse(c.to); if (!a) return null; if (!b || b > now) b = now; if (from && a < from) a = from; return b < a ? null : [a.getTime(), b.getTime()]; }).filter(Boolean).sort((x, y) => x[0] - y[0]);
+    let sum = ZERO, cur = null;
+    const add = (iv2) => { sum = addSpan(sum, calSpan(new Date(iv2[0]), new Date(iv2[1]))); };
+    iv.forEach(([a, b]) => { if (!cur) cur = [a, b]; else if (a <= cur[1] + DAY) cur[1] = Math.max(cur[1], b); else { add(cur); cur = [a, b]; } });
+    if (cur) add(cur);
+    return sum;
+  }
   unionDays(list, from, now) {
     const iv = list.map((c) => { let a = parse(c.from), b = parse(c.to); if (!a) return null; if (!b || b > now) b = now; if (from && a < from) a = from; return b < a ? null : [a.getTime(), b.getTime()]; }).filter(Boolean).sort((x, y) => x[0] - y[0]);
     let total = 0, cur = null;
@@ -1247,7 +1289,7 @@ class Component extends DCLogic {
       const a = parse(res.issued), m = DEFAULT_VALID[type]; until = ymd(new Date(a.getFullYear(), a.getMonth() + m, a.getDate() - 1)); untilNote = 'default' + m;
     }
     const empty = !res.until && !res.issued && !res.number && res.type === 'other';
-    return { id: '', type, title: '', titleRu: niceRu(res.titleRu), titleEn: nice(res.titleEn), number: res.number, issued: res.issued, until, untilNote, unlimited: !!res.unlimited, note: '', pids, scanned: empty ? 'none' : 'ok' };
+    return { id: '', type, title: '', titleRu: niceRu(res.titleRu), titleEn: nice(res.titleEn), number: res.number, issued: res.issued, until, untilNote, place: res.place || '', unlimited: !!res.unlimited, note: '', pids, scanned: empty ? 'none' : 'ok' };
   }
   async importFiles(e, kind) {
     const files = Array.from((e.target && e.target.files) || []); if (e.target) e.target.value = '';
@@ -1261,6 +1303,8 @@ class Component extends DCLogic {
       const parts = [], pagePids = [], ph = { ...this.state.photos };
       const list = files.slice(0, 60);
       for (let i = 0; i < list.length; i++) {
+        // фото из галереи сначала превращаем в чистый скан (обрезка по краям листа, белый фон)
+        if (window.DocScan && window.DocScan.clean && /^image\//.test(list[i].type || '') && !/^scan-\d/.test(list[i].name || '')) { this.setState({ scan: { stage: 'reading', pct: 0, label: L('Выравниваю лист…', 'Straightening the page…') } }); list[i] = await window.DocScan.clean(list[i], 'doc'); }
         const r = await window.CrewScan.read(list[i], (st, pr, info) => {
           const head = info && info.pages > 1 ? L('Страница ', 'Page ') + info.page + L(' из ', ' of ') + info.pages + ': ' : list.length > 1 ? L('Файл ', 'File ') + (i + 1) + L(' из ', ' of ') + list.length + ': ' : '';
           const t = label[st] || 'распознаю…';
@@ -1281,17 +1325,23 @@ class Component extends DCLogic {
         return;
       }
       const groups = window.CrewScan.split ? window.CrewScan.split(parts) : [parts.map((x, k) => k)];
-      if (groups.length <= 1) { this.setState({ photos: ph, scan: null, edDoc: this.docFromScan(res, pagePids) }); return; }
+      if (groups.length <= 1) {
+        if (NO_PHOTO.has(res.type)) { made.forEach((p) => this.idbDel(p)); this.setState({ scan: null, note: NO_PHOTO_NOTE() }); return; }
+        this.setState({ photos: ph, scan: null, edDoc: this.docFromScan(res, pagePids) }); return;
+      }
       // в файле несколько документов: список с галочками
+      let skipped = 0;
       const items = groups.map((g, k) => {
         const r = window.CrewScan.parse(g.map((x) => parts[x]).join('\n\f\n'));
+        if (NO_PHOTO.has(r.type)) { skipped++; g.forEach((x) => { const pid = pagePids[x]; if (pid) { this.idbDel(pid); delete ph[pid]; } }); return null; }
         return { ...this.docFromScan(r, g.map((x) => pagePids[x])), sid: 'sd' + k, pages: g.map((x) => x + 1), doubt: !!r.doubt };
-      });
+      }).filter(Boolean);
+      if (!items.length) { this.setState({ photos: ph, scan: null, note: NO_PHOTO_NOTE() }); return; }
       if (window.CrewScan.crossNumbers) {
         const fixed = window.CrewScan.crossNumbers(items.map((x) => x.number), groups.map((g) => g.map((x) => parts[x]).join('\n')));
         items.forEach((x, k) => { x.number = fixed[k]; });
       }
-      this.setState({ photos: ph, scan: { stage: 'docs', items: this.markDocs(items), pages: parts.length } });
+      this.setState({ photos: ph, note: skipped ? NO_PHOTO_NOTE() : this.state.note, scan: { stage: 'docs', items: this.markDocs(items), pages: parts.length } });
     } catch (err) {
       console.error(err);
       made.forEach((p) => this.idbDel(p));
@@ -1465,9 +1515,16 @@ class Component extends DCLogic {
     const plat = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'IP' : 'AN';
     try {
       crypto.subtle.digest('SHA-512', new TextEncoder().encode('AZIMUTH-DEV-v1|' + plat + '|' + this.state.rawId)).then((h) => {
-        const c = this.b32enc(new Uint8Array(h).slice(0, 5)); this.setState({ devCode: plat + '-' + c.slice(0, 4) + '-' + c.slice(4, 8) });
+        const c = this.b32enc(new Uint8Array(h).slice(0, 5)); this.setState({ devCode: plat + '-' + c.slice(0, 4) + '-' + c.slice(4, 8) }); this.recheckLicense();
       });
     } catch (e) {}
+  }
+  // Полная версия не хранится отметкой: при каждом запуске заново проверяется подпись сохранённого кода
+  // и его привязка к этому телефону (как в AZIMUTH Navigator).
+  recheckLicense() {
+    const code = this.state.lic;
+    if (!code) { if (this.state.pro) this.setState({ pro: false }); return; }
+    this.verifyCode(code).then((r) => { if ((r === 'ok') !== !!this.state.pro) this.setState({ pro: r === 'ok' }); });
   }
   async verifyCode(text) {
     const t = String(text || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
@@ -1504,6 +1561,7 @@ class Component extends DCLogic {
     // напоминание о резервной копии: раз в 30 дней, если есть что сохранять; «Позже» — ещё через 7 дней
     const dayN = (s) => s ? Math.round((today0() - new Date(s + 'T00:00:00')) / 864e5) : Infinity;
     const hasData = this.state.docs.length + this.state.contracts.length > 0;
+    const iosHint = !this.state.iosHintOff && /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
     const backupDue = hasData && dayN(this.state.lastBackup) >= 30 && dayN(this.state.backupSnooze) >= 7;
     const backupText = this.state.lastBackup ? L('Последняя копия была ' + ru(this.state.lastBackup) + '. Сохрани новую, чтобы документы не пропали при потере телефона.', 'Last backup: ' + ru(this.state.lastBackup) + '. Save a new one so your documents are safe if you lose the phone.') : L('Копия ещё ни разу не сохранялась. Если телефон потеряется, документы и стаж пропадут. Сохрани копию и перешли её себе в облако или на почту.', 'No backup yet. If the phone is lost, your documents and sea service will be lost too. Save a backup and send it to your cloud or email.');
     const greeting = (hr < 5 ? L('Доброй ночи', 'Good night') : hr < 12 ? L('Доброе утро', 'Good morning') : hr < 18 ? L('Добрый день', 'Good afternoon') : L('Добрый вечер', 'Good evening')) + (first ? ', ' + first : '') + '!';
@@ -1547,12 +1605,12 @@ class Component extends DCLogic {
     else { ringLabel = 'Морской стаж'; ringNum = '0'; ringWord = L('дней', 'days'); ringSub = L('Добавь первый контракт во вкладке «Стаж»', 'Add your first contract on the Sea service tab'); ringPct = 0; }
     const revalOk = sea.last5 >= 365 || sea.last6m >= 90;
     const maxRank = Math.max(1, ...sea.byRank.map((x) => x.days)), maxType = Math.max(1, ...sea.byType.map((x) => x.days));
-    const bars = (list, max) => list.map((x) => ({ name: x.name, text: ymdText(x.days), w: Math.max(3, Math.round((x.days / max) * 100)) + '%' }));
+    const bars = (list, max) => list.map((x) => ({ name: x.name, text: ymdText(x.span || x.days), w: Math.max(3, Math.round((x.days / max) * 100)) + '%' }));
     const contracts = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || '')).map((c) => {
       const dd = this.conDays(c, now), isCur = sea.cur && sea.cur.id === c.id;
       return {
         vessel: c.vessel || 'Без названия', meta: [nameOf(VTYPES, c.vtype), c.flag, c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + L(' кВт', ' kW') : ''].filter(Boolean).join(' · '),
-        rank: nameOf(RANKS, c.rank) || 'Должность не указана', dates: ru(c.from) + ' — ' + (c.to ? ru(c.to) : L('сейчас', 'now')), dur: ymdText(dd), isCur,
+        rank: nameOf(RANKS, c.rank) || 'Должность не указана', dates: ru(c.from) + ' — ' + (c.to ? ru(c.to) : L('сейчас', 'now')), dur: ymdText(this.conSpan(c, now)), isCur,
         open: () => this.setState({ edCon: { ...c }, del: '' })
       };
     });
@@ -1575,7 +1633,7 @@ class Component extends DCLogic {
     const cvSea = st.contracts.slice().sort((a, b) => (b.from || '').localeCompare(a.from || '')).map((c) => ({
       vessel: this.translit(c.vessel) || '—', imo: c.imo || '', built: c.built ? 'built ' + c.built : (c.imo ? 'IMO ' + c.imo : ''), type: nameOf(VTYPES, c.vtype, true) || '—', flag: this.translit(c.flag) || '—', gt: c.gt || '—', dwt: c.dwt || '—', engine: this.translit(c.engine) || '—', kw: c.kw || '—', rank: nameOf(RANKS, c.rank, true) || '—',
       gtdwt: [c.gt ? 'GT ' + c.gt : '', c.dwt ? 'DWT ' + c.dwt : ''].filter(Boolean).join(' / ') || '—', eng: [this.translit(c.engine), c.kw ? c.kw + ' kW' : ''].filter(Boolean).join(', ') || '—',
-      company: this.translit(c.company) || '—', from: ru(c.from) || '—', to: c.to ? ru(c.to) : 'present', dur: ymdEn(this.conDays(c, now))
+      company: this.translit(c.company) || '—', from: ru(c.from) || '—', to: c.to ? ru(c.to) : 'present', dur: ymdEn(this.conSpan(c, now))
     }));
     const annex = st.withScans ? st.docs.flatMap((d) => (d.pids || []).map((pid, i) => ({ url: st.photos[pid] || '', cap: (d.titleEn || nameOf(TY, d.type, true)) + (d.number ? ' No. ' + d.number : '') + ((d.pids || []).length > 1 ? ' (' + (i + 1) + ')' : '') }))).filter((x) => x.url) : [];
     // что обычно нужно для должности (ПДНВ); требования флага и компании могут отличаться
@@ -1631,7 +1689,7 @@ class Component extends DCLogic {
     const refRows = refList.map((r, i) => ({ ...r, phC: L('Компания ', 'Company ') + (i + 1), setC: setRef(i, 'c'), setR: setRef(i, 'r'), setX: setRef(i, 'x') }));
     const filledRefs = refList.filter((r) => r.c || r.r || r.x).map((r) => ({ c: this.translit(r.c) || '', r: r.r || '', x: r.x || '' }));
     const cvRefRows = (filledRefs.length ? filledRefs : prof.refs ? [{ c: prof.refs, r: '', x: '' }] : []).concat([0, 1, 2].map(() => ({ c: '', r: '', x: '' }))).slice(0, Math.max(3, filledRefs.length));
-    const lockText = { doc: L('В бесплатной версии можно хранить ' + FREE_DOCS + ' документа.', 'The free version keeps up to ' + FREE_DOCS + ' documents.'), con: L('В бесплатной версии можно записать ' + FREE_CONTRACTS + ' контракта.', 'The free version keeps up to ' + FREE_CONTRACTS + ' contracts.'), cv: 'Сохранение резюме в PDF входит в полную версию.', pkg: 'Сборка пакета документов для отдела кадров входит в полную версию.' }[st.lock] || '';
+    const lockText = { doc: L('В бесплатной версии можно хранить ' + FREE_DOCS + ' документа.', 'The free version keeps up to ' + FREE_DOCS + ' documents.'), con: L('В бесплатной версии можно записать ' + FREE_CONTRACTS + ' контракта.', 'The free version keeps up to ' + FREE_CONTRACTS + ' contracts.'), cv: L('Сохранение резюме в PDF входит в полную версию.', 'Saving the CV as PDF is part of the full version.'), pkg: L('Сборка пакета документов для отдела кадров входит в полную версию.', 'The document package for the HR department is part of the full version.') }[st.lock] || '';
 
     const tabs = [['home', 'Главная', 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'], ['docs', 'Документы', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'],
       ['sea', 'Стаж', 'M12 10.19V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 20A11.6 11.6 0 0 0 21 14l-8.19-3.64a2 2 0 0 0-1.62 0L3 14a11.6 11.6 0 0 0 2.81 7.76M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1'], ['cv', 'Резюме', 'M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0M7 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'], ['more', 'Ещё', 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0']];
@@ -1645,10 +1703,11 @@ class Component extends DCLogic {
       tabBar: tabs.map(([k, label, icon]) => ({ label, icon, cls: tab === k ? 'on' : '', cur: tab === k ? 'page' : 'false',
         badge: k === 'docs' && (expired.length + soon.length) > 0, pick: go(k) })),
       // главная
+      iosHint, iosHintHide: () => this.setState({ iosHintOff: true }),
       greeting, backupDue, backupText, backupNow: () => this.exportBackup(), backupLater: () => this.setState({ backupSnooze: ymd(new Date()) }), ringLabel, ringNum, ringWord, ringSub, ringDash: C.toFixed(1), ringOff: (C * (1 - ringPct)).toFixed(1),
       hasAttention: attention.length > 0, attention, attentionTitle: expired.length ? L('Истекли: ', 'Expired: ') + expired.length + (soon.length ? L(' · скоро: ', ' · soon: ') + soon.length : '') : L('Скоро истекают: ', 'Expiring soon: ') + soon.length,
       docsOk: st.docs.length > 0 && attention.length === 0, noDocs: st.docs.length === 0, docsCount: st.docs.length + ' ' + plural(st.docs.length, 'документ', 'документа', 'документов'),
-      seaTotal: ymdText(sea.total), seaTotalDays: daysW(sea.total), last5Text: ymdText(sea.last5), last5Pct: Math.min(100, Math.round((sea.last5 / 365) * 100)) + '%',
+      seaTotal: ymdText(sea.totalS), seaTotalDays: daysW(sea.total), last5Text: ymdText(sea.last5S), last5Pct: Math.min(100, Math.round((sea.last5 / 365) * 100)) + '%',
       revalText: revalOk ? 'Стажа хватает для подтверждения диплома' : L('Для подтверждения диплома нужно 12 мес. за 5 лет: не хватает ', 'CoC revalidation needs 12 months in 5 years: missing ') + daysW(365 - sea.last5),
       revalColor: revalOk ? 'var(--green)' : 'var(--orange)',
       goDocs: go('docs'), goSea: go('sea'), goCv: go('cv'), goMore: go('more'),
@@ -1677,7 +1736,7 @@ class Component extends DCLogic {
       freeDocsNote: st.pro ? '' : L('Бесплатно: ', 'Free: ') + Math.min(st.docs.length, FREE_DOCS) + L(' из ', ' of ') + FREE_DOCS + L(' документов.', ' documents.'),
       // редактор документа
       edDocOpen: !!ed, edDocTitle: ed && ed.id ? 'Документ' : 'Новый документ', ed: ed || {}, docGroups: DOC_GROUPS.map(([g, label]) => ({ label, items: TY.filter((r) => r[3] === g).map((r) => ({ v: r[0], label: nameOf([r], r[0]) })) })).filter((g) => g.items.length),
-      edNeedTitle: !!ed && (ed.type === 'other' || ed.type === 'visa'), edIsNew: !!ed && ed.type === '__new', edPhotos, edHasPhotos: edPhotos.length > 0,
+      edNeedTitle: !!ed && (ed.type === 'other' || ed.type === 'visa'), edIsNew: !!ed && ed.type === '__new', edPhotos, edHasPhotos: edPhotos.length > 0, edPhotoOk: !!ed && !NO_PHOTO.has(ed.type), edNoPhoto: !!ed && NO_PHOTO.has(ed.type),
       setDocType: (e) => this.setState({ edDoc: { ...this.state.edDoc, type: e.target.value, untilNote: '' } }), setDocTitle: setDoc('title'), setDocNum: setDoc('number'), setDocIssued: setDoc('issued'), setDocUntil: setDoc('until'), setDocPlace: setDoc('place'), setDocNote: setDoc('note'),
       q1: quick(1), q2: quick(2), q5: quick(5), q10: quick(10), noUntil: () => this.setState({ edDoc: { ...this.state.edDoc, until: '' } }),
       edUntilHint: ed ? (ed.until ? this.docStatus(ed, now, hz).label : 'Срок не указан: документ бессрочный') : '',
@@ -1691,7 +1750,8 @@ class Component extends DCLogic {
           .catch(() => this.setState({ note: 'Не получилось сохранить фото.' }));
       },
       saveDoc: () => {
-        const d = this.state.edDoc; if (!d) return;
+        let d = this.state.edDoc; if (!d) return;
+        if (NO_PHOTO.has(d.type) && (d.pids || []).length) { d.pids.forEach((p) => this.idbDel(p)); d = { ...d, pids: [] }; }
         if (!d.number && !d.until && !d.issued && !(d.pids || []).length) { this.setState({ note: 'Заполни хотя бы номер, дату или добавь фото.' }); return; }
         const docs = this.state.docs.slice();
         let customTypes = this.state.customTypes || [];
@@ -1727,13 +1787,13 @@ class Component extends DCLogic {
       viewerNext: () => { const l = this.state.viewerList || [], i = l.indexOf(this.state.viewer); if (l.length > 1) this.setState({ viewer: l[(i + 1) % l.length] }); },
       // стаж
       contracts, hasContracts: contracts.length > 0, noContracts: contracts.length === 0,
-      byRank: bars(sea.byRank, maxRank), byType: bars(sea.byType, maxType), last6Text: ymdText(sea.last6m),
+      byRank: bars(sea.byRank, maxRank), byType: bars(sea.byType, maxType), last6Text: ymdText(sea.last6S),
       last6Pct: Math.min(100, Math.round((sea.last6m / 90) * 100)) + '%', revalOk,
       freeConNote: st.pro ? '' : L('Бесплатно: ', 'Free: ') + Math.min(st.contracts.length, FREE_CONTRACTS) + L(' из ', ' of ') + FREE_CONTRACTS + L(' контрактов.', ' contracts.'),
       edConOpen: !!ec, edConTitle: ec && ec.id ? 'Контракт' : 'Новый контракт', ec: ec || {}, ranks: opt(RANKS, ec && ec.rank), vtypes: opt(VTYPES, ec && ec.vtype),
       setConVessel: setCon('vessel'), setConImo: setCon('imo'), setConType: setCon('vtype'), setConFlag: setCon('flag'), setConGt: setCon('gt'), setConKw: setCon('kw'),
       setConRank: setCon('rank'), setConBuilt: setCon('built'), setConDwt: setCon('dwt'), setConEngine: setCon('engine'), ecPhotos: ec ? (ec.pids || []).map((pid) => ({ url: st.photos[pid] || '', open: () => this.setState({ viewer: pid, viewerList: (ec.pids || []).slice() }) })).filter((x) => x.url) : [], setConCompany: setCon('company'), setConFrom: setCon('from'), setConTo: setCon('to'),
-      conDur: ec && parse(ec.from) ? (parse(ec.to) && parse(ec.to) < parse(ec.from) ? L('Дата списания раньше даты посадки', 'Sign-off is earlier than sign-on') : ymdText(this.conDays(ec, parse(ec.to) || now)) + (ec.to && parse(ec.to) > now ? L(' (план, в стаж идёт по сегодняшний день)', ' (planned; sea service counts up to today)') : '')) : L('Укажи дату посадки', 'Enter the sign-on date'),
+      conDur: ec && parse(ec.from) ? (parse(ec.to) && parse(ec.to) < parse(ec.from) ? L('Дата списания раньше даты посадки', 'Sign-off is earlier than sign-on') : ymdText(this.conSpan(ec, parse(ec.to) || now)) + (ec.to && parse(ec.to) > now ? L(' (план, в стаж идёт по сегодняшний день)', ' (planned; sea service counts up to today)') : '')) : L('Укажи дату посадки', 'Enter the sign-on date'),
       saveCon: () => {
         const c = this.state.edCon; if (!c) return;
         if (!parse(c.from)) { this.setState({ note: 'Укажи дату посадки на судно.' }); return; }
@@ -1760,7 +1820,7 @@ class Component extends DCLogic {
       profRanks: opt(RANKS, prof.rank), englishOpts: ENGLISH.map((x) => ({ v: x, label: x || 'Не указан', sel: x === prof.english ? 'selected' : false })),
       cvName: (prof.name || 'Your Name').toUpperCase(), cvRank: nameOf(RANKS, prof.rank || this.rankFromCoc(), true) || '—', cvDob: ru(prof.dob) || '—', cvCitizen: prof.citizenship || '—',
       cvPhone: prof.phone || '—', cvEmail: prof.email || '—', cvCity: prof.city || '—', cvEnglish: prof.english || '—', cvAvail: ru(prof.available) || '—',
-      cvTotal: ymdEn(sea.total), cvDocs, cvSea, cvHasDocs: cvDocs.length > 0, cvHasSea: cvSea.length > 0, cvNote: prof.note || '', cvHasNote: !!prof.note,
+      cvTotal: ymdEn(sea.totalS), cvDocs, cvSea, cvHasDocs: cvDocs.length > 0, cvHasSea: cvSea.length > 0, cvNote: prof.note || '', cvHasNote: !!prof.note,
       cvDate: ru(ymd(now)), printCv: () => this.printCv(), wordCv: () => this.wordCv(), cvLocked: !st.pro,
       // анкета Application for Employment
       setAltRank: setProf('altRank'), setAddressRes: setProf('addressRes'), setChildren: setProf('children'), setEyes: setProf('eyes'), setHair: setProf('hair'), setBlood: setProf('blood'),
@@ -1806,7 +1866,7 @@ class Component extends DCLogic {
       scanSea: !!st.scan && st.scan.stage === 'seatime', scanEmpty: !!st.scan && !!st.scan.empty,
       scanItems: st.scan && st.scan.items ? st.scan.items.map((c, i) => ({
         vessel: c.vessel || (c.none ? 'Не удалось прочитать' : 'Судно не распознано'), rank: c.none ? (c.file || '') : nameOf(RANKS, c.rank) || 'Должность не распознана',
-        dates: c.dated ? ru(c.from) + ' — ' + ru(c.to) : c.none ? 'Внеси период вручную: нажми «Изменить»' : 'Даты не найдены: нажми «Изменить»', dur: c.dated ? ymdText(this.conDays(c, now)) : '',
+        dates: c.dated ? ru(c.from) + ' — ' + ru(c.to) : c.none ? 'Внеси период вручную: нажми «Изменить»' : 'Даты не найдены: нажми «Изменить»', dur: c.dated ? ymdText(this.conSpan(c, now)) : '',
         meta: [nameOf(VTYPES, c.vtype), c.flag, c.imo ? 'IMO ' + c.imo : '', c.gt ? 'GT ' + c.gt : '', c.kw ? c.kw + L(' кВт', ' kW') : ''].filter(Boolean).join(' · '),
         thumb: (c.pids || []).length ? st.photos[c.pids[0]] || '' : '', hasThumb: !!((c.pids || []).length && st.photos[c.pids[0]]),
         badge: c.none ? 'Не распознано' : !c.dated ? 'Нет дат' : c.dup ? 'Повтор' : c.guess ? 'Проверь даты' : '', badgeCls: c.none || !c.dated ? 'bad' : 'warn',
@@ -1817,8 +1877,8 @@ class Component extends DCLogic {
       scanSummary: (() => { if (!st.scan || !st.scan.items) return ''; const it = st.scan.items, pick = it.filter((x) => x.on);
         const parts = [st.scan.files > 1 ? L('Справок: ', 'Testimonials: ') + st.scan.files : '', L('периодов найдено: ', 'periods found: ') + it.filter((x) => x.dated).length]; const bad = it.filter((x) => !x.dated).length; if (bad) parts.push(L('без дат: ', 'without dates: ') + bad);
         return parts.filter(Boolean).join(' · '); })(),
-      scanTotal: st.scan && st.scan.items ? ymdText(this.unionDays(st.scan.items.filter((x) => x.on), null, now)) : '',
-      scanTotalAll: st.scan && st.scan.items ? ymdText(this.unionDays(st.contracts.concat(st.scan.items.filter((x) => x.on)), null, now)) : '',
+      scanTotal: st.scan && st.scan.items ? ymdText(this.unionSpan(st.scan.items.filter((x) => x.on), null, now)) : '',
+      scanTotalAll: st.scan && st.scan.items ? ymdText(this.unionSpan(st.contracts.concat(st.scan.items.filter((x) => x.on)), null, now)) : '',
       scanHasOld: st.contracts.length > 0,
       scanAddLabel: st.scan && st.scan.items && st.scan.items.some((x) => x.on) ? L('Добавить в стаж: ', 'Add to sea service: ') + st.scan.items.filter((x) => x.on).length : '',
       scanAdd: () => {
@@ -1873,7 +1933,7 @@ class Component extends DCLogic {
         if (!this.state.agree) { this.setState({ codeOk: false, codeMsg: 'Отметь согласие с договором-офертой.' }); return; }
         this.verifyCode(got).then((r) => {
           const msg = { format: 'Это не код активации. Скопируй его из письма целиком, он начинается с AZG.', signature: 'Код не настоящий или в нём опечатка. Скопируй его из письма ещё раз.', device: L('Этот код выдан для другого телефона. Напиши на ' + SUPPORT + ', пришлём новый.', 'This code was issued for another phone. Write to ' + SUPPORT + ' and we will send a new one.'), nocrypto: 'Телефон не смог проверить код. Обнови Android System WebView и попробуй снова.' }[r];
-          if (r === 'ok') this.setState({ pro: true, codeOk: true, codeMsg: '', lock: '' }); else this.setState({ codeOk: false, codeMsg: msg });
+          if (r === 'ok') this.setState({ pro: true, lic: got, codeOk: true, codeMsg: '', lock: '' }); else this.setState({ codeOk: false, codeMsg: msg });
         });
       },
       mailHref: 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent(APP_NAME + L(': полная версия', ': full version')) + '&body=' + encodeURIComponent(L('Здравствуйте! Хочу купить полную версию ' + APP_NAME + ' за ' + PRICE + '.\nКод моего телефона: ', 'Hello! I would like to buy the full version of ' + APP_NAME + ' for ' + PRICE + '.\nMy phone code: ') + st.devCode + '\n'),
@@ -1888,6 +1948,7 @@ class Component extends DCLogic {
 }
 
 DCMount(Component, document.getElementById('app'), document.getElementById('tpl'), {});
+(window.__intro || Promise.resolve()).then(() => { const pre = document.getElementById('preloader'); if (pre) { pre.classList.add('hide'); setTimeout(() => pre.remove(), 600); } });
 // iPhone и браузер: офлайн-копия приложения (в Android-приложении файлы и так внутри APK)
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.AzimuthNative) navigator.serviceWorker.register('sw.js').catch(() => {});
 

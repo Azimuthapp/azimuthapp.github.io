@@ -160,6 +160,27 @@
     g.putImageData(d, 0, 0);
     return c;
   }
+  // «Ч/Б»: как «Документ», затем оттенки серого с усиленным контрастом (печать и подписи остаются читаемыми)
+  function bw(c) {
+    enhance(c);
+    const g = c.getContext('2d', { willReadFrequently: true }), d = g.getImageData(0, 0, c.width, c.height), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { let v = 0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2]; v = v > 215 ? 255 : v * 0.92; a[i] = a[i + 1] = a[i + 2] = v; }
+    g.putImageData(d, 0, 0); return c;
+  }
+  // Фото документа из галереи → чистый скан: найти края листа, выровнять, белый фон.
+  // Если края листа не найдены уверенно, возвращает исходный файл (лучше фото целиком, чем обрезанный текст).
+  async function clean(file, mode) {
+    if (!file || !/^image\//.test(file.type || '')) return file;
+    try {
+      const img = await loadFile(file), iw = img.naturalWidth, ih = img.naturalHeight;
+      const q = detectQuad(img, iw, ih);
+      if (!q || !convex(q) || Math.abs(polyArea(q)) < 0.25) return file;
+      let out = warp(img, iw, ih, q, 2400);
+      out = mode === 'bw' ? bw(out) : mode === 'color' ? out : enhance(out);
+      const b = await toBlob(out);
+      return b ? new File([b], (file.name || 'scan').replace(/\.[^.]+$/, '') + '-scan.jpg', { type: 'image/jpeg' }) : file;
+    } catch (e) { return file; }
+  }
   function rotate90(c) { const o = document.createElement('canvas'); o.width = c.height; o.height = c.width; const g = o.getContext('2d'); g.translate(o.width, 0); g.rotate(Math.PI / 2); g.drawImage(c, 0, 0); return o; }
   const toBlob = (c) => new Promise((res) => c.toBlob((b) => res(b), 'image/jpeg', 0.9));
   function loadFile(f) { return new Promise((res, rej) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('image')); i.src = u; }); }
@@ -252,9 +273,10 @@
         };
       });
       requestAnimationFrame(draw); window.addEventListener('resize', draw);
-      const seg = el('div', 'ds-seg'), bDoc = el('button', 'on', 'Документ'), bCol = el('button', '', 'Цвет');
-      bDoc.onclick = () => { mode = 'doc'; bDoc.className = 'on'; bCol.className = ''; }; bCol.onclick = () => { mode = 'color'; bCol.className = 'on'; bDoc.className = ''; };
-      seg.append(bDoc, bCol);
+      const seg = el('div', 'ds-seg'), bDoc = el('button', 'on', 'Документ'), bBw = el('button', '', 'Ч/Б'), bCol = el('button', '', 'Цвет');
+      const pick = (m, b) => { mode = m; [bDoc, bBw, bCol].forEach((x) => { x.className = x === b ? 'on' : ''; }); };
+      bDoc.onclick = () => pick('doc', bDoc); bBw.onclick = () => pick('bw', bBw); bCol.onclick = () => pick('color', bCol);
+      seg.append(bDoc, bBw, bCol);
       const again = el('button', 'ds-btn', 'Переснять'), ok = el('button', 'ds-btn gold', 'Сохранить');
       again.onclick = () => { window.removeEventListener('resize', draw); thumbs.style.display = ''; camera(); };
       ok.onclick = async () => {
@@ -262,7 +284,7 @@
         ok.disabled = true; hint.textContent = T('Выравниваю…');
         await new Promise((r) => setTimeout(r, 30));
         let out = warp(img, iw, ih, quad, 2400);
-        if (mode === 'doc') out = enhance(out);
+        if (mode === 'doc') out = enhance(out); else if (mode === 'bw') out = bw(out);
         pages.push(await toBlob(out)); window.removeEventListener('resize', draw); thumbs.style.display = ''; renderThumbs();
         if (opts.single) { finish(true); return; }
         camera();
@@ -275,5 +297,5 @@
     renderThumbs(); camera();
     return { close: () => finish(false) };
   }
-  window.DocScan = { open, detectQuad, warp, enhance, homography };
+  window.DocScan = { open, detectQuad, warp, enhance, bw, clean, homography };
 })();
